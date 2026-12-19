@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SutraJyotish</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/transit.css">
+
+    <style>
+        /* ============================================================
+           RESET & BASE
+        ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --gold:        #c9a84c;
+            --gold-dim:    #8a6e2f;
+            --gold-bright: #e3c06a;
+            --bg-deep:     #080810;
+            --bg-dark:     #0d0d18;
+            --bg-panel:    #0a0a14;
+            --bg-surface:  #111120;
+            --bg-row-alt:  #0f0f1e;
+            --text-main:   #e8dfc8;
+            --text-muted:  #8a7a5a;
+            --text-dim:    #50483a;
+            --border:      rgba(201,168,76,0.18);
+            --border-mid:  rgba(201,168,76,0.35);
+            --border-hi:   rgba(201,168,76,0.6);
+            --danger:      #e05555;
+            --success:     #4caf7d;
+        }
+
+        html, body {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ============================================================
+           TOP NAV
+        ============================================================ */
+        .sj-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            padding: 0 36px;
+            height: 108px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .sj-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sj-brand-wrap { display:flex; flex-direction:column; gap:2px; }
+
+        .sj-brand-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 2.8px;
+            color: var(--gold);
+            font-weight: 400;
+            opacity: .9;
+        }
+
+        .sj-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .sj-nav-links a,
+        .sj-nav-links button,
+        .menu-btn {
+            font-family: 'Cinzel', serif;
+            font-size: 10.5px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 8px 14px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .sj-nav-links a:hover,
+        .sj-nav-links button:hover,
+        .menu-btn:hover {
+            color: var(--gold);
+        }
+
+        .sj-nav-links a.active-nav,
+        .sj-nav-links button.active-nav {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        .sj-nav-links a.workspace-link button {
+            color: var(--gold-bright);
+            border: 1px solid var(--border-mid);
+            border-radius: 4px;
+            padding: 5px 12px;
+        }
+
+        /* ============================================================
+           LAYOUT: sidebar + main
+        ============================================================ */
+        .sj-layout {
+            display: flex;
+            min-height: calc(100vh - 54px);
+        }
+
+        /* ============================================================
+           SIDEBAR / FORM
+        ============================================================ */
+        .sj-sidebar {
+            width: 330px;
+            flex-shrink: 0;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            padding: 40px 36px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        /* ============================================================
+           LANDING MODULE NAVIGATION
+        ============================================================ */
+        .sj-module-nav { display:flex; flex-direction:column; gap:12px; margin-bottom:18px; }
+        .sj-module-btn {
+            width:100%; min-height:56px; display:flex; align-items:center; gap:16px; padding:12px 18px;
+            border:1px solid var(--border-mid); border-radius:6px; background:transparent; color:var(--gold);
+            font-family:'Cinzel',serif; font-size:13px; letter-spacing:1.5px; text-align:left; cursor:pointer;
+            transition:background .2s,border-color .2s,color .2s,transform .1s;
+        }
+        .sj-module-btn:hover,.sj-module-btn.active { background:rgba(201,168,76,.09); border-color:var(--gold); color:var(--gold-bright); }
+        .sj-module-btn:active { transform:scale(.99); }
+        .sj-module-icon { width:28px; text-align:center; font-size:20px; line-height:1; flex-shrink:0; }
+        .sj-landing-actions { margin-top:8px; }
+        .sj-landing-actions .sj-btn-primary { margin-top:8px; }
+
+        .sj-landing-form { display:none; }
+        .sj-landing-form.open { display:block; }
+        .sj-landing-main { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; min-height:calc(100vh - 108px); padding:40px; }
+        .sj-welcome { width:min(720px,90%); text-align:center; color:var(--gold); }
+        .sj-welcome-wheel { width:150px; height:150px; margin:0 auto 28px; border:1px dashed var(--gold-dim); border-radius:50%; position:relative; opacity:.8; }
+        .sj-welcome-wheel::before,.sj-welcome-wheel::after { content:''; position:absolute; inset:18px; border:1px solid var(--gold-dim); border-radius:50%; }
+        .sj-welcome-wheel::after { inset:49px; }
+        .sj-welcome-wheel span,.sj-welcome-wheel i { position:absolute; left:50%; top:50%; width:1px; height:100%; background:var(--gold-dim); transform-origin:center; }
+        .sj-welcome-wheel span { transform:translate(-50%,-50%) rotate(45deg); }
+        .sj-welcome-wheel i { transform:translate(-50%,-50%) rotate(-45deg); }
+        .sj-welcome-title { font-family:'Cinzel',serif; font-size:17px; letter-spacing:5px; line-height:2.2; text-transform:uppercase; }
+
+        /* Mode toggle */
+        .sj-mode-label {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .sj-mode-group {
+            display: flex;
+            border: 1px solid var(--border-mid);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+      .sj-mode-group label {
+         flex: 1;
+         width: 25%;
+         text-align: center;
+         font-family: 'Cinzel', serif;
+         font-size: 8.5px;
+         letter-spacing: 0.3px;
+         padding: 8px 2px;
+         cursor: pointer;
+         color: var(--text-muted);
+         transition: background 0.2s, color 0.2s;
+         border: none;
+         user-select: none;
+      }
+        .sj-mode-group input[type="radio"] { display: none; }
+
+        .sj-mode-group input[type="radio"]:checked + label {
+            background: rgba(201,168,76,0.15);
+            color: var(--gold);
+        }
+
+        .sj-mode-group label:first-of-type {
+            border-right: 1px solid var(--border);
+        }
+
+        /* Fields */
+        .sj-field {
+            margin-bottom: 13px;
+        }
+
+        .sj-field-label {
+            font-family: 'Cinzel', serif;
+            font-size: 8.5px;
+            letter-spacing: 2px;
+            color: var(--gold-dim);
+            display: block;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sj-input,
+        .sj-select,
+        .sj-textarea {
+            width: 100%;
+            background: #0e0e1c;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            padding: 8px 10px;
+            outline: none;
+            transition: border-color 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .sj-input:focus,
+        .sj-select:focus,
+        .sj-textarea:focus {
+            border-color: var(--border-hi);
+        }
+
+        .sj-input::placeholder,
+        .sj-textarea::placeholder {
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        .sj-textarea {
+            resize: vertical;
+            min-height: 80px;
+            line-height: 1.5;
+        }
+
+        .sj-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sj-row .sj-field { flex: 1; }
+
+        .sj-select-wrap {
+            position: relative;
+        }
+
+        .sj-select-wrap::after {
+            content: '▾';
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        .sj-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 16px 0;
+        }
+
+        /* Buttons */
+        .sj-btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #a87d28, #c9a84c 60%, #b8962e);
+            color: #0a0a10;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2.5px;
+            border: none;
+            border-radius: 4px;
+            padding: 11px 0;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .sj-btn-primary:hover { opacity: 0.88; }
+        .sj-btn-primary:active { transform: scale(0.98); }
+
+        .sj-btn-ghost {
+            width: 100%;
+            background: none;
+            color: var(--text-muted);
+            font-family: 'Cinzel', serif;
+            font-size: 9.5px;
+            letter-spacing: 2px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px 0;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .sj-btn-ghost:hover {
+            color: var(--gold);
+            border-color: var(--border-mid);
+        }
+
+        /* Horary number field */
+        input[name="horary_number"] {
+            width: 100%;
+            background: #0e0e1c;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--gold-bright);
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            padding: 10px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[name="horary_number"]:focus { border-color: var(--border-hi); }
+
+        /* ============================================================
+           MAIN CONTENT AREA
+        ============================================================ */
+        .sj-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Tab bar */
+        .sj-tabs {
+            display: flex;
+            background: var(--bg-dark);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            gap: 0;
+            flex-wrap: wrap;
+        }
+
+        .sj-tab {
+            font-family: 'Cinzel', serif;
+            font-size: 9.5px;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+            position: relative;
+            top: 1px;
+        }
+
+        .sj-tab:hover { color: var(--text-muted); }
+        .sj-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+        /* Content panels */
+        .sj-content {
+            flex: 1;
+            padding: 28px 28px 40px;
+            overflow-x: auto;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* ============================================================
+           ERROR
+        ============================================================ */
+        .sj-error {
+            background: rgba(224,85,85,0.1);
+            border: 1px solid rgba(224,85,85,0.4);
+            color: #ff8888;
+            border-radius: 5px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============================================================
+           SECTION HEADINGS
+        ============================================================ */
+        .sj-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* ============================================================
+           CHARTS
+        ============================================================ */
+        .chart-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .chart-title {
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .chart-container {
+            width: 540px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 115px);
+            gap: 2px;
+        }
+
+        .box {
+            border: 1px solid var(--border-mid);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 13px;
+            text-align: center;
+            padding: 6px 4px;
+            line-height: 1.35;
+            min-height: 105px;
+            white-space: pre-line;
+            overflow-wrap: break-word;
+            overflow: visible;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box:hover { background: #141425; }
+
+        /* Horary result card */
+        .horary-result-card {
+            background: rgba(201,168,76,0.06);
+            border: 1px solid var(--border-mid);
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .horary-result-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .horary-result-card p {
+            margin-bottom: 6px;
+            font-size: 15px;
+        }
+
+        .horary-result-card b {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--gold-dim);
+            font-weight: 400;
+            margin-right: 8px;
+        }
+
+        /* ============================================================
+           TABLES
+        ============================================================ */
+        .sj-table-wrap {
+            overflow-x: auto;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: var(--bg-surface);
+            font-size: 13px;
+        }
+
+        thead th {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: var(--gold-dim);
+            background: var(--bg-panel);
+            padding: 10px 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-mid);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        tbody td {
+            padding: 8px 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+
+        tbody tr:nth-child(even) { background: var(--bg-row-alt); }
+
+        tbody tr:hover { background: rgba(201,168,76,0.05); }
+
+        /* Legacy table selectors for Jinja-rendered content */
+        .table-bordered th,
+        .table-bordered td {
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+        }
+
+        /* ============================================================
+           DASA NAVIGATOR
+        ============================================================ */
+        .current-dasa-box {
+            background: rgba(201,168,76,0.08);
+            border: 1px solid var(--border-mid);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 22px;
+            font-size: 15px;
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .current-dasa-box b {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            font-weight: 400;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .maha-box {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0;
+            margin-bottom: 10px;
+            background: var(--bg-surface);
+            overflow: hidden;
+        }
+
+        .maha-box > summary {
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--gold);
+            padding: 12px 16px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .maha-box > summary::before {
+            content: '▸';
+            font-size: 10px;
+            color: var(--gold-dim);
+            transition: transform 0.2s;
+        }
+
+        .maha-box[open] > summary::before { transform: rotate(90deg); }
+
+        .bhukti-box {
+            margin: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: var(--bg-dark);
+            overflow: hidden;
+        }
+
+        .bhukti-box > summary {
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            padding: 10px 14px;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bhukti-box > summary::before {
+            content: '▸';
+            font-size: 9px;
+            color: var(--text-dim);
+            transition: transform 0.2s;
+        }
+
+        .bhukti-box[open] > summary::before { transform: rotate(90deg); }
+
+        .bhukti-box table {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        /* ============================================================
+           EMPTY STATE
+        ============================================================ */
+        .sj-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 320px;
+            gap: 16px;
+            opacity: 0.45;
+        }
+
+        .sj-empty svg { width: 72px; height: 72px; }
+
+        .sj-empty-text {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            color: var(--gold);
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Natal entry flow only — intentionally isolated from generated workspace charts */
+        .sj-natal-landing{width:min(920px,100%);padding:clamp(24px,4vw,54px);text-align:center;border:1px solid var(--border-mid);border-radius:14px;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.11),transparent 62%),linear-gradient(145deg,rgba(17,17,32,.97),rgba(8,8,16,.98));box-shadow:0 24px 70px rgba(0,0,0,.28);color:var(--text-main)}
+        .sj-natal-mark{width:92px;height:92px;margin:0 auto 20px;color:var(--gold);opacity:.9}
+        .sj-natal-mark svg{width:100%;height:100%}
+        .sj-natal-eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold-dim);margin-bottom:12px}
+        .sj-natal-title{font-family:'Cinzel',serif;font-size:clamp(25px,3vw,38px);font-weight:500;letter-spacing:1.2px;color:var(--gold-bright);margin-bottom:14px}
+        .sj-natal-copy{max-width:650px;margin:0 auto 25px;color:var(--text-muted);font-size:17px;line-height:1.8}
+        .sj-natal-start{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 24px;border:1px solid var(--gold);border-radius:5px;background:linear-gradient(135deg,#a87d28,#c9a84c 60%,#b8962e);color:#0a0a10;font:600 11px 'Cinzel',serif;letter-spacing:1.8px;cursor:pointer}
+        .sj-natal-start:hover{filter:brightness(1.08);transform:translateY(-1px)}
+        .sj-natal-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px auto 22px;text-align:left}
+        .sj-natal-features>div{padding:15px 14px;border:1px solid var(--border);border-radius:7px;background:rgba(8,8,16,.55);display:flex;flex-direction:column;gap:6px}
+        .sj-natal-features span{font:10px 'Cinzel',serif;letter-spacing:1.5px;color:var(--gold)}
+        .sj-natal-features b{font:500 13px 'Cinzel',serif;color:var(--text-main)}
+        .sj-natal-features small{font-size:13px;color:var(--text-muted)}
+        .sj-natal-footnote{font:9px 'Cinzel',serif;letter-spacing:2px;color:var(--text-dim)}
+        .sj-natal-capture[hidden], .sj-natal-landing[hidden] { display:none !important; }
+        .sj-natal-capture{width:min(940px,100%);margin:0 auto;padding:clamp(20px,3vw,38px);border:1px solid var(--border-mid);border-radius:12px;background:linear-gradient(145deg,rgba(17,17,32,.98),rgba(8,8,16,.98));box-shadow:0 22px 60px rgba(0,0,0,.25)}
+        .sj-natal-capture-head{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+        .sj-natal-capture-head h1{font-family:'Cinzel',serif;font-size:clamp(22px,2.5vw,30px);font-weight:500;letter-spacing:1px;color:var(--gold-bright);margin-bottom:7px}
+        .sj-natal-capture-head p{color:var(--text-muted);font-size:15px}
+        /* Natal entry: keep the existing birth form out of the sidebar until the welcome CTA is clicked. */
+        body.sj-natal-entry .sj-sidebar #mainForm, html.sj-natal-entry-route .sj-sidebar #mainForm { display:none!important; }
+        body.sj-natal-entry .sj-sidebar .sj-landing-actions, html.sj-natal-entry-route .sj-sidebar .sj-landing-actions, body.sj-natal-home .sj-sidebar .sj-landing-actions { display:none!important; }
+        body.sj-natal-home .sj-sidebar #mainForm { display:none!important; }
+        #sjNatalCaptureSlot #mainForm{width:100%;max-width:none}
+        #sjNatalCaptureSlot #moduleForm{display:block!important}
+        #sjNatalCaptureSlot #natalFields{display:block!important}
+        #sjNatalCaptureSlot #horaryFields{display:none!important}
+        #sjNatalCaptureSlot .sj-mode-group{display:none!important}
+        #sjNatalCaptureSlot .sj-row{gap:14px}
+        #sjNatalCaptureSlot .sj-field{margin-bottom:15px}
+        #sjNatalCaptureSlot .sj-input,#sjNatalCaptureSlot .sj-select,#sjNatalCaptureSlot .sj-textarea{padding:11px 12px;font-size:15px}
+        #sjNatalCaptureSlot .sj-field-label{font-size:9px}
+        #sjNatalCaptureSlot .sj-btn-primary{min-height:44px;margin-top:8px}
+        #sjNatalCaptureSlot .sj-btn-ghost{min-height:38px}
+        .sj-natal-capture-back{margin:0 0 18px;padding:8px 0;border:0;background:transparent;color:var(--gold);font:10px 'Cinzel',serif;letter-spacing:1.4px;cursor:pointer}
+        @media(max-width:900px){.sj-natal-landing{padding:28px 20px}.sj-natal-features{grid-template-columns:1fr}.sj-natal-features>div{padding:12px}.sj-natal-capture{padding:22px 16px}}
+
+
+        .sj-natal-chart-dashboard{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;align-items:start}
+        .sj-natal-chart-stack{min-width:0}
+        .sj-aspects-panel{min-width:0;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:18px;position:sticky;top:124px}
+        .sj-aspects-note{color:var(--text-muted);font-size:13px;text-align:center;margin-bottom:12px}
+        .sj-aspects-table{min-width:300px;font-size:12px}
+        .sj-aspects-table th,.sj-aspects-table td{padding:8px 6px}
+        .sj-aspects-table td:first-child{color:var(--gold-bright);white-space:nowrap}
+        @media(max-width:1250px){.sj-natal-chart-dashboard{grid-template-columns:minmax(0,1fr)}.sj-aspects-panel{position:static}}
+        /* ============================================================
+           TRANSIT (preserve existing layout, restyle chrome only)
+        ============================================================ */
+        #transit .transit-main {
+            background: var(--bg-surface);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        /* Override transit table headers to match theme */
+        #transit table th {
+            background: var(--bg-panel);
+            color: var(--gold-dim);
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        #transit .panel-title {
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        #transit .button-panel button {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        #transit .button-panel button:hover {
+            color: var(--gold);
+            border-color: var(--border-mid);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @media (max-width: 900px) {
+            .sj-layout { flex-direction: column; }
+            .sj-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+            .chart-container { width: 100%; grid-template-rows: repeat(4, 90px); }
+            .box { font-size: 11px; min-height: 80px; }
+        }
+
+        @media (max-width: 600px) {
+            .sj-nav { padding: 0 18px; height: 92px; }
+            .sj-brand-sub { display: none; }
+            .sj-content { padding: 16px; }
+        }
+
+
+    /* ============================================================
+       SUTRAJYOTISH LANDING PAGE — 100% ZOOM / DESKTOP FIT
+       Visual-only overrides. Existing routes, forms and workspace
+       calculation logic are intentionally unchanged.
+    ============================================================ */
+    :root { --sj-nav-height: 82px; }
+
+    .sj-nav {
+        height: var(--sj-nav-height);
+        min-height: var(--sj-nav-height);
+        padding: 0 28px;
+    }
+
+    .sj-layout {
+        min-height: calc(100svh - var(--sj-nav-height));
+    }
+
+    .sj-sidebar {
+        width: 300px;
+        padding: 22px 24px 20px;
+    }
+
+    .sj-module-nav {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .sj-module-btn {
+        min-height: 48px;
+        padding: 9px 14px;
+        gap: 12px;
+        font-size: 12px;
+        letter-spacing: 1.2px;
+        line-height: 1.35;
+    }
+
+    .sj-module-icon {
+        width: 24px;
+        font-size: 18px;
+    }
+
+    .sj-landing-main {
+        min-height: calc(100svh - var(--sj-nav-height));
+        padding: clamp(12px, 2vh, 22px);
+    }
+
+    .sj-content.sj-landing-main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(12px, 2vh, 22px);
+        overflow: visible;
+    }
+
+    .sj-natal-landing {
+        width: min(920px, 100%);
+        padding: clamp(18px, 2.4vh, 28px) clamp(22px, 3vw, 42px);
+        border-radius: 12px;
+    }
+
+    .sj-natal-mark {
+        width: clamp(54px, 7vh, 72px);
+        height: clamp(54px, 7vh, 72px);
+        margin-bottom: 10px;
+    }
+
+    .sj-natal-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 7px;
+    }
+
+    .sj-natal-title {
+        font-size: clamp(24px, 3vw, 34px);
+        margin-bottom: 9px;
+    }
+
+    .sj-natal-copy {
+        max-width: 720px;
+        margin: 0 auto 14px;
+        font-size: clamp(14px, 1.35vw, 16px);
+        line-height: 1.5;
+    }
+
+    .sj-natal-start {
+        min-height: 42px;
+        padding: 10px 20px;
+        gap: 12px;
+    }
+
+    .sj-natal-features {
+        gap: 10px;
+        margin: 17px auto 12px;
+    }
+
+    .sj-natal-features > div {
+        padding: 10px 12px;
+        gap: 4px;
+    }
+
+    .sj-natal-features span { font-size: 9px; }
+    .sj-natal-features b { font-size: 11px; }
+    .sj-natal-features small { font-size: 12px; line-height: 1.35; }
+    .sj-natal-footnote { font-size: 8px; letter-spacing: 1.6px; }
+
+    /* Short desktop/laptop viewports: tighten the landing composition. */
+    @media (min-width: 901px) and (max-height: 820px) {
+        .sj-nav {
+            height: 72px;
+            min-height: 72px;
+            --sj-nav-height: 72px;
+        }
+        .sj-sidebar { padding-top: 16px; padding-bottom: 14px; }
+        .sj-module-nav { gap: 6px; }
+        .sj-module-btn { min-height: 44px; padding: 7px 12px; }
+        .sj-natal-landing { padding-top: 15px; padding-bottom: 15px; }
+        .sj-natal-mark {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 7px;
+        }
+        .sj-natal-eyebrow { margin-bottom: 4px; }
+        .sj-natal-title { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 6px; }
+        .sj-natal-copy { font-size: 14px; line-height: 1.4; margin-bottom: 10px; }
+        .sj-natal-start { min-height: 38px; padding: 8px 18px; }
+        .sj-natal-features { margin: 12px auto 8px; gap: 8px; }
+        .sj-natal-features > div { padding: 8px 10px; }
+    }
+
+    @media (min-width: 901px) and (max-height: 680px) {
+        .sj-sidebar { width: 270px; padding: 10px 16px; }
+        .sj-module-btn { min-height: 39px; font-size: 11px; padding: 6px 10px; }
+        .sj-module-icon { font-size: 16px; }
+        .sj-natal-landing { padding: 12px 20px; }
+        .sj-natal-mark { width: 42px; height: 42px; margin-bottom: 5px; }
+        .sj-natal-title { font-size: 24px; }
+        .sj-natal-copy { font-size: 13px; margin-bottom: 8px; }
+        .sj-natal-features { margin: 9px auto 6px; }
+        .sj-natal-features > div { padding: 6px 8px; }
+        .sj-natal-features small { font-size: 11px; }
+    }
+
+    /* On narrow screens, preserve readable stacked navigation and scrolling. */
+    @media (max-width: 900px) {
+        .sj-nav { height: auto; min-height: 72px; padding: 12px 18px; }
+        .sj-sidebar { padding: 18px; }
+        .sj-module-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .sj-content.sj-landing-main { min-height: auto; padding: 18px; }
+        .sj-natal-landing { padding: 22px 18px; }
+    }
+
+    
+/* FINAL NATAL CAPTURE FIT — actual /natal_entry capture panel */
+@media (min-width: 901px) {
+    body.sj-natal-capture-open {
+        height: 100vh !important;
+        min-height: 100vh !important;
+        overflow: hidden !important;
+    }
+    body.sj-natal-capture-open .sj-nav {
+        height: 64px !important;
+        min-height: 64px !important;
+        padding: 0 20px !important;
+        flex: 0 0 64px !important;
+    }
+    body.sj-natal-capture-open .sj-brand {
+        font-size: 23px !important;
+        letter-spacing: 1.6px !important;
+    }
+    body.sj-natal-capture-open .sj-brand-sub {
+        font-size: 8px !important;
+        letter-spacing: 1.7px !important;
+    }
+    body.sj-natal-capture-open .sj-layout {
+        height: calc(100vh - 64px) !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+        align-items: stretch !important;
+    }
+    body.sj-natal-capture-open .sj-sidebar {
+        width: 270px !important;
+        flex: 0 0 270px !important;
+        padding: 10px 13px !important;
+        overflow: hidden !important;
+    }
+    body.sj-natal-capture-open .sj-module-nav {
+        gap: 5px !important;
+        margin-bottom: 6px !important;
+    }
+    body.sj-natal-capture-open .sj-module-btn {
+        min-height: 38px !important;
+        padding: 5px 9px !important;
+        gap: 9px !important;
+        font-size: 10px !important;
+        letter-spacing: .8px !important;
+        line-height: 1.15 !important;
+    }
+    body.sj-natal-capture-open .sj-module-icon {
+        width: 20px !important;
+        font-size: 15px !important;
+    }
+
+    body.sj-natal-capture-open .sj-main {
+        min-width: 0 !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+    body.sj-natal-capture-open .sj-content,
+    body.sj-natal-capture-open .sj-content.sj-landing-main {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        padding: 8px 18px 10px !important;
+        overflow: hidden !important;
+    }
+    body.sj-natal-capture-open #sjNatalCapture {
+        display: block !important;
+        width: min(1120px, 100%) !important;
+        max-width: 1120px !important;
+        margin: 0 auto !important;
+        padding: 12px 24px 12px !important;
+        border-radius: 10px !important;
+        box-shadow: 0 12px 35px rgba(0,0,0,.22) !important;
+    }
+    body.sj-natal-capture-open #sjNatalCapture[hidden] {
+        display: none !important;
+    }
+    body.sj-natal-capture-open .sj-natal-capture-back {
+        margin: 0 0 5px !important;
+        padding: 3px 0 !important;
+        font-size: 8px !important;
+        letter-spacing: 1px !important;
+    }
+    body.sj-natal-capture-open .sj-natal-capture-head {
+        margin: 0 0 8px !important;
+        padding: 0 0 7px !important;
+    }
+    body.sj-natal-capture-open .sj-natal-capture-head h1 {
+        font-size: 22px !important;
+        line-height: 1.15 !important;
+        margin: 0 0 3px !important;
+    }
+    body.sj-natal-capture-open .sj-natal-capture-head p {
+        font-size: 12px !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+    }
+
+    body.sj-natal-capture-open #sjNatalCaptureSlot,
+    body.sj-natal-capture-open #sjNatalCaptureSlot #mainForm,
+    body.sj-natal-capture-open #sjNatalCaptureSlot #moduleForm {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot #natalFields {
+        display: grid !important;
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+        column-gap: 14px !important;
+        row-gap: 0 !important;
+        width: 100% !important;
+    }
+    /* Flatten the existing two-column rows so all pairs align consistently. */
+    body.sj-natal-capture-open #sjNatalCaptureSlot #natalFields > .sj-row {
+        display: contents !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot #natalFields > .sj-field {
+        grid-column: 1 / -1 !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot #natalFields > .sj-row > .sj-field {
+        grid-column: auto !important;
+        min-width: 0 !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-field {
+        min-width: 0 !important;
+        margin: 0 0 5px !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-field-label {
+        display: block !important;
+        font-size: 7.5px !important;
+        line-height: 1.1 !important;
+        letter-spacing: 1.25px !important;
+        margin: 0 0 2px !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-input,
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-select {
+        display: block !important;
+        width: 100% !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        padding: 5px 9px !important;
+        font-size: 13px !important;
+        line-height: 20px !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot #natalPlaceStatus {
+        min-height: 0 !important;
+        height: 13px !important;
+        overflow: hidden !important;
+        margin: 1px 0 0 !important;
+        font-size: 9px !important;
+        line-height: 12px !important;
+        white-space: nowrap !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-select-wrap {
+        width: 100% !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-divider {
+        margin: 3px 0 5px !important;
+    }
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-btn-primary,
+    body.sj-natal-capture-open #sjNatalCaptureSlot .sj-btn-ghost {
+        display: block !important;
+        width: 100% !important;
+        min-height: 31px !important;
+        height: 31px !important;
+        padding: 4px 8px !important;
+        margin: 0 0 4px !important;
+        font-size: 8px !important;
+        line-height: 20px !important;
+    }
+}
+/* Smaller displays keep natural scrolling; do not clip form fields. */
+@media (max-width: 900px) {
+    body.sj-natal-capture-open {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: auto !important;
+    }
+    body.sj-natal-capture-open .sj-layout {
+        height: auto !important;
+        min-height: calc(100vh - 64px) !important;
+        overflow: visible !important;
+    }
+    body.sj-natal-capture-open .sj-content {
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+    }
+}
+
+</style>
+
+    <script>
+        /* ============================================================
+           TIMEZONE AUTO-DETECT
+        ============================================================ */
+        if ((window.location.pathname || "").toLowerCase().replace(/\/$/, "") === "/natal_entry") {
+            document.documentElement.classList.add("sj-natal-entry-route");
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+            if ((window.location.pathname || "").toLowerCase().replace(/\/$/, "") === "/natal_entry") {
+                document.body.classList.add("sj-natal-entry");
+            }
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+            ["timezone", "horary_timezone"].forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                for (let opt of sel.options) {
+                    if (opt.value === tz) { opt.selected = true; break; }
+                }
+            });
+
+            toggleMode();
+            {% if lagna_chart or horary_result %}
+            document.getElementById('moduleForm')?.classList.add('open');
+            {% endif %}
+            {% if natal_entry %}
+            // On the entry page, keep the form hidden until Begin Chart Analysis is clicked.
+            document.getElementById('mode-natal')?.click();
+            {% endif %}
+        });
+
+        /* ============================================================
+           ACTIVE NAV HIGHLIGHT
+        ============================================================ */
+        function highlightActiveNav() {
+            const path = window.location.pathname;
+            document.querySelectorAll(".sj-nav-links a").forEach(a => {
+                if (a.getAttribute("href") === path) a.classList.add("active-nav");
+            });
+        }
+
+        /* ============================================================
+           MODE TOGGLE (natal / horary)
+        ============================================================ */
+       function openNatalWorkspace() {
+            // NATAL is the entry point, not a shortcut to an existing workspace.
+            // Always open the Natal birth-details landing page.
+            window.location.href = '/natal';
+        }
+
+       function openHoraryWorkspace() {
+            // HORARY landing flow: open the dedicated Horary entry page.
+            // The existing Horary calculation continues to /horary_workspace after Generate.
+            window.location.href = '/horary_entry';
+        }
+
+       function selectModule(mode) {
+            const radioId = mode === 'numerology' ? 'mode-numero' : 'mode-' + mode;
+            const radio = document.getElementById(radioId);
+            if (radio) radio.checked = true;
+            document.querySelectorAll('.sj-module-btn[data-module]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.module === mode);
+            });
+            const form = document.getElementById('moduleForm');
+            if (form) form.classList.add('open');
+            toggleMode();
+        }
+
+       function toggleMode() {
+            const checked = document.querySelector('input[name="mode"]:checked');
+            if (!checked) return;
+            const mode = checked.value;
+            const natal = document.getElementById('natalFields');
+            const horary = document.getElementById('horaryFields');
+            if (natal) natal.style.display = (mode === 'natal' || mode === 'numerology') ? 'block' : 'none';
+            if (horary) horary.style.display = mode === 'horary' ? 'block' : 'none';
+        }
+
+        /* ============================================================
+           TAB SWITCHING
+        ============================================================ */
+        function showSection(id) {
+            document.querySelectorAll(".section").forEach(s => {
+                s.classList.remove("active");
+                s.style.display = "";
+            });
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.add("active");
+                target.style.display = "block";
+            }
+            document.querySelectorAll(".sj-tab").forEach(t => {
+                t.classList.toggle("active", t.dataset.section === id);
+            });
+        }
+
+        /* ============================================================
+           TRANSIT SECTION
+        ============================================================ */
+        function showTransitSection() {
+            document.querySelectorAll(".section").forEach(s => {
+                s.style.display = "none";
+                s.classList.remove("active");
+            });
+            const transit = document.getElementById("transit");
+            if (transit) {
+                transit.style.display = "block";
+                transit.classList.add("active");
+            }
+            document.querySelectorAll(".sj-tab").forEach(t => {
+                t.classList.toggle("active", t.dataset.section === "transit");
+            });
+            if (typeof loadTransitData === "function") loadTransitData();
+        }
+
+        /* ============================================================
+           RESET
+        ============================================================ */
+        function resetPage() {
+            fetch("/reset_workflow", { method: "POST" }).then(() => {
+                window.location.href = "/";
+            });
+        }
+
+        function refreshModule(moduleName) {
+            const map = {
+                natal: "/", horary: "/",
+                sutracard: "/sutracard", numero: "/numerology"
+            };
+            window.location.href = map[moduleName] || "/";
+        }
+    </script>
+
+<script>
+/* ============================================================
+   SUTRA NATAL ENTRY - RESET BEFORE NEW CHART
+   Platform -> NATAL must open the birth-details entry screen.
+   It must NOT open /workspace directly.
+   ============================================================ */
+async function openNatalEntry(event) {
+    if (event) event.preventDefault();
+
+    try {
+        const response = await fetch("/reset_workflow", {
+            method: "POST",
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Reset workflow failed: HTTP " + response.status);
+        }
+
+        const result = await response.json();
+
+        if (result && result.success === false) {
+            throw new Error(result.error || "Reset workflow failed");
+        }
+
+        console.log(
+            "[SutraJyotish] Natal entry initialized - old workspace cleared."
+        );
+
+        window.location.href = "/";
+    } catch (error) {
+        console.error(
+            "[SutraJyotish] Natal entry reset failed:",
+            error
+        );
+
+        alert(
+            "Unable to start a new Natal chart.\n\n" +
+            "Please try again."
+        );
+    }
+
+    return false;
+}
+</script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sutrajyotish-premium-light.css') }}?v=20261204-premium-light-2">
+
+</head>
+
+<body class="sj-theme {% if natal_entry %}sj-natal-entry{% elif not lagna_chart and not horary_result %}sj-natal-home{% endif %}">
+
+    <!-- ============================================================
+         TOP NAVIGATION
+    ============================================================ -->
+    <nav class="sj-nav">
+        <div class="sj-brand-wrap">
+            <div class="sj-brand">Sutrajyotish Platform</div>
+            <div class="sj-brand-sub">Ancient Wisdom, Precise Insights, Empowering Lives</div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         MAIN LAYOUT
+    ============================================================ -->
+    <div class="sj-layout">
+
+        <!-- ========================================================
+             SIDEBAR — INPUT FORM
+        ======================================================== -->
+        <aside class="sj-sidebar">
+
+            <div class="sj-module-nav">
+                <a class="sj-module-btn active" data-module="natal" href="/natal_entry" onclick="return false;"><span class="sj-module-icon">✦</span><span>NATAL WORKSPACE</span></a>
+<a class="sj-module-btn" data-module="match-making" href="/match_making"><span class="sj-module-icon">♥</span><span>SUTRAJYOTISH MATCH MAKING</span></a>
+                <button type="button" class="sj-module-btn" data-module="horary" onclick="openHoraryWorkspace()"><span class="sj-module-icon">◷</span><span>HORARY</span></button>
+                <a class="sj-module-btn" href="/numerology"><span class="sj-module-icon">▦</span><span>NUMERO</span></a>
+                <a class="sj-module-btn" href="/sutracard"><span class="sj-module-icon">▣</span><span>ASTROCARD</span></a>
+                <a class="sj-module-btn" href="/palmistry"><span class="sj-module-icon">☝</span><span>PALMISTRY</span></a>
+                <a class="sj-module-btn" data-module="panchang" href="/panchang"><span class="sj-module-icon">☼</span><span>PANCHANG</span></a>
+            </div>
+
+            {% if not lagna_chart and not horary_result and not natal_entry %}
+            <div class="sj-landing-actions">
+                <button type="button" class="sj-btn-primary" onclick="selectModule('natal')">◈ GENERATE</button>
+                <button type="button" class="sj-btn-ghost" onclick="resetPage()">↺ REFRESH</button>
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/generate" id="mainForm">
+              <div id="moduleForm" class="sj-landing-form">
+   <div class="sj-mode-group" style="display:none;">
+
+    <input type="radio"
+           name="mode"
+           id="mode-natal"
+           value="natal"
+           checked
+           onclick="toggleMode()">
+
+    <label for="mode-natal">
+        Natal
+    </label>
+
+    <input type="radio"
+           name="mode"
+           id="mode-horary"
+           value="horary"
+           onclick="toggleMode()">
+
+    <label for="mode-horary">
+        Horary
+    </label>
+
+    <input type="radio"
+           name="mode"
+           id="mode-numero"
+           value="numerology"
+           onclick="toggleMode()">
+
+    <label for="mode-numero">
+        Numero
+    </label>
+
+</div>
+                <!-- ================================================
+                     NATAL FIELDS
+                ================================================ -->
+                <div id="natalFields" {% if horary_result %}style="display:none;"{% endif %}>
+
+                    <!-- Optional person profile. Kept outside all calculation inputs. -->
+                    <div class="sj-row">
+                        <div class="sj-field">
+                            <label class="sj-field-label" for="person_name">Name (Optional)</label>
+                            <input class="sj-input" type="text" name="person_name" id="person_name"
+                                   placeholder="Enter name" autocomplete="name" maxlength="120">
+                        </div>
+                        <div class="sj-field">
+                            <label class="sj-field-label" for="gender">Gender (Optional)</label>
+                            <div class="sj-select-wrap">
+                                <select class="sj-select" name="gender" id="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sj-row">
+                        <div class="sj-field">
+                            <label class="sj-field-label" for="dob">Date of Birth</label>
+                            <input class="sj-input" type="text" name="dob" id="dob" placeholder="DD-MM-YYYY">
+                        </div>
+                        <div class="sj-field">
+                            <label class="sj-field-label" for="tob">Time of Birth</label>
+                            <input class="sj-input" type="text" name="tob" id="tob" placeholder="e.g. 11:40, 11:40:00, 11:40 AM" autocomplete="off" inputmode="text" title="Accepted: 24-hour time (11:40 or 11:40:00), dotted time (11.40), or 12-hour time with AM/PM.">
+                        </div>
+                    </div>
+
+                    <div class="sj-field">
+                        <label class="sj-field-label" for="place">Place of Birth</label>
+                        <input class="sj-input" type="text" name="place" id="place" placeholder="e.g. Muzaffarpur" autocomplete="off">
+                        <div id="natalPlaceStatus" role="status" aria-live="polite"
+                             style="font-size:12px;color:var(--text-muted);margin-top:5px;min-height:18px">
+                            Enter a birth city to load its coordinates and timezone.
+                        </div>
+                    </div>
+
+                    <div class="sj-row">
+                        <div class="sj-field">
+                            <label class="sj-field-label" for="lat">Latitude</label>
+                            <input class="sj-input" type="number" step="any" name="lat" id="lat" value="{{ lat }}" placeholder="26.1197">
+                        </div>
+                        <div class="sj-field">
+                            <label class="sj-field-label" for="lon">Longitude</label>
+                            <input class="sj-input" type="number" step="any" name="lon" id="lon" value="{{ lon }}" placeholder="85.3910">
+                        </div>
+                    </div>
+
+                    <div class="sj-field">
+                        <label class="sj-field-label" for="timezone">Timezone</label>
+                        <div class="sj-select-wrap">
+                            <select class="sj-select" id="timezone" name="timezone">
+                                <option value="">Select Timezone</option>
+                                <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                                <option value="Asia/Dubai">Asia/Dubai</option>
+                                <option value="Asia/Singapore">Asia/Singapore</option>
+                                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                                <option value="Europe/London">Europe/London</option>
+                                <option value="Europe/Paris">Europe/Paris</option>
+                                <option value="America/New_York">America/New_York</option>
+                                <option value="America/Chicago">America/Chicago</option>
+                                <option value="America/Denver">America/Denver</option>
+                                <option value="America/Los_Angeles">America/Los_Angeles</option>
+                                <option value="Australia/Sydney">Australia/Sydney</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ================================================
+                     HORARY FIELDS
+                ================================================ -->
+                <div id="horaryFields" {% if not horary_result %}style="display:none;"{% endif %}>
+
+                    <div class="sj-field">
+                        <label class="sj-field-label">Question</label>
+                        <textarea class="sj-textarea" name="question"
+                            placeholder="Ask your question...&#10;e.g. Will I get the job?&#10;When will I marry?&#10;Will business succeed?"></textarea>
+                    </div>
+
+                    <div class="sj-row">
+                        <div class="sj-field">
+                            <label class="sj-field-label">Date</label>
+                            <input class="sj-input" type="text" name="horary_dob" placeholder="DD-MM-YYYY">
+                        </div>
+                        <div class="sj-field">
+                            <label class="sj-field-label">Time</label>
+                            <input class="sj-input" type="text" name="horary_time" placeholder="HH:MM:SS" maxlength="8" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]" title="Enter time as HH:MM:SS in 24-hour format (example: 20:27:20)">
+                        </div>
+                    </div>
+
+                    <div class="sj-field">
+                        <label class="sj-field-label" style="text-align:center;">Horary Number (1–249)</label>
+                        <input type="number" name="horary_number" min="1" max="249" placeholder="—">
+                    </div>
+
+                    <div class="sj-field">
+                        <label class="sj-field-label">Place</label>
+                        <input class="sj-input" type="text" name="horary_place" placeholder="e.g. Muzaffarpur">
+                    </div>
+
+                    <div class="sj-field">
+                        <label class="sj-field-label">Timezone</label>
+                        <div class="sj-select-wrap">
+                            <select class="sj-select" id="horary_timezone" name="horary_timezone">
+                                <option value="">Select Timezone</option>
+                                <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                                <option value="Asia/Dubai">Asia/Dubai</option>
+                                <option value="Asia/Singapore">Asia/Singapore</option>
+                                <option value="Asia/Tokyo">Asia/Tokyo</option>
+                                <option value="Europe/London">Europe/London</option>
+                                <option value="Europe/Paris">Europe/Paris</option>
+                                <option value="America/New_York">America/New_York</option>
+                                <option value="America/Chicago">America/Chicago</option>
+                                <option value="America/Denver">America/Denver</option>
+                                <option value="America/Los_Angeles">America/Los_Angeles</option>
+                                <option value="Australia/Sydney">Australia/Sydney</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="sj-divider"></div>
+
+                <button type="submit" class="sj-btn-primary">◈ GENERATE</button>
+                <button type="button" class="sj-btn-ghost" onclick="resetPage()">↺ REFRESH</button>
+                </div>
+            </form>
+
+        </aside>
+
+        <!-- ========================================================
+             MAIN CONTENT
+        ======================================================== -->
+        <div class="sj-main">
+
+            {% if lagna_chart or horary_result %}
+            <div class="sj-tabs">
+                <button class="sj-tab active" data-section="charts" onclick="showSection('charts')">Charts</button>
+                <button class="sj-tab" data-section="kp" onclick="showSection('kp')">KP Grid</button>
+                <button class="sj-tab" data-section="planets" onclick="showSection('planets')">Planets</button>
+                <button class="sj-tab" data-section="cusps" onclick="showSection('cusps')">Cusps</button>
+                <button class="sj-tab" data-section="kp249" onclick="showSection('kp249')">KP 249</button>
+                <button class="sj-tab" data-section="dasa" onclick="showSection('dasa')">Dasa</button>
+            </div>
+            {% endif %}
+
+            <div class="sj-content{% if not lagna_chart and not horary_result %} sj-landing-main{% endif %}">
+
+                <!-- ERROR -->
+                {% if error %}
+                <div class="sj-error">⚠ {{ error }}</div>
+                {% endif %}
+
+                <!-- ================================================
+                     CHARTS TAB
+                ================================================ -->
+                <div id="charts" class="section active">
+
+                    {% set signs = ["","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"] %}
+
+                    {% if horary_result %}
+                    <div class="horary-result-card">
+                        <h2>KP Horary / Prashna Result</h2>
+                        <p><b>Question</b>{{ horary_result.question }}</p>
+                        <p><b>Horary Number</b>{{ horary_result.number }}</p>
+                        <p><b>Prashna Lagna</b>{{ horary_result.sign }}</p>
+                        <p><b>Degree</b>{{ horary_result.degree }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if lagna_chart or bhav_chart %}
+                    <div class="sj-natal-chart-dashboard" id="sjNatalChartDashboard">
+                      <div class="sj-natal-chart-stack">
+
+                    {% if lagna_chart %}
+                    <div class="chart-box">
+                        <div class="chart-title">
+                            Lagna Chart
+                            {% if asc_sign %}— Asc: {{ signs[asc_sign] }}{% endif %}
+                        </div>
+                        <div class="chart-container">
+                            {% for row in lagna_chart %}
+                                {% for cell in row %}
+                                    <div class="box">{{ cell | replace('\n', '<br>') | safe }}</div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if bhav_chart %}
+                    <div class="chart-box">
+                        <div class="chart-title">Bhav Chalit Chart</div>
+                        <div class="chart-container">
+                            <div class="box">12<br>{{ bhav_chart.get(12, [])|join(" ") }}</div>
+                            <div class="box">1<br>{{ bhav_chart.get(1, [])|join(" ") }}</div>
+                            <div class="box">2<br>{{ bhav_chart.get(2, [])|join(" ") }}</div>
+                            <div class="box">3<br>{{ bhav_chart.get(3, [])|join(" ") }}</div>
+
+                            <div class="box">11<br>{{ bhav_chart.get(11, [])|join(" ") }}</div>
+                            <div class="box"></div>
+                            <div class="box"></div>
+                            <div class="box">4<br>{{ bhav_chart.get(4, [])|join(" ") }}</div>
+
+                            <div class="box">10<br>{{ bhav_chart.get(10, [])|join(" ") }}</div>
+                            <div class="box"></div>
+                            <div class="box"></div>
+                            <div class="box">5<br>{{ bhav_chart.get(5, [])|join(" ") }}</div>
+
+                            <div class="box">9<br>{{ bhav_chart.get(9, [])|join(" ") }}</div>
+                            <div class="box">8<br>{{ bhav_chart.get(8, [])|join(" ") }}</div>
+                            <div class="box">7<br>{{ bhav_chart.get(7, [])|join(" ") }}</div>
+                            <div class="box">6<br>{{ bhav_chart.get(6, [])|join(" ") }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                      </div>
+                      {% if lagna_chart and not horary_result %}
+                      <script type="application/json" id="sjAspectPlanetData">
+[
+{% if planets %}
+{% for p in planets %}
+  {"name": {{ p.planet|tojson }}, "sign": {{ p.sign|tojson }}}{% if not loop.last %},{% endif %}
+{% endfor %}
+{% endif %}
+]
+</script>
+
+                      <aside class="sj-aspects-panel" id="sjAspectsPanel" aria-label="Planet aspects">
+                        <div class="chart-title">Planet Aspects</div>
+                        <p class="sj-aspects-note">Occupied sign counts as the 1st house.</p>
+                        <div class="sj-table-wrap"><table class="sj-aspects-table" id="sjAspectsTable">
+                          <thead><tr><th>Planet</th><th>Aspect Houses</th><th>Aspected Planet</th></tr></thead>
+                          <tbody><tr><td colspan="3">Reading planetary positions…</td></tr></tbody>
+                        </table></div>
+                      </aside>
+                      {% endif %}
+                    </div>
+                    {% endif %}
+
+                    {% if not lagna_chart and not horary_result %}
+                    <section class="sj-natal-landing" id="sjNatalLanding" aria-label="Natal workspace welcome">
+                        <div class="sj-natal-mark" aria-hidden="true">
+                            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+                                <circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="1"/>
+                                <circle cx="50" cy="50" r="19" stroke="currentColor" stroke-width="1"/>
+                                <path d="M50 5V95M5 50H95M18 18L82 82M82 18L18 82" stroke="currentColor" stroke-width=".7" opacity=".65"/>
+                                <circle cx="50" cy="50" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="sj-natal-eyebrow">SUTRAJYOTISH · NATAL ASTROLOGY</div>
+                        <h1 class="sj-natal-title">Your Natal Workspace</h1>
+                        <p class="sj-natal-copy">Begin a structured birth-chart analysis with the SutraJyotish astrology engine. Your existing Lagna Chart, Bhav Chalit, Vimshottari Dasa and KP significator tools remain part of the same workspace.</p>
+                        <button type="button" class="sj-natal-start" onclick="beginNatalCapture()">BEGIN CHART ANALYSIS <span aria-hidden="true">→</span></button>
+                        <div class="sj-natal-features">
+                            <div><span>01</span><b>Lagna &amp; Bhav Chalit</b><small>Birth-chart visualization</small></div>
+                            <div><span>02</span><b>Vimshottari Dasa</b><small>Planetary period navigator</small></div>
+                            <div><span>03</span><b>KP / Sutra Grid</b><small>Cusps and significators</small></div>
+                        </div>
+                        <div class="sj-natal-footnote">PRECISE INPUTS · STRUCTURED INSIGHTS · ONE WORKSPACE</div>
+                    </section>
+                    <section class="sj-natal-capture" id="sjNatalCapture" hidden aria-label="Natal birth details">
+                        <button type="button" class="sj-natal-capture-back" onclick="returnToNatalLanding()">← BACK TO NATAL WORKSPACE</button>
+                        <div class="sj-natal-capture-head">
+                            <h1>Birth Details</h1>
+                            <p>Enter the birth information below, then generate your Natal Workspace.</p>
+                        </div>
+                        <div id="sjNatalCaptureSlot"></div>
+                    </section>
+                    {% endif %}
+
+                </div>
+
+                <!-- ================================================
+                     KP GRID TAB
+                ================================================ -->
+                <div id="kp" class="section">
+
+                    {% if kp_grid %}
+                    <div class="sj-section-title">Sutrajyotish KP Grid</div>
+                    <div class="sj-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Planet</th>
+                                    <th>Planet Houses</th>
+                                    <th>Star Lord</th>
+                                    <th>Star Houses</th>
+                                    <th>Sub Lord</th>
+                                    <th>Sub Houses</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in kp_grid %}
+                                <tr>
+                                    <td>{{ row["planet"] }}</td>
+                                    <td>{{ row["planet_houses"] }}</td>
+                                    <td>{{ row["star_lord"] }}</td>
+                                    <td>{{ row["star_houses"] }}</td>
+                                    <td>{{ row["sub_lord"] }}</td>
+                                    <td>{{ row["sub_houses"] }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="sj-empty">
+                        <div class="sj-empty-text">Generate a chart to view<br>the KP Grid</div>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- ================================================
+                     PLANETS TAB
+                ================================================ -->
+                <div id="planets" class="section">
+
+                    {% if planets %}
+                    <div class="sj-section-title">Planetary Positions</div>
+                    <div class="sj-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Planet</th>
+                                    <th>Sign</th>
+                                    <th>Degree</th>
+                                    <th>Sign Degree</th>
+                                    <th>Nakshatra</th>
+                                    <th>Sub</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in planets %}
+                                <tr>
+                                    <td>{{ p.planet }}</td>
+                                    <td>{{ p.sign }}</td>
+                                    <td>{{ p.degree }}</td>
+                                    <td>{{ p.sign_degree }}</td>
+                                    <td>{{ p.nak }}</td>
+                                    <td>{{ p.sub }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="sj-empty">
+                        <div class="sj-empty-text">Generate a chart to view<br>Planetary Positions</div>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- ================================================
+                     CUSPS TAB
+                ================================================ -->
+                <div id="cusps" class="section">
+
+                    {% if cusps %}
+                    <div class="sj-section-title">Cuspal Houses</div>
+                    <div class="sj-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>House</th>
+                                    <th>Degree</th>
+                                    <th>Sign</th>
+                                    <th>Sign Degree</th>
+                                    <th>Nakshatra</th>
+                                    <th>Sub Lord</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for c in cusps %}
+                                <tr>
+                                    <td>{{ c.house }}</td>
+                                    <td>{{ c.degree }}</td>
+                                    <td>{{ c.sign }}</td>
+                                    <td>{{ c.sign_degree }}</td>
+                                    <td>{{ c.nak }}</td>
+                                    <td>{{ c.sub }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="sj-empty">
+                        <div class="sj-empty-text">Generate a chart to view<br>Cuspal Houses</div>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- ================================================
+                     KP 249 TAB
+                ================================================ -->
+                <div id="kp249" class="section">
+
+                    {% if kp_249 %}
+                    <div class="sj-section-title">KP 249 Sub-Lord Table</div>
+                    <div class="sj-table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Sign Lord</th>
+                                    <th>Nak. Lord</th>
+                                    <th>Sub Lord</th>
+                                    <th>Start DMS</th>
+                                    <th>End DMS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in kp_249 %}
+                                <tr>
+                                    <td>{{ row.serial }}</td>
+                                    <td>{{ row.sign_lord }}</td>
+                                    <td>{{ row.nak_lord }}</td>
+                                    <td>{{ row.sub_lord }}</td>
+                                    <td>{{ row.start_dms }}</td>
+                                    <td>{{ row.end_dms }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="sj-empty">
+                        <div class="sj-empty-text">Generate a chart to view<br>KP 249 Table</div>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- ================================================
+                     DASA TAB
+                ================================================ -->
+                <div id="dasa" class="section">
+
+                    <div class="sj-section-title">Vimshottari Dasa Navigator</div>
+
+                    {% if current_dasa %}
+                    <div class="current-dasa-box">
+                        <b>Current Running Dasa</b>
+                        {{ current_dasa.maha }} → {{ current_dasa.antar }} → {{ current_dasa.pratyantar }}
+                        <br>
+                        <span style="color:var(--text-muted);font-size:13px;">
+                            {{ current_dasa.start }} → {{ current_dasa.end }}
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    {% if dasa_tree %}
+                        {% for maha in dasa_tree %}
+                        <details class="maha-box">
+                            <summary>
+                                <strong>{{ maha.lord }} Mahadasa</strong>
+                                &nbsp;|&nbsp;
+                                {{ maha.start.strftime("%d-%m-%Y") }}
+                                →
+                                {{ maha.end.strftime("%d-%m-%Y") }}
+                            </summary>
+
+                            {% for bhukti in maha.bhukti %}
+                            <details class="bhukti-box">
+                                <summary>
+                                    {{ bhukti.lord }} Bhukti
+                                    &nbsp;|&nbsp;
+                                    {{ bhukti.start.strftime("%d-%m-%Y") }}
+                                    →
+                                    {{ bhukti.end.strftime("%d-%m-%Y") }}
+                                </summary>
+
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Antar</th>
+                                            <th>Start</th>
+                                            <th>End</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for antar in bhukti.antar %}
+                                        <tr>
+                                            <td>{{ antar.lord }}</td>
+                                            <td>{{ antar.start.strftime("%d-%m-%Y %H:%M") }}</td>
+                                            <td>{{ antar.end.strftime("%d-%m-%Y %H:%M") }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+
+                            </details>
+                            <br>
+                            {% endfor %}
+
+                        </details>
+                        <br>
+                        {% endfor %}
+
+                    {% elif not current_dasa %}
+                    <div class="sj-empty">
+                        <div class="sj-empty-text">Generate a natal chart to view<br>Vimshottari Dasa</div>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <!-- ================================================
+                     TRANSIT TAB
+                     (inner HTML preserved verbatim — only chrome restyled via CSS)
+                ================================================ -->
+                <div id="transit" class="section" style="display:none;">
+
+                    <div class="transit-main">
+
+                        <!-- LEFT CHART -->
+                        <div class="chart-section">
+                            <div id="transitChart">
+                                <div id="transitChartInner"></div>
+                            </div>
+                            <div class="transit-footer">
+                                <div id="transitDateTime"></div>
+                                <div id="runningDasa"></div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT PANEL -->
+                        <div class="right-section">
+
+                            <div class="table-panel">
+                                <div class="panel-title">Current Planet Position</div>
+                                <table id="transitTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Planet</th><th>Sign</th><th>Degree</th>
+                                            <th>Lord</th><th>STL</th><th>SL</th><th>SSL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+                            <div class="table-panel">
+                                <div class="panel-title">Planet Position At Birth Time</div>
+                                <table id="natalTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Planet</th><th>Sign</th><th>Degree</th>
+                                            <th>Lord</th><th>STL</th><th>SL</th><th>SSL</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+
+                            <div class="bottom-options">
+                                <select><option>North Indian</option></select>
+                                <select><option>Asc Chart</option></select>
+                            </div>
+
+                        </div>
+
+                        <!-- BUTTON PANEL -->
+                        <div class="button-panel">
+                            <button onclick="setFast()">Fast</button>
+                            <button onclick="setSlow()">Slow</button>
+                            <button onclick="stopTransit()">End</button>
+                            <button onclick="reverseTransit()">Reverse</button>
+                            <button onclick="stepForward()">Forward</button>
+                            <button onclick="stepBackward()">Backward</button>
+                            <button onclick="startTransit()">Start</button>
+                            <button onclick="pauseTransit()">Pause</button>
+                            <button onclick="replayTransit()">Replay</button>
+                            <button onclick="setRealtime()">Real Time</button>
+                            <button onclick="setTransitMode('hour')">Hourly</button>
+                            <button onclick="setTransitMode('day')">Daily</button>
+                            <button onclick="setTransitMode('week')">Weekly</button>
+                            <button onclick="setTransitMode('month')">Monthly</button>
+                            <button onclick="setTransitMode('year')">Yearly</button>
+                            <button onclick="setTransitDate()">Set Date</button>
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- /transit -->
+
+            </div>
+            <!-- /sj-content -->
+
+        </div>
+        <!-- /sj-main -->
+
+    </div>
+    <!-- /sj-layout -->
+
+    
+<!-- ==========================
+     NORTH RENDERER
+========================== -->
+
+<script src="/static/js/renderer/north_constants.js"></script>
+
+<script src="/static/js/renderer/north_geometry.js"></script>
+
+<script src="/static/js/renderer/north_theme.js"></script>
+
+<script src="/static/js/renderer/north_labels.js"></script>
+
+<script src="/static/js/renderer/north_house_renderer.js?v=20261024-NATAL-BHAV-NIRAYANA-CUSP-SIGN-FIX-V4"></script>
+
+<script src="/static/js/renderer/north_slots.js"></script>
+
+<script src="/static/js/renderer/north_chart_renderer.js"></script>
+
+<script src="/static/js/renderer/north_renderer.js"></script>
+
+<script src="/static/js/renderer/north_debug.js"></script>
+
+<!-- ==========================
+     APPLICATION
+========================== -->
+
+<script src="/static/js/app/api.js"></script>
+
+<script src="/static/js/app/cache.js"></script>
+
+<script src="/static/js/app/chart.js"></script>
+
+<script src="/static/js/app/workspace.js?v=20261024-NATAL-BHAV-NIRAYANA-CUSP-SIGN-FIX-V4"></script>
+
+<script src="/static/js/app/transit.js"></script>
+
+<script src="/static/js/transit_chart.js"></script>
+	
+
+
+<script>
+/* Natal entry flow only. Reuses the existing form and /generate pipeline. */
+(function () {
+    "use strict";
+    var originalParent = null;
+    var originalNext = null;
+    var form = null;
+    var originalSubmitLabel = null;
+
+    function isNatalEntry() {
+        return (window.location.pathname || "").toLowerCase().replace(/\/$/, "") === "/natal_entry";
+    }
+    function getElements() {
+        return {
+            landing: document.getElementById("sjNatalLanding"),
+            capture: document.getElementById("sjNatalCapture"),
+            slot: document.getElementById("sjNatalCaptureSlot"),
+            form: document.getElementById("mainForm")
+        };
+    }
+    function hideSidebarFormOnEntry() {
+        if (!isNatalEntry()) return;
+        var els = getElements();
+        if (els.form) {
+            els.form.style.display = "none";
+            els.form.classList.remove("sj-entry-sidebar-form");
+        }
+        var moduleForm = document.getElementById("moduleForm");
+        if (moduleForm) moduleForm.classList.remove("open");
+        var actions = document.querySelector(".sj-landing-actions");
+        if (actions) actions.style.display = "none";
+    }
+
+    window.beginNatalCapture = function (event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!isNatalEntry()) return;
+        var els = getElements();
+        form = els.form;
+        if (!els.landing || !els.capture || !els.slot || !form) {
+            console.error("[SutraJyotish] Natal capture screen could not initialize.", els);
+            return;
+        }
+        if (!originalParent) {
+            originalParent = form.parentNode;
+            originalNext = form.nextSibling;
+        }
+        var natalMode = document.getElementById("mode-natal");
+        if (natalMode) natalMode.checked = true;
+        if (typeof window.toggleMode === "function") window.toggleMode();
+
+        var submitButton = form.querySelector('button[type="submit"]');
+        if (submitButton) {
+            if (originalSubmitLabel === null) originalSubmitLabel = submitButton.textContent;
+            submitButton.textContent = "GENERATE NATAL CHART";
+        }
+
+        // Move the original form into the main content capture panel, preserving POST /generate.
+        els.slot.appendChild(form);
+        form.style.display = "block";
+        form.classList.add("sj-entry-sidebar-form");
+        els.landing.hidden = true;
+        els.capture.hidden = false;
+        var content = document.querySelector(".sj-content");
+        if (content) content.classList.remove("sj-landing-main");
+        var dob = document.getElementById("dob");
+        if (dob) {
+            try { dob.focus({ preventScroll: true }); } catch (_) { dob.focus(); }
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.returnToNatalLanding = function (event) {
+        if (event) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        if (!isNatalEntry()) return;
+        var els = getElements();
+        if (form && originalParent) {
+            if (originalNext && originalNext.parentNode === originalParent) originalParent.insertBefore(form, originalNext);
+            else originalParent.appendChild(form);
+            form.style.display = "none";
+            var submitButton = form.querySelector('button[type="submit"]');
+            if (submitButton && originalSubmitLabel !== null) submitButton.textContent = originalSubmitLabel;
+        }
+        if (els.landing) els.landing.hidden = false;
+        if (els.capture) els.capture.hidden = true;
+        var content = document.querySelector(".sj-content");
+        if (content) content.classList.add("sj-landing-main");
+        hideSidebarFormOnEntry();
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+        hideSidebarFormOnEntry();
+        var begin = document.querySelector(".sj-natal-start");
+        if (begin) begin.addEventListener("click", window.beginNatalCapture);
+        var back = document.querySelector(".sj-natal-capture-back");
+        if (back) back.addEventListener("click", window.returnToNatalLanding);
+    });
+})();
+</script>
+
+<script>
+/* SUTRA NATAL PLATFORM ENTRY ROUTER */
+(function () {
+    "use strict";
+
+    function openFreshNatalEntry(event) {
+        var target = event.target;
+        if (!target) return;
+
+        var natal = target.closest &&
+                    target.closest('[data-module="natal"]');
+
+        if (!natal) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (event.stopImmediatePropagation) {
+            event.stopImmediatePropagation();
+        }
+
+        console.log(
+            "[SutraJyotish] Platform -> Natal: starting fresh birth-details workflow."
+        );
+
+        window.location.assign("/natal_entry");
+    }
+
+    document.addEventListener("click", openFreshNatalEntry, true);
+
+    console.log(
+        "[SutraJyotish] Natal platform entry router ready."
+    );
+})();
+</script>
+
+<script>
+/* SutraJyotish V1 — optional person profile persistence.
+   Name/Gender are descriptive metadata and never affect calculations. */
+(function () {
+    function restoreProfile() {
+        fetch('/workspace_data', {cache: 'no-store'})
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+                if (!data) return;
+                var name = document.getElementById('person_name');
+                var gender = document.getElementById('gender');
+                if (name && !name.value && data.person_name) name.value = data.person_name;
+                if (gender && !gender.value && data.gender) gender.value = data.gender;
+            })
+            .catch(function () {});
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreProfile);
+    else restoreProfile();
+})();
+</script>
+
+<script>
+/* NATAL ENTRY CITY LOOKUP — isolated UI helper.
+   Calls the existing /natal_geocode endpoint; does not alter chart calculations. */
+(function () {
+  "use strict";
+  const place = document.getElementById("place");
+  const lat = document.getElementById("lat");
+  const lon = document.getElementById("lon");
+  const timezone = document.getElementById("timezone");
+  const status = document.getElementById("natalPlaceStatus");
+  if (!place || !lat || !lon) return;
+
+  let timer = null;
+  let controller = null;
+  let requestVersion = 0;
+  let lastSuccessfulQuery = "";
+
+  function setStatus(message, isError) {
+    if (!status) return;
+    status.textContent = message;
+    status.style.color = isError ? "var(--danger)" : "var(--text-muted)";
+  }
+
+  async function lookupNatalPlace(force) {
+    const city = place.value.trim();
+    if (city.length < 2) {
+      setStatus("Enter at least 2 characters for the birth city.", false);
+      return;
+    }
+    const queryKey = city.toLocaleLowerCase();
+    if (!force && queryKey === lastSuccessfulQuery) return;
+
+    if (controller) controller.abort();
+    controller = new AbortController();
+    const thisVersion = ++requestVersion;
+    setStatus("Finding coordinates for " + city + "…", false);
+
+    try {
+      const params = new URLSearchParams({ place: city });
+      const response = await fetch("/natal_geocode?" + params.toString(), {
+        method: "GET",
+        cache: "no-store",
+        headers: { "Accept": "application/json" },
+        signal: controller.signal
+      });
+      const data = await response.json();
+      if (thisVersion !== requestVersion) return;
+      if (!response.ok || !data || !data.success ||
+          !Number.isFinite(Number(data.latitude)) ||
+          !Number.isFinite(Number(data.longitude))) {
+        throw new Error((data && data.error) || "City not found.");
+      }
+
+      // Apply only the response for the most recently requested city.
+      lat.value = Number(data.latitude).toFixed(6);
+      lon.value = Number(data.longitude).toFixed(6);
+      lat.dispatchEvent(new Event("change", { bubbles: true }));
+      lon.dispatchEvent(new Event("change", { bubbles: true }));
+
+      if (timezone && data.timezone) {
+        let option = Array.from(timezone.options).find(o => o.value === data.timezone);
+        if (!option) {
+          option = new Option(data.timezone, data.timezone);
+          timezone.add(option);
+        }
+        timezone.value = data.timezone;
+        timezone.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      lastSuccessfulQuery = queryKey;
+      const tzText = data.timezone ? " Timezone: " + data.timezone + "." :
+        " Timezone was not resolved automatically; please select it.";
+      setStatus("Coordinates updated for " + (data.place || city) +
+        ": " + Number(data.latitude).toFixed(6) + ", " +
+        Number(data.longitude).toFixed(6) + "." + tzText, false);
+    } catch (error) {
+      if (error.name === "AbortError" || thisVersion !== requestVersion) return;
+      // Do not silently submit coordinates left over from a previously selected city.
+      lat.value = "";
+      lon.value = "";
+      setStatus((error.message || "Location lookup failed") +
+        " Check the city spelling or enter latitude/longitude manually.", true);
+    }
+  }
+
+  place.addEventListener("input", function () {
+    clearTimeout(timer);
+    // Prevent old-city coordinates being submitted while a new city is being resolved.
+    lat.value = "";
+    lon.value = "";
+    lastSuccessfulQuery = "";
+    if (controller) controller.abort();
+    requestVersion++;
+    setStatus("City changed. Waiting to update coordinates…", false);
+    timer = setTimeout(function () { lookupNatalPlace(false); }, 650);
+  });
+
+  place.addEventListener("change", function () {
+    clearTimeout(timer);
+    lookupNatalPlace(false);
+  });
+  place.addEventListener("blur", function () {
+    clearTimeout(timer);
+    lookupNatalPlace(false);
+  });
+  place.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      clearTimeout(timer);
+      lookupNatalPlace(false);
+    }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const place = document.getElementById("horary_place");
+  const lat = document.getElementById("horary_latitude");
+  const lon = document.getElementById("horary_longitude");
+  const status = document.getElementById("place_status");
+  if (!place || !lat || !lon) return;
+
+  let timer = null;
+  let controller = null;
+
+  async function lookupPlace() {
+    const value = place.value.trim();
+    if (value.length < 2) return;
+    if (controller) controller.abort();
+    controller = new AbortController();
+    if (status) status.textContent = "Finding coordinates…";
+
+    try {
+      const response = await fetch(
+        "/horary_geocode?place=" + encodeURIComponent(value),
+        { headers: { "Accept": "application/json" }, signal: controller.signal }
+      );
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || "Place not found");
+
+      // Auto-fill convenience only. Fields remain editable.
+      lat.value = Number(data.latitude).toFixed(6);
+      lon.value = Number(data.longitude).toFixed(6);
+      if (status) status.textContent =
+        "Coordinates auto-filled — edit if required (e.g. 028.39 N / 077.13 E).";
+    } catch (error) {
+      if (error.name !== "AbortError" && status)
+        status.textContent = "Place not found — enter coordinates manually.";
+    }
+  }
+
+  place.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(lookupPlace, 900);
+  });
+  place.addEventListener("blur", lookupPlace);
+  place.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      clearTimeout(timer);
+      lookupPlace();
+    }
+  });
+
+  // No listeners on latitude/longitude: editing them never re-geocodes.
+})();
+</script>
+
+<script>
+/* SUTRA NATAL CAPTURE FIX — single controller; keep the existing /generate form. */
+(function () {
+  "use strict";
+  function el(id) { return document.getElementById(id); }
+  function isEntryRoute() {
+    var path = (window.location.pathname || "").toLowerCase().replace(/\/$/, "");
+    return path === "/natal_entry" || path === "/natal";
+  }
+  function mountCapture(forceOpen) {
+    var landing = el("sjNatalLanding"), capture = el("sjNatalCapture");
+    var slot = el("sjNatalCaptureSlot"), form = el("mainForm");
+    if (!capture || !slot || !form) {
+      console.error("[SutraJyotish] Natal birth form mount failed: required element missing.",
+        {capture: !!capture, slot: !!slot, form: !!form});
+      return false;
+    }
+    if (!form.__sjParent) {
+      form.__sjParent = form.parentNode;
+      form.__sjNext = form.nextSibling;
+    }
+    if (form.parentNode !== slot) slot.appendChild(form);
+    form.style.display = "block";
+    form.style.width = "100%";
+    form.style.maxWidth = "none";
+    var moduleForm = el("moduleForm");
+    if (moduleForm) moduleForm.classList.add("open");
+    var natal = el("natalFields"), horary = el("horaryFields");
+    if (natal) natal.style.display = "block";
+    if (horary) horary.style.display = "none";
+    var mode = el("mode-natal");
+    if (mode) mode.checked = true;
+    if (landing) landing.hidden = !!forceOpen;
+    capture.hidden = !forceOpen;
+    document.body.classList.toggle("sj-natal-capture-open", !!forceOpen);
+    if (forceOpen) {
+      var content = document.querySelector(".sj-content");
+      if (content) content.classList.remove("sj-landing-main");
+      var first = el("dob") || el("person_name");
+      if (first) { try { first.focus({preventScroll:true}); } catch (_) {} }
+    }
+    return false;
+  }
+  window.beginNatalCapture = function (event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    return mountCapture(true);
+  };
+  window.returnToNatalLanding = function (event) {
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    var form = el("mainForm"), capture = el("sjNatalCapture"), landing = el("sjNatalLanding");
+    if (form && form.__sjParent) {
+      if (form.__sjNext && form.__sjNext.parentNode === form.__sjParent) form.__sjParent.insertBefore(form, form.__sjNext);
+      else form.__sjParent.appendChild(form);
+      form.style.display = "none";
+    }
+    if (capture) capture.hidden = true;
+    if (landing) landing.hidden = false;
+    document.body.classList.remove("sj-natal-capture-open");
+    return false;
+  };
+  document.addEventListener("DOMContentLoaded", function () {
+    if (isEntryRoute()) {
+      // Direct /natal_entry visits must show the fields immediately; no empty card.
+      mountCapture(true);
+    }
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+"use strict";
+var rules={"Sun":[7],"Moon":[7],"Mars":[4,7,10],"Rahu":[5,9],"Ketu":[5,9],"Venus":[7],"Jupiter":[5,7,9],"Saturn":[3,7,10],"Neptune":[7],"Pluto":[7],"Uranus":[7],"Mercury":[7]};
+var signs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+var alias={"ari":0,"aries":0,"1":0,"tau":1,"taurus":1,"2":1,"gem":2,"gemini":2,"3":2,"can":3,"cancer":3,"4":3,"leo":4,"5":4,"vir":5,"virgo":5,"6":5,"lib":6,"libra":6,"7":6,"sco":7,"scorpio":7,"8":7,"sag":8,"sagittarius":8,"9":8,"cap":9,"capricorn":9,"10":9,"aqu":10,"aquarius":10,"11":10,"pis":11,"pisces":11,"12":11};
+function norm(v){return (v||"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");}
+function draw(){
+ var table=document.getElementById("sjAspectsTable"); if(!table)return;
+ var body=table.querySelector("tbody"), planets=[];
+ document.querySelectorAll("#planets table tbody tr").forEach(function(row){
+  var c=row.querySelectorAll("td"); if(c.length<2)return;
+  var n=(c[0].textContent||"").trim(), s=norm(c[1].textContent);
+  var idx=Object.prototype.hasOwnProperty.call(alias,s)?alias[s]:signs.indexOf(s);
+  if(n&&idx>=0)planets.push({name:n,sign:idx});
+ });
+ body.textContent="";
+ if(!planets.length){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="Planet sign data unavailable in Planets tab.";tr.appendChild(td);body.appendChild(tr);return;}
+ var lookup={};planets.forEach(function(p){lookup[p.name.toLowerCase()]=p;});
+ Object.keys(rules).forEach(function(name){
+  var src=lookup[name.toLowerCase()];if(!src)return;var targets=[];
+  rules[name].forEach(function(h){var t=(src.sign+h-1)%12;planets.forEach(function(p){if(p.sign===t&&targets.indexOf(p.name)<0)targets.push(p.name);});});
+  var tr=document.createElement("tr");
+  [src.name,rules[name].map(function(h){return h+"th";}).join(", "),targets.length?targets.join(", "):"—"].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+  body.appendChild(tr);
+ });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",draw);else draw();
+})();
+</script>
+
+<script src="/static/js/app/sutra_unified_header.js?v=20261015-NATAL-ENTRY-NO-FILE-2"></script>
+
+<script>
+/* SutraJyotish Natal Aspects: compute from Jinja-rendered planets, independent of tab visibility. */
+(function () {
+  "use strict";
+  var rules = {
+    "Sun":[7], "Moon":[7], "Mars":[4,7,10], "Rahu":[5,9], "Ketu":[5,9],
+    "Venus":[7], "Jupiter":[5,7,9], "Saturn":[3,7,10],
+    "Neptune":[7], "Pluto":[7], "Uranus":[7], "Mercury":[7]
+  };
+  var signOrder = ["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+  var aliases = {
+    "ari":0,"aries":0,"1":0,"tau":1,"taurus":1,"2":1,"gem":2,"gemini":2,"3":2,"can":3,"cancer":3,"4":3,
+    "leo":4,"5":4,"vir":5,"virgo":5,"6":5,"lib":6,"libra":6,"7":6,"sco":7,"scorpio":7,"8":7,
+    "sag":8,"sagittarius":8,"9":8,"cap":9,"capricorn":9,"10":9,"aqu":10,"aquarius":10,"11":10,"pis":11,"pisces":11,"12":11
+  };
+  function norm(s){ return String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g,""); }
+  function signIndex(s){
+    var v=norm(s);
+    if(Object.prototype.hasOwnProperty.call(aliases,v)) return aliases[v];
+    return signOrder.indexOf(v);
+  }
+  function parsePayload(){
+    var node=document.getElementById("sjAspectPlanetData");
+    if(!node) return [];
+    try { return JSON.parse(node.textContent || "[]"); } catch(e) { console.error("Aspect planet payload invalid",e); return []; }
+  }
+  function build(){
+    var table=document.getElementById("sjAspectsTable");
+    if(!table) return;
+    var tbody=table.querySelector("tbody");
+    if(!tbody) return;
+    var payload=parsePayload();
+    var planets=payload.map(function(p){
+      return {name:String(p.name||"").trim(), sign:signIndex(p.sign)};
+    }).filter(function(p){return p.name && p.sign>=0;});
+    tbody.textContent="";
+    function message(text){
+      var tr=document.createElement("tr"),td=document.createElement("td");
+      td.colSpan=3;td.textContent=text;tr.appendChild(td);tbody.appendChild(tr);
+    }
+    if(!planets.length){message("Planetary sign data was not supplied by the Natal chart.");return;}
+    var byName={};
+    planets.forEach(function(p){byName[p.name.toLowerCase()]=p;});
+    Object.keys(rules).forEach(function(ruleName){
+      var source=byName[ruleName.toLowerCase()];
+      if(!source) return;
+      var targetNames=[];
+      rules[ruleName].forEach(function(house){
+        var targetSign=(source.sign+house-1)%12;
+        planets.forEach(function(p){
+          if(p.sign===targetSign && targetNames.indexOf(p.name)===-1) targetNames.push(p.name);
+        });
+      });
+      var tr=document.createElement("tr");
+      [source.name,rules[ruleName].map(function(h){return h+"th";}).join(", "),targetNames.length?targetNames.join(", "):"—"].forEach(function(value){
+        var td=document.createElement("td");td.textContent=value;tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    if(!tbody.children.length) message("No supported planets were found in the Natal chart data.");
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",build); else build();
+})();
+</script>
+
+</body>
+</html>

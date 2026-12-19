@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SutraJyotish Match Making Workspace</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/match_making.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sutrajyotish-premium-light.css') }}?v=20261204-premium-light-2">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/match_making-premium-light.css') }}?v=20261204-mm-light-1">
+
+<!-- Existing frozen North Indian renderer dependencies -->
+<script src="{{ url_for('static', filename='js/renderer/north_constants.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_geometry.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_labels.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_layout_registry.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_layout_strategy.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_chart_data_adapter.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_slots.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_house_renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_chart_renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer/north_debug.js') }}"></script>
+</head>
+
+<body class="sj-theme">
+<div class="mm-page">
+
+<header class="mm-header">
+  <div>
+    <div class="mm-brand">SUTRAJYOTISH</div>
+    <div class="mm-sub">MATCH MAKING WORKSPACE</div>
+  </div>
+  <div class="mm-header-actions">
+    <a class="mm-btn" href="/">Home</a>
+    <button class="mm-btn" type="button" onclick="window.print()">Print</button>
+  </div>
+</header>
+
+<section class="mm-intro">
+  <div>
+    <h1>Match Making</h1>
+    <p>
+      Generate the complete analytical workspace for Person A and Person B.
+      Compatibility interpretation remains with the astrologer.
+    </p>
+  </div>
+  <div class="mm-freeze-note">V1.4 · MATCH MAKING ONLY</div>
+</section>
+
+<section class="mm-input-grid">
+  <div class="mm-card">
+    <div class="mm-person-head">
+      <span class="mm-person-badge">A</span>
+      <div><h2>Person A</h2><small>Birth profile</small></div>
+    </div>
+    <label>Name<input id="a_name" autocomplete="name"></label>
+    <label>Date of Birth<input id="a_dob" type="date"></label>
+    <label>Time of Birth<input id="a_tob" type="time" step="1"></label>
+    <label>Place<input id="a_place" autocomplete="address-level2"></label>
+    <div id="a_place_status" class="mm-place-status"></div>
+    <div class="mm-row">
+      <label>Latitude<input id="a_lat" type="number" step="any" readonly></label>
+      <label>Longitude<input id="a_lon" type="number" step="any" readonly></label>
+    </div>
+    <label>Timezone<input id="a_timezone" value="Asia/Kolkata"></label>
+  </div>
+
+  <div class="mm-card">
+    <div class="mm-person-head">
+      <span class="mm-person-badge">B</span>
+      <div><h2>Person B</h2><small>Birth profile</small></div>
+    </div>
+    <label>Name<input id="b_name" autocomplete="name"></label>
+    <label>Date of Birth<input id="b_dob" type="date"></label>
+    <label>Time of Birth<input id="b_tob" type="time" step="1"></label>
+    <label>Place<input id="b_place" autocomplete="address-level2"></label>
+    <div id="b_place_status" class="mm-place-status"></div>
+    <div class="mm-row">
+      <label>Latitude<input id="b_lat" type="number" step="any" readonly></label>
+      <label>Longitude<input id="b_lon" type="number" step="any" readonly></label>
+    </div>
+    <label>Timezone<input id="b_timezone" value="Asia/Kolkata"></label>
+  </div>
+</section>
+
+<div class="mm-generate-bar">
+  <button id="generateMatch" type="button" class="mm-generate">
+    GENERATE MATCH MAKING
+  </button>
+  <span id="mmStatus"></span>
+</div>
+
+<section id="results" hidden>
+  <div class="mm-result-head">
+    <div>
+      <h2 id="resultTitle"></h2>
+      <div class="mm-result-subtitle">Astrology + Sutra Grid + Vimshottari Dasa + Numerology</div>
+    </div>
+    <button class="mm-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="mm-person-results">
+
+    <!-- ========================= PERSON A ========================= -->
+    <article class="mm-result-card">
+      <div class="mm-result-person">
+        <span class="mm-person-badge">A</span>
+        <div><h3 id="aTitle">Person A</h3><div id="aSummary" class="mm-summary"></div></div>
+      </div>
+
+      <section class="mm-module">
+        <h4>Lagna Chart (Rasi)</h4>
+        <div id="aLagna" class="mm-chart-container"></div>
+      </section>
+
+      <section class="mm-module">
+        <h4>Sutra Grid</h4>
+        <div id="aGrid" class="mm-panel-host"></div>
+      </section>
+
+      <section class="mm-module">
+        <h4>Vimshottari Dasa</h4>
+        <div id="aDasa" class="mm-panel-host"></div>
+      </section>
+
+      <section class="mm-module">
+        <h4>Numerology Charts</h4>
+        <div id="aNum" class="mm-panel-host"></div>
+      </section>
+    </article>
+
+    <!-- ========================= PERSON B ========================= -->
+    <article class="mm-result-card">
+      <div class="mm-result-person">
+        <span class="mm-person-badge">B</span>
+        <div><h3 id="bTitle">Person B</h3><div id="bSummary" class="mm-summary"></div></div>
+      </div>
+
+      <section class="mm-module">
+        <h4>Lagna Chart (Rasi)</h4>
+        <div id="bLagna" class="mm-chart-container"></div>
+      </section>
+
+      <section class="mm-module">
+        <h4>Sutra Grid</h4>
+        <div id="bGrid" class="mm-panel-host"></div>
+      </section>
+
+      <section class="mm-module">
+        <h4>Vimshottari Dasa</h4>
+        <div id="bDasa" class="mm-panel-host"></div>
+      </section>
+
+      <section class="mm-module">
+        <h4>Numerology Charts</h4>
+        <div id="bNum" class="mm-panel-host"></div>
+      </section>
+    </article>
+
+  </div>
+
+  <!-- MATCH MAKING V1.5: full-width Sutra Grid comparison -->
+  <section id="sutraComparison" class="mm-module mm-sutra-comparison">
+    <div class="mm-sutra-comparison-head">
+      <div>
+        <h2>Sutra Grid Comparison</h2>
+        <p>Side-by-side KP/Sutra significator map for Person A and Person B.</p>
+      </div>
+      <span class="mm-review-badge">ASTROLOGER REVIEW</span>
+    </div>
+    <div class="mm-sutra-compare-grid">
+      <div class="mm-sutra-person-card">
+        <h3 id="sutraCompareATitle">Person A</h3>
+        <div id="sutraCompareA" class="mm-sutra-table-host">
+          <div class="mm-empty">Sutra Grid will appear after generation.</div>
+        </div>
+      </div>
+      <div class="mm-sutra-person-card">
+        <h3 id="sutraCompareBTitle">Person B</h3>
+        <div id="sutraCompareB" class="mm-sutra-table-host">
+          <div class="mm-empty">Sutra Grid will appear after generation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- MATCH MAKING V1.6.1: Traditional Vedic Gun Milan / Ashtakoot -->
+  <section id="vedicGunMilan" class="mm-module mm-gun-milan">
+    <div class="mm-gun-head">
+      <div>
+        <h2>Vedic Gun Milan — Ashtakoot Matching</h2>
+        <p>Traditional 36-point Vedic marriage matching for astrologer review.</p>
+      </div>
+      <span class="mm-review-badge">TRADITIONAL VEDIC</span>
+    </div>
+    <div class="mm-gun-summary">
+      <div><span>Total Gun</span><strong id="gunTotal">— / 36</strong></div>
+      <div><span>Percentage</span><strong id="gunPercent">—</strong></div>
+      <div><span>Nadi</span><strong id="gunNadi">—</strong></div>
+      <div><span>Overall</span><strong id="gunOverall">—</strong></div>
+    </div>
+    <div class="mm-gun-grid">
+      <div class="mm-gun-person">
+        <h3 id="gunPersonATitle">Person A</h3>
+        <div id="gunPersonAInfo" class="mm-gun-info">Waiting for generation.</div>
+      </div>
+      <div class="mm-gun-person">
+        <h3 id="gunPersonBTitle">Person B</h3>
+        <div id="gunPersonBInfo" class="mm-gun-info">Waiting for generation.</div>
+      </div>
+    </div>
+    <div class="mm-gun-table-wrap">
+      <table class="mm-gun-table">
+        <thead>
+          <tr><th>#</th><th>Gun / Aspect</th><th>Person A</th><th>Person B</th><th>Max</th><th>Points</th><th>Result</th></tr>
+        </thead>
+        <tbody id="gunMilanBody"></tbody>
+        <tfoot>
+          <tr><th colspan="4">Total</th><th>36</th><th id="gunFooterTotal">—</th><th id="gunFooterResult">—</th></tr>
+        </tfoot>
+      </table>
+    </div>
+    <div id="gunMilanNotes" class="mm-gun-notes"></div>
+    <div class="mm-gun-disclaimer">
+      Traditional Ashtakoot Gun Milan is an additional Vedic matching reference.
+      Final compatibility should be reviewed by an astrologer along with the complete horoscopes,
+      Sutra Grid, Dasha and other relevant factors.
+    </div>
+  </section>
+
+
+
+  <section class="mm-analysis">
+    <div class="mm-analysis-head">
+      <div>
+        <h2>Astrologer Analysis</h2>
+        <p>Review both complete workspaces and record the professional assessment.</p>
+      </div>
+      <span class="mm-review-badge">MANUAL REVIEW</span>
+    </div>
+    <textarea id="astrologerAnalysis"
+      placeholder="Enter astrologer's observations, strengths, concerns and final assessment..."></textarea>
+  </section>
+</section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const v = id => ($(id) && ($(id).value || "").trim()) || "";
+
+  function esc(x) {
+    return String(x == null ? "" : x)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function person(prefix) {
+    return {
+      name: v(prefix + "_name"),
+      dob: v(prefix + "_dob"),
+      tob: v(prefix + "_tob"),
+      place: v(prefix + "_place"),
+      lat: v(prefix + "_lat"),
+      lon: v(prefix + "_lon"),
+      timezone: v(prefix + "_timezone") || "Asia/Kolkata"
+    };
+  }
+
+  function makeWorkspacePayload(input, result) {
+    const birthDate = input.dob;
+    const birthTime = input.tob;
+    const lagna = result.lagna_chart_workspace || result.lagna_chart || {};
+    const bhav = result.bhav_chart || {};
+
+    return Object.assign({}, result, {
+      name: input.name,
+      birth_date: birthDate,
+      birthDate: birthDate,
+      dob: birthDate,
+      birth_time: birthTime,
+      birthTime: birthTime,
+      birth_datetime: birthDate + " " + birthTime,
+      birth_datetime_display: birthDate + " " + birthTime,
+      birth_details: Object.assign({}, result.birth_details || {}, {
+        dob: birthDate,
+        tob: birthTime,
+        place: input.place,
+        latitude: result.birth_details && result.birth_details.latitude != null
+          ? result.birth_details.latitude : Number(input.lat),
+        longitude: result.birth_details && result.birth_details.longitude != null
+          ? result.birth_details.longitude : Number(input.lon),
+        timezone: input.timezone
+      }),
+      lagna_chart_workspace: lagna,
+      lagna_chart: result.lagna_chart || lagna,
+      bhav_chart: bhav,
+      planets: result.planets || [],
+      kp_grid: result.kp_grid || [],
+      dasa_tree: result.dasa_tree || [],
+      vimshottari_rows: result.vimshottari_rows || [],
+      current_dasa: result.current_dasa || {},
+      numerology: result.numerology || {}
+    });
+  }
+
+  function waitForGlobal(name, test, timeout) {
+    return new Promise(function(resolve, reject) {
+      const start = Date.now();
+      function check() {
+        try {
+          if (test()) return resolve(window[name]);
+        } catch (_) {}
+        if (Date.now() - start > timeout) {
+          return reject(new Error(name + " renderer did not load."));
+        }
+        setTimeout(check, 40);
+      }
+      check();
+    });
+  }
+
+  function renderNorthChart(container, chart, data, mode) {
+    if (!container) return false;
+    container.innerHTML = "";
+
+    chart = (chart && typeof chart === "object") ? chart : {};
+    data = (data && typeof data === "object") ? data : {};
+
+    const asc = Number(data.asc_sign || chart.asc_sign || 0);
+    if (!Number.isInteger(asc) || asc < 1 || asc > 12) {
+      container.innerHTML = "<div class='mm-empty'>Invalid Ascendant sign.</div>";
+      return false;
+    }
+
+    // Match Making-only chart geometry. Ascendant is always house 1.
+    // Signs increase anticlockwise from the Ascendant.
+    const signForHouse = h => (((asc + h - 2) % 12) + 1);
+
+    function planetShort(p) {
+      if (p == null) return "";
+      if (typeof p === "string") return p;
+      return p.short || p.code || p.symbol || p.name || p.planet || "";
+    }
+
+    function normalizeHouseMap(source) {
+      const out = {};
+      for (let h=1; h<=12; h++) out[h]=[];
+      const candidates=[];
+      if (chart.houses && typeof chart.houses === "object") candidates.push(chart.houses);
+      if (chart.planets_by_house && typeof chart.planets_by_house === "object") candidates.push(chart.planets_by_house);
+      if (data.houses && typeof data.houses === "object") candidates.push(data.houses);
+      candidates.forEach(src=>{
+        for(let h=1;h<=12;h++){
+          const v=src[h] ?? src[String(h)];
+          if(Array.isArray(v)) out[h]=v.map(planetShort).filter(Boolean);
+        }
+      });
+
+      // Fallback to planet.house / planet.house_no when house arrays are absent.
+      if(Object.values(out).every(a=>a.length===0) && Array.isArray(data.planets)){
+        data.planets.forEach(p=>{
+          const h=Number(p && (p.house ?? p.house_no ?? p.bhav ?? p.bhava));
+          if(h>=1 && h<=12){
+            const n=planetShort(p); if(n) out[h].push(n);
+          }
+        });
+      }
+      return out;
+    }
+
+    const houses = normalizeHouseMap(chart);
+    const planetColors = {
+      Sun:'#e53935', Moon:'#b85c00', Mars:'#e53935', Mercury:'#177245',
+      Jupiter:'#b05a00', Venus:'#d020a0', Saturn:'#173fbd', Rahu:'#7020a0',
+      Ketu:'#8b4a00', Uranus:'#175bd1', Neptune:'#175bd1', Pluto:'#175bd1'
+    };
+
+    function colorFor(name){
+      const k=String(name).toLowerCase();
+      for(const key in planetColors) if(k===key.toLowerCase() || k.startsWith(key.toLowerCase())) return planetColors[key];
+      return '#173b66';
+    }
+
+    const W=620,H=620;
+    const pts={T:[310,18],R:[602,310],B:[310,602],L:[18,310],C:[310,310],TL:[18,18],TR:[602,18],BR:[602,602],BL:[18,602]};
+    const pos={
+      1:[310,150],2:[170,72],3:[78,225],4:[78,395],5:[170,530],6:[245,558],
+      7:[310,465],8:[375,558],9:[542,395],10:[542,225],11:[450,72],12:[450,150]
+    };
+
+    const line=(a,b)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="mm-kundali-line"/>`;
+    let svg=`<svg class="mm-kundali" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lagna Chart Rasi">`;
+    svg+=`<rect x="18" y="18" width="584" height="584" class="mm-kundali-bg"/>`;
+    // North Indian geometry: two central diamonds plus corner-to-centre divisions.
+    svg+=line(pts.T,pts.R)+line(pts.R,pts.B)+line(pts.B,pts.L)+line(pts.L,pts.T);
+    svg+=line(pts.TL,pts.C)+line(pts.TR,pts.C)+line(pts.BR,pts.C)+line(pts.BL,pts.C);
+
+    for(let h=1;h<=12;h++){
+      const [x,y]=pos[h];
+      const sign=signForHouse(h);
+      svg+=`<text x="${x}" y="${y-18}" class="mm-sign-number">${sign}</text>`;
+      const names=[];
+      if(h===1) names.push('Asc');
+      houses[h].forEach(n=>{ if(!names.includes(n)) names.push(n); });
+      names.forEach((n,i)=>{
+        const yy=y+10+i*24;
+        svg+=`<text x="${x}" y="${yy}" class="mm-planet" fill="${colorFor(n)}">${String(n).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+      });
+    }
+    svg+='</svg>';
+    container.innerHTML=svg;
+    return true;
+  }
+
+  function createPanelFrame(host, kind, payload) {
+    if (!host) return null;
+
+    host.innerHTML = "";
+
+    const frame = document.createElement("iframe");
+    frame.className = "mm-panel-frame";
+    frame.title = kind + " panel";
+    frame.setAttribute("scrolling", "no");
+    frame.setAttribute("frameborder", "0");
+    host.appendChild(frame);
+
+    const safePayload = Object.assign({}, payload || {}, {
+      current_dasa: (payload && payload.current_dasa) || {},
+      running_dasa: (payload && payload.running_dasa) || "",
+      vimshottari_rows:
+        Array.isArray(payload && payload.vimshottari_rows)
+          ? payload.vimshottari_rows : [],
+      dasa_tree:
+        Array.isArray(payload && payload.dasa_tree)
+          ? payload.dasa_tree : []
+    });
+
+    const dataText = JSON.stringify(safePayload).replace(/</g, "\\u003c");
+
+    let scriptName = "";
+    let body = "";
+
+    if (kind === "sutra") {
+      scriptName = "{{ url_for('static', filename='js/panels/sutra_grid_panel.js') }}";
+      body = `
+        <div class="mm-embedded-panel">
+          <div class="panel-title">Sutra Grid</div>
+          <table id="sutraGrid" class="sutra-grid-horosoft">
+            <tbody id="sutraGridBody"></tbody>
+          </table>
+        </div>`;
+    } else if (kind === "dasa") {
+      scriptName = ""; // Match Making-only Dasa renderer; other workspaces remain untouched.
+      body = `
+        <div class="mm-embedded-panel mm-dasa-embedded">
+          <div class="panel-title">Vimshottari Dasa Navigator</div>
+          <div id="dasaNavigator" class="dasa-navigator"></div>
+        </div>`;
+    } else {
+      scriptName = "{{ url_for('static', filename='js/panels/numerology_panel.js') }}";
+      body = `
+        <div class="mm-embedded-panel">
+          <div class="panel-title">Numerology</div>
+          <div id="numerologyChartsGrid" class="numerology-charts-grid"></div>
+        </div>`;
+    }
+
+    frame.srcdoc = `
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow-x:hidden}
+body{font-family:Arial,sans-serif}
+.mm-embedded-panel{width:100%;box-sizing:border-box}
+.panel-title{font-weight:700;padding:8px 10px;background:#f4f7fb;border-bottom:1px solid #d9dee7;color:#173b66}
+.sutra-grid-horosoft{width:100%;border-collapse:collapse;font-size:12px}
+.sutra-grid-horosoft th,.sutra-grid-horosoft td{border:1px solid #d8dee8;padding:6px 7px;text-align:left}
+.sutra-grid-horosoft th{background:#173b66;color:white}
+.numerology-charts-grid{width:100%}
+.dasa-navigator{width:100%;min-height:100px;box-sizing:border-box}
+.mm-dasa-empty{padding:14px;color:#6b7280;font-size:13px}
+.mm-dasa-current{padding:10px 12px;background:#f3f6fb;color:#173b66;border-bottom:1px solid #dce3ed;font-size:13px}
+.mm-dasa-help{padding:8px 12px;color:#64748b;font-size:12px}
+.mm-dasa-tree{padding:4px 10px 12px}
+.mm-dasa-node,.mm-dasa-leaf{border:1px solid #e0e6ef;border-radius:7px;margin:6px 0;background:#fff;overflow:hidden}
+.mm-dasa-node>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 12px}
+.mm-dasa-node>summary::-webkit-details-marker{display:none}
+.mm-dasa-toggle{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:5px;background:#eaf0f8;color:#173b66;font-weight:700;flex:0 0 21px}
+.mm-dasa-node>summary strong,.mm-dasa-leaf strong{color:#173b66;font-size:13px}
+.mm-dasa-dates{margin-left:auto;color:#64748b;font-size:11px;text-align:right}
+.mm-dasa-children{padding:2px 10px 8px 24px;background:#fafbfd}
+.mm-dasa-bhukti{border-left:3px solid #8aa6c9}
+.mm-dasa-antar{border-left:3px solid #b7c5d8}
+.mm-dasa-leaf{display:flex;align-items:center;gap:8px;padding:9px 12px;margin:5px 0;background:#f8fafc}
+
+</style>
+</head>
+<body>
+${body}
+<script>
+window.__MM_DATA__ = ${dataText};
+(function(){
+
+  function renderMatchMakingDasa(data){
+    var box=document.getElementById("dasaNavigator");
+    if(!box)return false;
+    var tree=Array.isArray(data&&data.dasa_tree)?data.dasa_tree:[];
+    var cur=(data&&data.current_dasa)||{};
+    function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+    function scalar(v){
+      if(v===undefined||v===null||v==="")return "";
+      if(typeof v==="string"||typeof v==="number")return String(v);
+      if(Array.isArray(v))return v.map(scalar).filter(Boolean).join(", ");
+      if(typeof v==="object"){
+        var nested=["lord","planet","name","label","value","maha_lord","bhukti_lord","antar_lord","dasa_lord"];
+        for(var j=0;j<nested.length;j++){var x=v[nested[j]];if(x!==undefined&&x!==null&&x!==""){var t=scalar(x);if(t)return t;}}
+      }
+      return "";
+    }
+    function first(o,keys){for(var i=0;i<keys.length;i++){var v=o&&o[keys[i]];if(v!==undefined&&v!==null&&v!==""){var t=scalar(v);if(t)return t;}}return "";}
+    function label(o){return first(o,["lord","planet","name","label","value","maha_lord","bhukti_lord","antar_lord","dasa_lord","maha","bhukti","antar","pratyantar","dasa","period"])||"Period";}
+    function children(o,level){
+      var keys=level==="maha"?["bhukti","bhuktis","children"]:level==="bhukti"?["antar","antars","pratyantar","children"]:[];
+      for(var i=0;i<keys.length;i++)if(Array.isArray(o&&o[keys[i]]))return o[keys[i]];
+      return [];
+    }
+    function dates(o){var a=first(o,["start","start_date","from","begin"]),b=first(o,["end","end_date","to","finish"]);return (a||b)?'<span class="mm-dasa-dates">'+esc(a||"—")+' → '+esc(b||"—")+'</span>':"";}
+    function row(o,level,index){
+      var kids=children(o,level),name=label(o),tag=kids.length?"details":"div";
+      var html=kids.length?'<details class="mm-dasa-node mm-dasa-'+level+'" '+(level==="maha"&&index===0?"":"")+'><summary><span class="mm-dasa-toggle">＋</span><strong>'+esc(name)+'</strong>'+dates(o)+'</summary>':
+        '<div class="mm-dasa-leaf mm-dasa-'+level+'"><strong>'+esc(name)+'</strong>'+dates(o)+'</div>';
+      if(kids.length){html+='<div class="mm-dasa-children">';kids.forEach(function(k,i){html+=row(k,level==="maha"?"bhukti":"antar",i);});html+='</div></details>';}
+      return html;
+    }
+    if(!tree.length){box.innerHTML='<div class="mm-dasa-empty">Vimshottari Dasa data is not available.</div>';return false;}
+    var current=[first(cur,["maha","dasa"]),first(cur,["bhukti"]),first(cur,["antar","pratyantar"])].filter(Boolean).join(" / ");
+    var html='<div class="mm-dasa-current"><b>Current Dasa:</b> '+esc(current||data.running_dasa||"Not specified")+'</div><div class="mm-dasa-help">Expand a Dasa to view its Bhuktis, then expand a Bhukti to view its Antars.</div><div class="mm-dasa-tree">';
+    tree.forEach(function(m,i){html+=row(m,"maha",i);});
+    html+='</div>';
+    box.innerHTML=html;
+    box.querySelectorAll("details").forEach(function(d){d.addEventListener("toggle",function(){var t=d.querySelector(":scope > summary .mm-dasa-toggle");if(t)t.textContent=d.open?"−":"＋";setTimeout(function(){parent.postMessage({type:"sutra-mm-panel-height",kind:"dasa",height:document.documentElement.scrollHeight,ok:true},"*");},60);});});
+    return true;
+  }
+  function fallbackDasa(data){
+    var box=document.getElementById("dasaNavigator");
+    if(!box)return false;
+    var tree=Array.isArray(data&&data.dasa_tree)?data.dasa_tree:[];
+    var cur=(data&&data.current_dasa)||{};
+    var current=[cur.maha||"",cur.antar||cur.bhukti||"",cur.pratyantar||""]
+      .filter(Boolean).join(" / ");
+    if(!tree.length){
+      box.innerHTML='<div class="mm-dasa-empty">Vimshottari Dasa data is not available.</div>';
+      return false;
+    }
+    var out='<div style="padding:10px;font-weight:700;color:#173b66">Current: '+
+      (current||data.running_dasa||"Vimshottari Dasa")+'</div>';
+    tree.forEach(function(m){
+      if(!m)return;
+      var lord=m.maha||m.lord||m.name||m.dasa||"";
+      out+='<details><summary style="cursor:pointer;padding:8px 10px;border-top:1px solid #d9dee7">'+
+        '<b>'+lord+'</b> '+(m.start||"")+' → '+(m.end||"")+
+        '</summary></details>';
+    });
+    box.innerHTML=out;
+    return true;
+  }
+
+
+  if(${JSON.stringify(kind)}==="dasa"){
+    try{
+      var ok=renderMatchMakingDasa(window.__MM_DATA__);
+      parent.postMessage({type:"sutra-mm-panel-height",kind:"dasa",height:document.documentElement.scrollHeight,ok:!!ok},"*");
+    }catch(e){
+      document.getElementById("dasaNavigator").innerHTML='<div class="mm-dasa-empty">Unable to render Dasa hierarchy: '+String(e)+'</div>';
+      parent.postMessage({type:"sutra-mm-panel-error",kind:"dasa",error:String(e)},"*");
+    }
+    return;
+  }
+  var s=document.createElement("script");
+  s.src=${JSON.stringify(scriptName)};
+  s.onload=function(){
+    try{
+      var ok=false;
+      if(${JSON.stringify(kind)}==="sutra"){
+        if(typeof window.renderSutraGridPanel==="function")
+          ok=window.renderSutraGridPanel(window.__MM_DATA__);
+      }else if(${JSON.stringify(kind)}==="dasa"){
+        if(typeof window.renderDasaPanel==="function"){
+          ok=window.renderDasaPanel(window.__MM_DATA__);
+        }else if(window.VimshottariNavigatorV2&&
+                 typeof window.VimshottariNavigatorV2.render==="function"){
+          ok=window.VimshottariNavigatorV2.render(window.__MM_DATA__);
+        }
+        var box=document.getElementById("dasaNavigator");
+        if(box&&box.children.length)ok=true;
+        if(!ok)ok=fallbackDasa(window.__MM_DATA__);
+      }else{
+        if(window.NumerologyPanel&&
+           typeof window.NumerologyPanel.render==="function")
+          ok=window.NumerologyPanel.render(window.__MM_DATA__);
+      }
+      setTimeout(function(){
+        parent.postMessage({
+          type:"sutra-mm-panel-height",
+          kind:${JSON.stringify(kind)},
+          height:document.documentElement.scrollHeight,
+          ok:!!ok
+        },"*");
+      },350);
+    }catch(e){
+      if(${JSON.stringify(kind)}==="dasa"){
+        try{fallbackDasa(window.__MM_DATA__);}catch(_){ }
+      }
+      parent.postMessage({
+        type:"sutra-mm-panel-error",
+        kind:${JSON.stringify(kind)},
+        error:String(e)
+      },"*");
+    }
+  };
+  s.onerror=function(){
+    if(${JSON.stringify(kind)}==="dasa")fallbackDasa(window.__MM_DATA__);
+    parent.postMessage({
+      type:"sutra-mm-panel-error",
+      kind:${JSON.stringify(kind)},
+      error:"Failed to load "+${JSON.stringify(scriptName)}
+    },"*");
+  };
+  document.head.appendChild(s);
+})();
+<\/script>
+</body>
+</html>`;
+
+    return frame;
+  }
+
+  function renderEmbeddedPanels(prefix, data) {
+    createPanelFrame($(prefix + "Grid"), "sutra", data);
+    createPanelFrame($(prefix + "Dasa"), "dasa", data);
+    createPanelFrame($(prefix + "Num"), "numerology", data);
+  }
+
+  function renderPerson(prefix, data) {
+    $(prefix + "Title").textContent = data.name || prefix.toUpperCase();
+
+    const bd = data.birth_details || {};
+    $(prefix + "Summary").innerHTML =
+      "<b>DOB:</b> " + esc(data.birth_date || bd.dob || "") +
+      " &nbsp; <b>TOB:</b> " + esc(data.birth_time || bd.tob || "") +
+      " &nbsp; <b>Place:</b> " + esc(bd.place || "") +
+      " &nbsp; <b>Asc:</b> " + esc(data.asc_sign || "") +
+      " / " + esc(data.asc_degree || "");
+
+    const lagna = data.lagna_chart_workspace || data.lagna_chart || {};
+    renderNorthChart($(prefix + "Lagna"), lagna, data, "lagna");
+    renderEmbeddedPanels(prefix, data);
+  }
+
+  async function generateOne(input) {
+    const response = await fetch("/match_making_api", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      cache: "no-store",
+      body: JSON.stringify(input)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.success === false) {
+      throw new Error(data.error || "Match Making generation failed.");
+    }
+
+    return makeWorkspacePayload(input, data);
+  }
+
+  function renderSutraComparison(prefix, personData) {
+    const upper = prefix.toUpperCase();
+    const host = document.getElementById("sutraCompare" + upper);
+    const title = document.getElementById("sutraCompare" + upper + "Title");
+    if (!host) return;
+    if (title) title.textContent = personData.name || ("Person " + upper);
+
+    const rows = Array.isArray(personData.kp_grid) ? personData.kp_grid : [];
+    if (!rows.length) {
+      host.innerHTML = "<div class='mm-empty'>Sutra Grid data is not available for this person.</div>";
+      return;
+    }
+
+    function cell(row, keys) {
+      for (const key of keys) {
+        if (row && row[key] !== undefined && row[key] !== null) return String(row[key]);
+      }
+      return "—";
+    }
+
+    const table = document.createElement("table");
+    table.className = "mm-sutra-table";
+    table.innerHTML = `
+      <thead><tr>
+        <th>Planet</th><th>Planet Houses</th><th>Star Lord</th>
+        <th>Star Houses</th><th>Sub Lord</th><th>Sub Houses</th>
+      </tr></thead><tbody></tbody>`;
+
+    const tbody = table.querySelector("tbody");
+    rows.forEach(function(row) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="mm-sutra-planet">${cell(row, ["planet", "name"])}</td>
+        <td>${cell(row, ["planet_houses", "houses", "planetHouses"])}</td>
+        <td>${cell(row, ["star_lord", "starLord"])}</td>
+        <td>${cell(row, ["star_houses", "starHouses"])}</td>
+        <td>${cell(row, ["sub_lord", "subLord"])}</td>
+        <td>${cell(row, ["sub_houses", "subHouses"])}</td>`;
+      tbody.appendChild(tr);
+    });
+    host.innerHTML = "";
+    host.appendChild(table);
+  }
+
+  function renderSutraComparisonForBoth(a, b) {
+    renderSutraComparison("a", a || {});
+    renderSutraComparison("b", b || {});
+  }
+
+
+  // MATCH MAKING V1.6.1 - TRADITIONAL VEDIC GUN MILAN
+  const MM_NAKSHATRAS=["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
+  const MM_GANA=["Deva","Manushya","Rakshasa","Manushya","Deva","Manushya","Deva","Deva","Rakshasa","Rakshasa","Manushya","Manushya","Deva","Rakshasa","Deva","Rakshasa","Deva","Rakshasa","Rakshasa","Manushya","Manushya","Deva","Rakshasa","Rakshasa","Manushya","Manushya","Deva"];
+  const MM_NADI=["Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya","Antya","Madhya","Adi","Adi","Madhya","Antya"];
+  const MM_YONI=["Horse","Elephant","Sheep","Serpent","Serpent","Dog","Cat","Goat","Cat","Rat","Rat","Cow","Buffalo","Tiger","Buffalo","Tiger","Deer","Deer","Dog","Monkey","Mongoose","Monkey","Lion","Horse","Lion","Cow","Elephant"];
+  const MM_YONI_ENEMIES=[["Horse","Buffalo"],["Elephant","Lion"],["Sheep","Monkey"],["Serpent","Mongoose"],["Dog","Deer"],["Cat","Rat"],["Goat","Tiger"],["Cow","Tiger"],["Monkey","Mongoose"]];
+  const MM_SIGNS=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+  const MM_SIGN_LORDS=["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+  const MM_VARNA={Aries:"Kshatriya",Leo:"Kshatriya",Sagittarius:"Kshatriya",Taurus:"Vaishya",Virgo:"Vaishya",Capricorn:"Vaishya",Gemini:"Shudra",Libra:"Shudra",Aquarius:"Shudra",Cancer:"Brahmin",Scorpio:"Brahmin",Pisces:"Brahmin"};
+  const MM_FRIENDS={Sun:["Moon","Mars","Jupiter"],Moon:["Sun","Mercury"],Mars:["Sun","Moon","Jupiter"],Mercury:["Sun","Venus"],Jupiter:["Sun","Moon","Mars"],Venus:["Mercury","Saturn"],Saturn:["Mercury","Venus"]};
+  const MM_ENEMIES={Sun:["Venus","Saturn"],Moon:[],Mars:["Mercury"],Mercury:["Moon"],Jupiter:["Mercury","Venus"],Venus:["Sun","Moon"],Saturn:["Sun","Moon","Mars"]};
+
+  function mmPlanetList(d){const p=d&&d.planets;if(!p)return[];if(Array.isArray(p))return p;return Object.keys(p).map(k=>{const x=p[k]||{};if(!x.planet)x.planet=k;return x;});}
+  function mmMoon(d){return mmPlanetList(d).find(p=>String(p.planet||p.name||"").toLowerCase()==="moon")||{};}
+  function mmMoonLongitude(d){const m=mmMoon(d);for(const v of [m.longitude,m.long,m.lon]){const n=Number(v);if(Number.isFinite(n))return((n%360)+360)%360;}return null;}
+  function mmNakshatraIndex(d){const m=mmMoon(d),raw=m.nakshatra||m.nak;if(raw){const i=MM_NAKSHATRAS.findIndex(n=>n.toLowerCase()===String(raw).toLowerCase());if(i>=0)return i;}const l=mmMoonLongitude(d);return l==null?null:Math.min(26,Math.floor(l/(360/27)));}
+  function mmSignIndex(d){const m=mmMoon(d);if(m.sign_num!=null&&Number.isFinite(Number(m.sign_num)))return((Number(m.sign_num)-1)%12+12)%12;const l=mmMoonLongitude(d);return l==null?null:Math.floor(l/30);}
+  function mmSignName(d){const i=mmSignIndex(d);return i==null?"-":MM_SIGNS[i];}
+  function mmPada(d){const l=mmMoonLongitude(d);return l==null?"-":String(Math.floor((l%(360/27))/(360/108))+1);}
+  function mmYoniScore(a,b){if(a==="-"||b==="-")return 0;if(a===b)return 4;for(const p of MM_YONI_ENEMIES)if((p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a))return 0;return 2;}
+  function mmGanaScore(a,b){if(a==="-"||b==="-")return 0;if(a===b)return 6;if((a==="Deva"&&b==="Manushya")||(a==="Manushya"&&b==="Deva"))return 5;if((a==="Manushya"&&b==="Rakshasa")||(a==="Rakshasa"&&b==="Manushya"))return 1;return 0;}
+  function mmTaraScore(a,b){if(a==null||b==null)return 0;const d1=((b-a+27)%27)+1,d2=((a-b+27)%27)+1,g=new Set([1,2,4,6,8]),t1=((d1-1)%9)+1,t2=((d2-1)%9)+1;if(g.has(t1)&&g.has(t2))return 3;if(g.has(t1)||g.has(t2))return 1.5;return 0;}
+  function mmNadiScore(a,b){if(a==="-"||b==="-")return 0;return a===b?0:8;}
+  function mmVashya(s){const g={Manava:["Gemini","Virgo","Libra","Aquarius"],Chatushpada:["Aries","Taurus","Sagittarius","Capricorn"],Jalachara:["Cancer","Pisces"],Vanachara:["Leo"],Keeta:["Scorpio"]};for(const k in g)if(g[k].includes(s))return k;return "-";}
+  function mmVashyaScore(a,b){if(a==="-"||b==="-")return 0;if(a===b)return 2;const p=[["Manava","Chatushpada"],["Manava","Jalachara"],["Chatushpada","Jalachara"],["Vanachara","Manava"],["Keeta","Jalachara"]];return p.some(x=>(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a))?1:0;}
+  function mmGrahaMaitriScore(a,b){const x=MM_SIGN_LORDS[MM_SIGNS.indexOf(a)],y=MM_SIGN_LORDS[MM_SIGNS.indexOf(b)];if(!x||!y)return 0;if(x===y)return 5;const xf=(MM_FRIENDS[x]||[]).includes(y),yf=(MM_FRIENDS[y]||[]).includes(x),xe=(MM_ENEMIES[x]||[]).includes(y),ye=(MM_ENEMIES[y]||[]).includes(x);if(xf&&yf)return 5;if((xf||yf)&&!(xe||ye))return 4;if((xf||yf)&&(xe||ye))return 3;if(!(xf||yf)&&!(xe||ye))return 2;return 0;}
+  function mmBhakootScore(a,b){if(a==null||b==null)return 0;const d1=(b-a+12)%12+1,d2=(a-b+12)%12+1,bad=(d1===2&&d2===12)||(d1===5&&d2===9)||(d1===6&&d2===8)||(d1===12&&d2===2)||(d1===9&&d2===5)||(d1===8&&d2===6);return bad?0:7;}
+  function mmVarnaScore(a,b){const o={Shudra:1,Vaishya:2,Kshatriya:3,Brahmin:4};if(!o[a]||!o[b])return 0;return o[a]>=o[b]?1:0;}
+  function mmGunResult(p,m){if(p===m)return"Excellent";if(p>=m*.75)return"Good";if(p>0)return"Partial";return"Not matched";}
+
+  function calculateVedicGunMilan(a,b){
+    const ai=mmSignIndex(a),bi=mmSignIndex(b),an=mmNakshatraIndex(a),bn=mmNakshatraIndex(b);
+    const as=mmSignName(a),bs=mmSignName(b);
+    const av=MM_VARNA[as]||"-",bv=MM_VARNA[bs]||"-";
+    const ag=an==null?"-":MM_GANA[an],bg=bn==null?"-":MM_GANA[bn];
+    const ay=an==null?"-":MM_YONI[an],by=bn==null?"-":MM_YONI[bn];
+    const anadi=an==null?"-":MM_NADI[an],bnadi=bn==null?"-":MM_NADI[bn];
+    const rows=[
+      ["Varna (For Work)",av,bv,1,mmVarnaScore(av,bv)],
+      ["Vashya (For Personal Relationship)",mmVashya(as),mmVashya(bs),2,mmVashyaScore(mmVashya(as),mmVashya(bs))],
+      ["Tara (For Destiny)",an==null?"-":MM_NAKSHATRAS[an],bn==null?"-":MM_NAKSHATRAS[bn],3,mmTaraScore(an,bn)],
+      ["Yoni (For Mental Compatibility)",ay,by,4,mmYoniScore(ay,by)],
+      ["Graha Maitri (For Nature)",ai==null?"-":MM_SIGN_LORDS[ai],bi==null?"-":MM_SIGN_LORDS[bi],5,mmGrahaMaitriScore(as,bs)],
+      ["Gana (For Social Relationship)",ag,bg,6,mmGanaScore(ag,bg)],
+      ["Bhakoot (For Life)",as,bs,7,mmBhakootScore(ai,bi)],
+      ["Nadi (For Physical Compatibility)",anadi,bnadi,8,mmNadiScore(anadi,bnadi)]
+    ];
+    const total=rows.reduce((s,r)=>s+Number(r[4]||0),0);
+    return{rows,total,percent:total/36*100,nadiDosh:anadi!=="-"&&anadi===bnadi,signA:as,signB:bs,nakA:an==null?"-":MM_NAKSHATRAS[an],nakB:bn==null?"-":MM_NAKSHATRAS[bn],padaA:mmPada(a),padaB:mmPada(b)};
+  }
+
+  function renderVedicGunMilan(a,b){
+    const r=calculateVedicGunMilan(a,b),body=document.getElementById("gunMilanBody");
+    if(!body)return;
+    document.getElementById("gunPersonATitle").textContent=a.name||"Person A";
+    document.getElementById("gunPersonBTitle").textContent=b.name||"Person B";
+    document.getElementById("gunPersonAInfo").innerHTML="<b>Moon Sign:</b> "+esc(r.signA)+" &nbsp; <b>Nakshatra:</b> "+esc(r.nakA)+" &nbsp; <b>Pada:</b> "+esc(r.padaA);
+    document.getElementById("gunPersonBInfo").innerHTML="<b>Moon Sign:</b> "+esc(r.signB)+" &nbsp; <b>Nakshatra:</b> "+esc(r.nakB)+" &nbsp; <b>Pada:</b> "+esc(r.padaB);
+    body.innerHTML="";
+    r.rows.forEach((x,i)=>{
+      const p=Number(x[4]||0),tr=document.createElement("tr");
+      const cls=p===0?"gun-bad":p===Number(x[3])?"gun-good":"gun-partial";
+      tr.innerHTML="<td>"+(i+1)+"</td><td><b>"+esc(x[0])+"</b></td><td>"+esc(x[1])+"</td><td>"+esc(x[2])+"</td><td>"+x[3]+"</td><td>"+p+"</td><td class='"+cls+"'>"+esc(mmGunResult(p,Number(x[3])))+"</td>";
+      body.appendChild(tr);
+    });
+    const overall=r.total>=28?"Good Match":r.total>=18?"Average / Review":"Needs Detailed Review";
+    document.getElementById("gunTotal").textContent=r.total+" / 36";
+    document.getElementById("gunPercent").textContent=r.percent.toFixed(1)+"%";
+    document.getElementById("gunNadi").textContent=r.nadiDosh?"Nadi Dosh":"No Nadi Dosh";
+    document.getElementById("gunOverall").textContent=overall;
+    document.getElementById("gunFooterTotal").textContent=r.total;
+    document.getElementById("gunFooterResult").textContent=overall;
+    document.getElementById("gunMilanNotes").innerHTML="<div>• "+r.total+" out of 36 Gun points.</div><div>• "+(r.nadiDosh?"Nadi Dosh is present under the basic Nadi comparison.":"No Nadi Dosh under the basic Nadi comparison.")+"</div><div>• Traditional Ashtakoot is an additional reference; final assessment remains with the astrologer.</div>";
+  }
+
+  $("generateMatch").addEventListener("click", async function () {
+    const a = person("a");
+    const b = person("b");
+
+    if (!a.dob || !a.tob || !b.dob || !b.tob) {
+      $("mmStatus").textContent =
+        "Enter Date of Birth and Time of Birth for both persons.";
+      return;
+    }
+
+    if (!a.lat || !a.lon || !b.lat || !b.lon) {
+      $("mmStatus").textContent =
+        "Please enter both places and wait for Latitude/Longitude to populate.";
+      return;
+    }
+
+    const button = this;
+    button.disabled = true;
+    $("mmStatus").textContent = "Generating Person A and Person B...";
+
+    try {
+      await waitForGlobal(
+        "NorthChart",
+        function () {
+          return window.NorthChart &&
+                 typeof window.NorthChart.render === "function";
+        },
+        10000
+      );
+
+      const results = await Promise.all([
+        generateOne(a),
+        generateOne(b)
+      ]);
+
+      renderPerson("a", results[0]);
+      renderPerson("b", results[1]);
+
+      // V1.6.1: Traditional Vedic Gun Milan
+      renderVedicGunMilan(results[0], results[1]);
+
+      // V1.5: comparison only; existing Person A/B panels remain unchanged.
+      renderSutraComparisonForBoth(results[0], results[1]);
+
+      $("resultTitle").textContent =
+        (a.name || "Person A") + " × " +
+        (b.name || "Person B") + " — Match Making Analysis";
+
+      $("results").hidden = false;
+      $("mmStatus").textContent =
+        "Generation completed for both persons.";
+      $("results").scrollIntoView({behavior:"smooth", block:"start"});
+    } catch (error) {
+      console.error("MATCH MAKING V1.4:", error);
+      $("mmStatus").textContent = error.message || "Generation failed.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  function setupPlaceLookup(prefix) {
+    const place = $(prefix + "_place");
+    const lat = $(prefix + "_lat");
+    const lon = $(prefix + "_lon");
+    const status = $(prefix + "_place_status");
+
+    if (!place || !lat || !lon) return;
+
+    let timer = null;
+    let controller = null;
+
+    async function lookup() {
+      const value = (place.value || "").trim();
+
+      if (value.length < 2) {
+        lat.value = "";
+        lon.value = "";
+        status.textContent = "";
+        return;
+      }
+
+      if (controller) controller.abort();
+      controller = new AbortController();
+
+      status.textContent = "Finding coordinates...";
+      status.className = "mm-place-status searching";
+
+      try {
+        const response = await fetch(
+          "/match_making_geocode?place=" + encodeURIComponent(value),
+          {
+            method: "GET",
+            headers: {"Accept":"application/json"},
+            cache: "no-store",
+            signal: controller.signal
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Place not found.");
+        }
+
+        lat.value = Number(data.latitude).toFixed(6);
+        lon.value = Number(data.longitude).toFixed(6);
+        status.textContent = "Coordinates found";
+        status.className = "mm-place-status found";
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        lat.value = "";
+        lon.value = "";
+        status.textContent = error.message || "Place not found.";
+        status.className = "mm-place-status error";
+      }
+    }
+
+    place.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(lookup, 700);
+    });
+
+    place.addEventListener("blur", function () {
+      clearTimeout(timer);
+      lookup();
+    });
+
+    place.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        clearTimeout(timer);
+        lookup();
+      }
+    });
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+
+    if (event.data.type === "sutra-mm-panel-height") {
+      document.querySelectorAll(".mm-panel-frame").forEach(function(frame) {
+        if (frame.contentWindow === event.source) {
+          frame.style.height =
+            Math.max(240, Number(event.data.height) || 240) + "px";
+        }
+      });
+    }
+
+    if (event.data.type === "sutra-mm-panel-error") {
+      console.error(
+        "Match Making embedded panel error:",
+        event.data.kind,
+        event.data.error
+      );
+    }
+  });
+
+  setupPlaceLookup("a");
+  setupPlaceLookup("b");
+
+})();
+</script>
+
+
+<script>
+/* SUTRA MATCH MAKING V1.6.3 — Gun Milan visual enhancer
+   DOM/CSS only. Match Making page only. */
+(function () {
+    "use strict";
+    function enhanceGunMilan() {
+        const tables = Array.from(document.querySelectorAll("#results table, table"));
+        const table = tables.find(function (t) {
+            const text = (t.innerText || "").toLowerCase();
+            const heads = Array.from(t.querySelectorAll("th"))
+                .map(th => (th.innerText || "").trim().toLowerCase()).join(" | ");
+            return heads.includes("gun / aspect") ||
+                   text.includes("gun / aspect") ||
+                   text.includes("varan (for work)") ||
+                   text.includes("nadi (for physical compatibility)");
+        });
+        if (!table) return false;
+
+        let panel = table.closest(".mm-gun-milan,.mm-gun-milan-panel,.mm-analysis,section,article,div");
+        if (!panel) panel = table.parentElement;
+        panel.classList.add("mm-gun-milan");
+
+        const wrap = table.parentElement;
+        if (wrap && !wrap.classList.contains("mm-gun-table-wrap"))
+            wrap.classList.add("mm-gun-table-wrap");
+
+        Array.from(table.querySelectorAll("tbody tr,tr")).forEach(function (row) {
+            const cells = row.querySelectorAll("td");
+            if (!cells.length) return;
+            const last = cells[cells.length - 1];
+            const value = (last.innerText || "").trim().toLowerCase();
+            if (["excellent","good","partial","not matched"].includes(value)) {
+                last.innerHTML = '<span class="mm-gun-result ' +
+                    value.replace(/\s+/g, "-") + '">' + last.textContent.trim() + "</span>";
+            }
+            if ((row.innerText || "").trim().toLowerCase().startsWith("total"))
+                row.classList.add("mm-gun-total");
+        });
+        return true;
+    }
+    function run() {
+        if (!enhanceGunMilan()) {
+            setTimeout(enhanceGunMilan, 250);
+            setTimeout(enhanceGunMilan, 800);
+        }
+    }
+    document.addEventListener("DOMContentLoaded", run);
+    window.addEventListener("load", run);
+})();
+</script>
+
+</body>
+</html>

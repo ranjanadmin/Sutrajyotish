@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SutraJyotish Workspace</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f3f6fa;color:#111827}.top{background:#0b1730;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}.container{padding:14px;max-width:1600px;margin:auto}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.panel{background:#fff;padding:12px;border-radius:10px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.08)}button,select{padding:7px 12px;border-radius:6px;border:1px solid #aab2bf;background:#fff;cursor:pointer;font-size:14px}button:hover{background:#eef4ff}.tables-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.table-card{padding:12px;background:#fff;border:1px solid #dfe5ec;border-radius:9px;min-width:0}.section-title{margin:0 0 10px;text-align:center;font-size:18px}.asc-banner{background:#edf5ff;border:1px solid #cfe0f5;border-radius:6px;padding:8px;text-align:center;font-weight:700;margin-bottom:9px}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #d8dde5;padding:6px 8px;text-align:center}th{background:#0b1730;color:#fff;font-weight:700}tr:nth-child(even) td{background:#fafbfc}.lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1.45fr);gap:12px;align-items:start}.nirayana-row{margin-top:12px}.nirayana-table td,.nirayana-table th,.planet-position-table td,.planet-position-table th{white-space:nowrap}.kp-panel{overflow:hidden}.table-wrap{overflow-x:auto}.kp-row-label{font-weight:700;text-align:left;background:#eef2f7!important}.kp-planet{color:#b91c1c;font-weight:700}.kp-nak{color:#075bd6;font-weight:700}.kp-sub{color:#15803d;font-weight:700}.dasa-panel{min-width:0}.dasa-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.dasa-current{text-align:center;flex:1;font-weight:700}.drill-panel{margin-top:12px}.drill-note{font-size:12px;color:#475569;text-align:center;margin-top:7px}.prediction{margin-top:12px}.note{background:#edf5ff;border:1px solid #cfe0f5;padding:9px;border-radius:6px;font-size:12px}.clickable{cursor:pointer}.clickable:hover td{background:#edf5ff!important}.dasa-row td{font-weight:700}.bhukti-row td{background:#f8fbff!important}.antara-row td{background:#f4f8fc!important}.antara-row.antara-selected td{background:#dbeafe!important;box-shadow:inset 3px 0 0 #075bd6}.dasa-nav button:disabled{opacity:.45;cursor:not-allowed}.antara-row.antara-selected td{background:#fff4cc!important;box-shadow:inset 3px 0 0 #b8860b}.dasa-child{display:none}.dasa-child.open{display:table-row}.toggle-icon{display:inline-block;width:18px;font-weight:700;color:#075bd6}.level-indent-1{padding-left:28px!important}.level-indent-2{padding-left:52px!important}@media(max-width:1100px){.tables-row,.lower-grid{grid-template-columns:1fr}}
+</style>
+  <link rel="stylesheet" href="/static/css/sutra_help.css">
+</head>
+<body data-workspace="horary">
+<div class="top">
+<div>🔱 SutraJyotish Workspace</div>
+<div>
+<button onclick="window.location.href='/'">Home</button>
+<button onclick="window.print()">Print</button>
+<button type="button" id="btnSutraHelp" class="sj-help-button" onclick="window.openSutraHelp && window.openSutraHelp()">Help</button>
+</div>
+</div>
+
+<div class="container">
+
+<div class="panel">
+<label>Revolve From House</label>
+<select id="rev">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+</select>
+<button onclick="revolve()">Revolve</button>
+</div>
+
+<div class="tables-row">
+  <div class="table-card">
+    <h2 class="section-title">Lagna — House / Sign / Planet</h2>
+    <div id="lagnaAsc" class="asc-banner"></div>
+    <div class="table-wrap"><table id="lagnaHouseTable"></table></div>
+  </div>
+  <div class="table-card">
+    <h2 class="section-title">Bhav Chalit — House / Sign / Planet</h2>
+    <div id="bhavAsc" class="asc-banner"></div>
+    <div class="table-wrap"><table id="bhavHouseTable"></table></div>
+  </div>
+</div>
+
+<div class="lower-grid">
+  <div>
+    <div class="panel kp-panel" id="kp">
+      <h2 class="section-title">Sutra Grid</h2>
+      <div class="table-wrap"><table id="kpTable" class="sutra-kp-grid"></table></div>
+    </div>
+    <div id="prediction" class="panel prediction">
+      <h2 class="section-title">Prediction (Indicative)</h2>
+      <div id="predictionEnginePanel">Loading prediction...</div>
+    </div>
+  </div>
+
+  <div class="panel dasa-panel" id="dasa">
+    <div id="dasaNavigator"></div>
+    <div id="dasaTree"></div>
+    <div class="panel drill-panel" id="dasaDrill">
+      <h2 class="section-title">Dasa → Bhukti → Antar</h2>
+      <div id="drillDown"></div>
+    </div>
+  </div>
+</div>
+
+<div class="tables-row nirayana-row">
+  <div class="table-card">
+    <h2 class="section-title">Nirayana Cusp</h2>
+    <div class="table-wrap"><table id="nirayanaCuspTable"></table></div>
+  </div>
+  <div class="table-card">
+    <h2 class="section-title">Planetary Position</h2>
+    <div class="table-wrap"><table id="horaryPlanetPositionTable"></table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="note">ℹ️ <b>Note:</b> Lagna uses whole-sign houses. Horary Bhav Chalit uses the HoraSoft Nirayana cusp-to-next-cusp Bhava intervals. Sutra Grid house ownership uses the Nirayana sign on each Horary cusp, so duplicated cusp signs are retained.</div>
+</div>
+
+<script>
+let workspaceData={};
+
+function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function signName(n){return ({1:"Aries",2:"Taurus",3:"Gemini",4:"Cancer",5:"Leo",6:"Virgo",7:"Libra",8:"Scorpio",9:"Sagittarius",10:"Capricorn",11:"Aquarius",12:"Pisces"})[Number(n)]||"";}
+function getMap(o,h){return o?.[h] ?? o?.[String(h)];}
+
+function normalizeSignMap(src){
+  const r={};
+  if(!src || typeof src!=="object") return r;
+  for(let h=1;h<=12;h++){
+    const v=Number(src[h] ?? src[String(h)]);
+    if(Number.isInteger(v)&&v>=1&&v<=12) r[h]=v;
+  }
+  return r;
+}
+function getSigns(data,bhav=false){
+  const raw=data||{};
+  const d=(raw && raw.__horary_authoritative_cusp_house
+    ? raw
+    : (window.HoraryWrapper?.normalize ? window.HoraryWrapper.normalize(raw) : raw));
+  return bhav
+    ? (d.__horary_bhav_house_signs||{})
+    : (d.__horary_lagna_house_signs||{});
+}
+function normalizePlanetList(raw){
+  if(!Array.isArray(raw)) return [];
+  return raw.map(p=>typeof p==="string"?p:(p?.planet||p?.name||p?.short_name||p?.id||"")).filter(Boolean);
+}
+function houseRows(chart,signs,occupancy){
+  const houses=occupancy || chart?.houses || chart || {};
+  let html='<thead><tr><th>House</th><th>Sign No.</th><th>Sign</th><th>Planets</th></tr></thead><tbody>';
+  for(let h=1;h<=12;h++){
+    const sign=signs[h];
+    const raw=houses[h] ?? houses[String(h)] ?? [];
+    const planets=normalizePlanetList(raw);
+    html+=`<tr><td><b>${h===1?'1 (Asc)':h}</b></td><td>${esc(sign||'')}</td><td>${esc(signName(sign))}</td><td>${esc(planets.join(', ')||'—')}</td></tr>`;
+  }
+  return html+'</tbody>';
+}
+function renderHouseTables(data){
+  const raw=data||{};
+  const d=(raw && raw.__horary_authoritative_cusp_house
+    ? raw
+    : (window.HoraryWrapper?.normalize ? window.HoraryWrapper.normalize(raw) : raw));
+  const ls=d.__horary_lagna_house_signs||{};
+  const bs=d.__horary_bhav_house_signs||{};
+
+  const ascSign=Number(d.asc_sign||ls[1]||0);
+  document.getElementById('lagnaAsc').innerHTML=
+    `⚕ Asc Lagna: <span style="color:#075bd6">Sign ${esc(ascSign)} (${esc(signName(ascSign))})</span>`;
+
+  // Bhav Chalit sign labels use HoraSoft's continuous sign sequence from
+  // the selected Ascendant; planet occupancy remains cusp-centred.
+  const bhavAsc=Number(bs[1]||d.asc_sign||0);
+  document.getElementById('bhavAsc').innerHTML=
+    `⚕ Asc Bhav: <span style="color:#075bd6">Sign ${esc(bhavAsc)} (${esc(signName(bhavAsc))})</span>`;
+
+  const lagnaOcc=d.__horary_lagna_house_planets||{};
+  // Bhav table uses cusp-centred (midpoint) house placement, not the
+  // backend's cusp-to-next-cusp interval map. This matches the Horasoft-style
+  // Bhav Chalit presentation while leaving the calculation engine untouched.
+  const bhavOcc=d.__horary_bhav_house_planets||window.HoraryWrapper?.bhavHousePlanets?.(d)||{};
+
+  document.getElementById('lagnaHouseTable').innerHTML=
+    houseRows(d.lagna_chart_workspace||{},ls,lagnaOcc);
+
+  document.getElementById('bhavHouseTable').innerHTML=
+    houseRows(d.bhav_chart||{},bs,bhavOcc);
+}
+
+function dms30(value){
+  const x=((Number(value)||0)%30+30)%30;
+  let d=Math.floor(x);
+  let mm=(x-d)*60;
+  let m=Math.floor(mm);
+  let sec=Math.round((mm-m)*60);
+  if(sec>=60){sec=0;m++;}
+  if(m>=60){m=0;d++;}
+  return `${String(d).padStart(2,'0')}°${String(m).padStart(2,'0')}'${String(sec).padStart(2,'0')}\"`;
+}
+function planetDisplayName(p){
+  const name=String(p?.planet||p?.name||'');
+  return p?.retro ? `${name}-R` : name;
+}
+function renderNirayanaTables(data){
+  const cusps=Array.isArray(data?.cusp_table) ? data.cusp_table : (Array.isArray(data?.cusps) ? data.cusps : []);
+  let c='<thead><tr><th>Cusp</th><th>Sign</th><th>Degree</th><th>Nak.</th><th>Sub</th><th>S.Sl</th></tr></thead><tbody>';
+  cusps.slice(0,12).forEach((x,i)=>{
+    const house=x?.house??(i+1);
+    const sign=x?.sign||'';
+    const degree=x?.sign_degree || dms30(x?.degree);
+    const nak=x?.nakshatra||x?.nak||x?.stl||'';
+    const sub=x?.sub_lord||x?.sub||x?.sl||'';
+    const ssl=x?.sub_sub_lord||x?.ssl||'';
+    c+=`<tr><td><b>${esc(house)}</b></td><td>${esc(sign)}</td><td>${esc(degree)}</td><td>${esc(nak)}</td><td>${esc(sub)}</td><td>${esc(ssl)}</td></tr>`;
+  });
+  c+='</tbody>';
+  const ce=document.getElementById('nirayanaCuspTable');
+  if(ce) ce.className='nirayana-table';
+  if(ce) ce.innerHTML=c;
+
+  const planets=Array.isArray(data?.planets)?data.planets:[];
+  let q='<thead><tr><th>Pla</th><th>Sign</th><th>Degree</th><th>Nak.</th><th>Sub</th><th>S.Sl</th></tr></thead><tbody>';
+  planets.forEach(p=>{
+    const degree=p?.sign_degree || dms30(p?.longitude ?? p?.degree);
+    const nak=p?.star_lord||p?.star||p?.nak||'';
+    const sub=p?.sub_lord||p?.sub||p?.sl||'';
+    const ssl=p?.ssl||p?.sub_sub_lord||'';
+    q+=`<tr><td><b>${esc(planetDisplayName(p))}</b></td><td>${esc(p?.sign||'')}</td><td>${esc(degree)}</td><td>${esc(nak)}</td><td>${esc(sub)}</td><td>${esc(ssl)}</td></tr>`;
+  });
+  q+='</tbody>';
+  const pe=document.getElementById('horaryPlanetPositionTable');
+  if(pe) pe.className='planet-position-table';
+  if(pe) pe.innerHTML=q;
+}
+
+function renderBasicTables(data){
+  const rows=Array.isArray(data?.kp_grid)?data.kp_grid:[];
+  const ketu=rows.find(x=>String(x?.planet||'').trim().toLowerCase()==='ketu');
+  console.log('[Horary] LIVE KP GRID -> kpTable:', {
+    rows: rows.length,
+    ketu: ketu ? {
+      planet_houses: ketu.planet_houses,
+      star_lord: ketu.star_lord,
+      star_houses: ketu.star_houses,
+      sub_lord: ketu.sub_lord,
+      sub_houses: ketu.sub_houses
+    } : null
+  });
+  let k='<thead><tr><th class="kp-row-label">Sutra</th>';rows.forEach(x=>k+=`<th>${esc(x.planet)}</th>`);k+='</tr></thead><tbody><tr><th class="kp-row-label kp-planet">Planet</th>';rows.forEach(x=>k+=`<td class="kp-planet">${esc(x.planet_houses)}</td>`);k+='</tr><tr><th class="kp-row-label kp-nak">Nak (Star Lord)</th>';rows.forEach(x=>k+=`<td class="kp-nak">${esc(x.star_lord)}<br><small>${esc(x.star_houses)}</small></td>`);k+='</tr><tr><th class="kp-row-label kp-sub">Sub Lord</th>';rows.forEach(x=>k+=`<td class="kp-sub">${esc(x.sub_lord)}<br><small>${esc(x.sub_houses)}</small></td>`);k+='</tr></tbody>';const el=document.getElementById('kpTable');if(el)el.innerHTML=k;}
+
+let selectedDasa=0,selectedBhukti=null,selectedAntara=null;
+function dasaName(x){return x?.lord||x?.name||x?.planet||x?.maha||'';}
+function childList(x,key1,key2){return Array.isArray(x?.[key1])?x[key1]:(Array.isArray(x?.[key2])?x[key2]:[]);}
+function toggleDasaNode(id){const el=document.getElementById(id),icon=document.getElementById(id+'_icon');if(!el)return;const open=el.classList.toggle('open');if(icon)icon.textContent=open?'▾':'▸';}
+function renderDasa(data){
+ const tree=Array.isArray(data.dasa_tree)?data.dasa_tree:[];
+ if(!tree.length){document.getElementById('dasaNavigator').innerHTML='<div>No Vimshottari Dasa data available.</div>';document.getElementById('dasaTree').innerHTML='';document.getElementById('drillDown').innerHTML='';return;}
+ if(selectedDasa>=tree.length)selectedDasa=0;
+ const m=tree[selectedDasa];
+ const bhuktis=childList(m,'bhukti','children');
+ document.getElementById('dasaNavigator').innerHTML=`<div class="dasa-nav"><button onclick="selectDasa(${selectedDasa-1})">&lt;&lt; Prev</button><div class="dasa-current">Current Dasa: ${esc(dasaName(m))}<br><small>${esc(m.start||m.start_date||'')} to ${esc(m.end||m.end_date||'')}</small></div><button onclick="selectDasa(${selectedDasa+1})">Next &gt;&gt;</button></div>`;
+ let html='<table class="dasa-hierarchy"><thead><tr><th style="width:38%">Dasa / Bhukti / Antar</th><th>Start Date</th><th>End Date</th><th>Duration</th></tr></thead><tbody>';
+ tree.forEach((x,i)=>{
+   const id='dasa_node_'+i;
+   const active=i===selectedDasa;
+   html+=`<tr class="clickable dasa-row" onclick="selectDasa(${i})"><td><span id="${id}_icon" class="toggle-icon" onclick="event.stopPropagation();toggleDasaNode('${id}')">${active?'▾':'▸'}</span>${esc(dasaName(x))}</td><td>${esc(x.start||x.start_date||'')}</td><td>${esc(x.end||x.end_date||'')}</td><td>${esc(x.duration||'')}</td></tr>`;
+   const bs=childList(x,'bhukti','children');
+   html+=`<tr id="${id}" class="dasa-child ${active?'open':''}"><td colspan="4" style="padding:0"><table style="width:100%"><tbody>`;
+   bs.forEach((b,j)=>{
+     const bid=`${id}_b_${j}`; const isSel=active&&selectedBhukti===j; const antars=childList(b,'antar','children');
+     html+=`<tr class="clickable bhukti-row" onclick="selectDasa(${i});selectBhukti(${j})"><td class="level-indent-1"><span id="${bid}_icon" class="toggle-icon" onclick="event.stopPropagation();toggleDasaNode('${bid}')">${isSel?'▾':'▸'}</span>${esc(dasaName(b))}</td><td>${esc(b.start||b.start_date||'')}</td><td>${esc(b.end||b.end_date||'')}</td><td>${esc(b.duration||'')}</td></tr>`;
+     html+=`<tr id="${bid}" class="dasa-child ${isSel?'open':''}"><td colspan="4" style="padding:0"><table style="width:100%"><tbody>`;
+     antars.forEach((a,k)=>{ const isAntarSel=isSel&&selectedAntara===k; html+=`<tr class="clickable antara-row ${isAntarSel?'antara-selected':''}" data-mi="${i}" data-bi="${j}" data-ai="${k}" onclick="selectAntara(${i},${j},${k})"><td class="level-indent-2"><span class="toggle-icon">${isAntarSel?'●':'○'}</span>${esc(dasaName(a))}</td><td>${esc(a.start||a.start_date||'')}</td><td>${esc(a.end||a.end_date||'')}</td><td>${esc(a.duration||'')}</td></tr>`; });
+     html+='</tbody></table></td></tr>';
+   });
+   html+='</tbody></table></td></tr>';
+ });
+ html+='</tbody></table>';
+ document.getElementById('dasaTree').innerHTML=html;
+ const drill=document.getElementById('drillDown');
+ const activeB=selectedBhukti!==null?bhuktis[selectedBhukti]:null;
+ if(activeB && selectedAntara!==null){
+   const antars=childList(activeB,'antar','children'); const a=antars[selectedAntara];
+   const prev=selectedAntara>0, next=selectedAntara<antars.length-1;
+   drill.innerHTML=`<div style="font-weight:700;text-align:center">${esc(dasaName(m))} / ${esc(dasaName(activeB))} / <span style="color:#075bd6">${esc(dasaName(a))}</span></div><div class="dasa-nav" style="margin-top:10px"><button ${prev?'':'disabled'} onclick="selectAntara(${selectedDasa},${selectedBhukti},${selectedAntara-1})">&lt;&lt; Prev Antar</button><div class="dasa-current"><small>Antar ${selectedAntara+1} of ${antars.length}<br>${esc(a.start||a.start_date||'')} to ${esc(a.end||a.end_date||'')}</small></div><button ${next?'':'disabled'} onclick="selectAntara(${selectedDasa},${selectedBhukti},${selectedAntara+1})">Next Antar &gt;&gt;</button></div><div class="drill-note">Selected Antara. Use Prev Antar / Next Antar to navigate within this Bhukti.</div>`;
+ } else if(activeB){
+   drill.innerHTML=`<div style="font-weight:700;text-align:center">${esc(dasaName(m))} / ${esc(dasaName(activeB))} → Antar</div><div class="drill-note">Click an Antar row to select it and enable Antar navigation.</div>`;
+ } else {
+   drill.innerHTML=`<div style="font-weight:700;text-align:center">${esc(dasaName(m))} Dasa</div><div class="drill-note">Click ▸ to expand a Dasa, then click a Bhukti to open its Antar periods.</div>`;
+ }
+}
+window.selectDasa=function(i){const n=Array.isArray(workspaceData.dasa_tree)?workspaceData.dasa_tree.length:0;if(!n)return;selectedDasa=Math.max(0,Math.min(n-1,i));selectedBhukti=null;selectedAntara=null;renderDasa(workspaceData);};
+window.selectBhukti=function(i){const tree=workspaceData.dasa_tree||[];const m=tree[selectedDasa];const b=childList(m,'bhukti','children');selectedBhukti=(i>=0&&i<b.length)?i:null;selectedAntara=null;renderDasa(workspaceData);};
+window.selectAntara=function(mi,bi,ai){const tree=workspaceData.dasa_tree||[];const m=tree[mi];const bs=childList(m,'bhukti','children');const b=bs[bi];const as=childList(b,'antar','children');if(!b||ai<0||ai>=as.length)return;selectedDasa=mi;selectedBhukti=bi;selectedAntara=ai;const a=as[ai];document.dispatchEvent(new CustomEvent('sutra:dasa:selected',{detail:{level:'antara',maha:dasaName(m),bhukti:dasaName(b),antara:dasaName(a),start:a.start||a.start_date||'',end:a.end||a.end_date||'',data:a}}));renderDasa(workspaceData);};
+window.showAllBhukti=function(){selectedBhukti=null;selectedAntara=null;renderDasa(workspaceData);};
+async function renderPredictionEngine(){try{const response=await fetch('/api/prediction/career',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kp_grid:workspaceData.kp_grid||[],current_dasa:workspaceData.current_dasa||{}})});const result=await response.json();document.getElementById('predictionEnginePanel').innerHTML=`<ul>${(result.prediction_summary||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Status:</b> ${esc(result.status||'')}</p><p><b>Best Window:</b> ${esc(result.best_window||'Under Analysis')}</p>`;}catch(e){document.getElementById('predictionEnginePanel').innerHTML='<b>Prediction Engine unavailable.</b>';}}
+function renderHoraryTables(data){
+  const raw=(data&&typeof data==='object')?data:{};
+  let d=raw;
+  try{
+    if(raw && raw.__horary_authoritative_cusp_house){
+      d=raw;
+    }else if(window.HoraryWrapper && typeof window.HoraryWrapper.normalize==='function'){
+      d=window.HoraryWrapper.normalize(raw);
+    }
+  }catch(e){
+    console.error('[Horary] normalization failed; using raw workspace data:',e);
+    d=raw;
+  }
+  workspaceData=d;
+  window.workspaceData=d;
+
+  // Render the critical Horary tables independently so one optional panel
+  // (Dasa/prediction) can never blank the Lagna/Bhav/Sutra workspace.
+  try{ renderHouseTables(d); }
+  catch(e){ console.error('[Horary] Lagna/Bhav render failed:',e); }
+  try{ renderNirayanaTables(d); }
+  catch(e){ console.error('[Horary] Nirayana/Planetary tables render failed:',e); }
+  try{ renderBasicTables(d); }
+  catch(e){ console.error('[Horary] Sutra Grid render failed:',e); }
+  try{
+    // HORARY: use the local hierarchical renderer so Antara clicks remain
+    // owned by the Horary workspace. The shared navigator is not allowed
+    // to replace #dasaNavigator after this render.
+    renderDasa(d);
+  }catch(e){
+    console.error('[Horary] Vimshottari navigator render failed:',e);
+    const el=document.getElementById('dasaNavigator');
+    if(el) el.innerHTML='<div style="padding:12px">Vimshottari Dasa Navigator unavailable.</div>';
+  }
+  try{ renderPredictionEngine(); }
+  catch(e){ console.error('[Horary] prediction render failed:',e); }
+}
+</script>
+<!-- Horary house placement is owned by horary_wrapper.js V25 authoritative map. Natal logic is not loaded or modified here. -->
+<!-- Shared Vimshottari navigator intentionally not loaded here: Horary owns Dasa/Bhukti/Antara navigation. -->
+<script src="/static/js/app/horary_wrapper.js?v=20260904-AUTH-MAP-V25"></script>
+<script src="/static/js/app/horary.js?v=20260902-HORARY-GRID-V9"></script>
+<script src="/static/js/app/horary_revolve.js"></script>
+<script src="/static/js/app/horary_dasa_navigation.js?v=20260901-HORARY-DASA-V1"></script>
+
+<!-- Antara navigation is handled entirely by the Horary local renderer. -->
+<script>
+/* Horary Antara navigation fallback: delegated click handler. */
+document.addEventListener('click', function(ev){
+  const row=ev.target && ev.target.closest ? ev.target.closest('.antara-row[data-mi][data-bi][data-ai]') : null;
+  if(!row) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  const mi=Number(row.dataset.mi), bi=Number(row.dataset.bi), ai=Number(row.dataset.ai);
+  if(Number.isInteger(mi)&&Number.isInteger(bi)&&Number.isInteger(ai)&&typeof window.selectAntara==='function'){
+    window.selectAntara(mi,bi,ai);
+  }
+}, true);
+</script>
+<script>
+/*
+ * Horary loader bridge V14 CLEAN.
+ * IMPORTANT: load the Horary JSON directly.  Do not call horary.js
+ * loadWorkspace() here because that routine performs the North-renderer
+ * validation before chart_library.js is loaded, which can leave these
+ * table panels blank even though the page itself loads correctly.
+ */
+async function loadHoraryWorkspace(){
+  try {
+    const response = await fetch('/horary_workspace_data', {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    });
+    if(!response.ok) throw new Error(`Horary workspace request failed (${response.status})`);
+    const data = await response.json();
+    if(!data || typeof data !== 'object') throw new Error('Horary workspace data is empty or invalid.');
+    window.workspaceData = data;
+    workspaceData = data;
+    console.log('[Horary] JSON received:', {
+      keys:Object.keys(data),
+      asc_sign:data.asc_sign,
+      planets:Array.isArray(data.planets)?data.planets.length:'not-array',
+      cusps:Array.isArray(data.cusps)?data.cusps.length:'not-array',
+      kp_grid:Array.isArray(data.kp_grid)?data.kp_grid.length:'not-array',
+      dasa_tree:Array.isArray(data.dasa_tree)?data.dasa_tree.length:'not-array'
+    });
+    requestAnimationFrame(function(){
+      try {
+        /* Horary owns the Sutra Grid DOM (#kpTable). Do not route this
+           through the generic SutraGridPanel (#sutraGridBody) renderer. */
+        renderHoraryTables(data);
+      }
+      catch(e){
+        console.error('[Horary] top-level render failure:',e);
+        const msg=document.createElement('div');
+        msg.className='panel';
+        msg.style.color='#b91c1c';
+        msg.innerHTML='<b>Horary render error.</b><br><small>'+esc(e.message||e)+'</small>';
+        document.querySelector('.container')?.prepend(msg);
+      }
+    });
+  } catch (e) {
+    console.error('[Horary] Workspace load failed:', e);
+    const msg = document.createElement('div');
+    msg.className = 'panel';
+    msg.style.color = '#b91c1c';
+    msg.innerHTML = '<b>Horary workspace data could not be loaded.</b><br><small>' + esc(e.message || e) + '</small>';
+    document.querySelector('.container')?.prepend(msg);
+  }
+}
+</script>
+<script src="/static/js/chart_library.js"></script>
+<script src="/static/js/sutra_help.js?v=20260928-H1"></script>
+<script>loadHoraryWorkspace();</script>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>SutraJyotish Professional Transit Workspace</title>
+
+    <link rel="stylesheet" href="/static/css/transit.css">
+
+    <link rel="stylesheet" href="/static/css/north_chart.css">
+    <link rel="stylesheet" href="/static/css/sutra_help.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================================= -->
+    <!-- ALL YOUR EXISTING HTML -->
+    <!-- ========================================================= -->
+
+
+
+
+  <!-- ===========================================================
+     SUTRAJYOTISH PROFESSIONAL HEADER
+============================================================ -->
+
+<header class="transit-header">
+
+    <div class="headerLeft">
+
+        <div class="software-name">
+
+            SutraJyotish Professional
+
+        </div>
+
+        <div class="workspaceTitle">
+
+            Transit Analysis Workspace
+
+        </div>
+
+    </div>
+
+    <div class="headerCenter">
+
+        <span id="birthDetailsHeader">
+
+            Loading Birth Details...
+
+        </span>
+
+    </div>
+
+    <div class="headerRight">
+
+        <button type="button" id="btnRefresh">
+
+            Refresh
+
+        </button>
+
+        <button id="btnPrint">
+
+            Print
+
+        </button>
+
+        <button id="btnExport">
+
+            Export PDF
+
+        </button>
+
+        <button id="btnSettings">
+
+            Settings
+
+        </button>
+
+        <button id="btnClose">
+
+            Close
+
+        </button>
+
+    </div>
+
+</header>
+<!-- ===========================================================
+     INFORMATION DASHBOARD
+============================================================ -->
+
+<div class="infoDashboard">
+
+    <div class="infoCard" id="birthCard">
+
+        <h3>Birth Information</h3>
+
+        <table>
+
+            <tr>
+
+                <td>DOB</td>
+
+                <td id="birthDOB">--</td>
+
+            </tr>
+
+            <tr>
+
+                <td>TOB</td>
+
+                <td id="birthTOB">--</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Latitude</td>
+
+                <td id="birthLat">--</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Longitude</td>
+
+                <td id="birthLon">--</td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="infoCard" id="transitCard">
+
+        <h3>Transit Information</h3>
+
+        <table>
+
+            <tr>
+
+                <td>Date</td>
+
+                <td id="transitDateLabel">
+
+                    --
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Time</td>
+
+                <td id="transitTimeLabel">
+
+                    --
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Timezone</td>
+
+                <td id="timezoneLabel">
+
+                    IST
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Ayanamsa</td>
+
+                <td id="ayanamsaLabel">
+
+                    --
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+    <div class="infoCard" id="statusCard">
+
+        <h3>Transit Status</h3>
+
+        <table>
+
+            <tr>
+
+                <td>Status</td>
+
+                <td id="statusText">
+
+                    Ready
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Calculation</td>
+
+                <td id="calcStatus">
+
+                    Waiting
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Backend</td>
+
+                <td id="backendStatus">
+
+                    Connected
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Render</td>
+
+                <td id="renderTime">
+
+                    --
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ===========================================================
+     TIME NAVIGATION
+============================================================ -->
+
+<div id="transitNavigator">
+
+    <h3>
+
+        Sutra Time Navigator
+
+    </h3>
+
+    <div class="navigatorGroup">
+
+        <button id="prevYear">◀ Year</button>
+
+        <button id="nextYear">Year ▶</button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <button id="prevMonth">◀ Month</button>
+
+        <button id="nextMonth">Month ▶</button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <button id="prevDay">◀ Day</button>
+
+        <button id="nextDay">Day ▶</button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <button id="prevHour">◀ Hour</button>
+
+        <button id="nextHour">Hour ▶</button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <button id="prev10Min">◀10 Min</button>
+
+        <button id="next10Min">10 Min▶</button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <button id="prevMinute">◀1 Min</button>
+
+        <button id="nextMinute">1 Min▶</button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <button id="todayBtn">
+
+            Today
+
+        </button>
+
+        <button id="birthBtn">
+
+            Birth
+
+        </button>
+
+    </div>
+
+    <div class="navigatorGroup">
+
+        <input
+
+            type="date"
+
+            id="transitDate">
+
+        <input
+
+            type="time"
+
+            id="transitTime">
+
+    </div>
+
+</div>
+<!-- ===========================================================
+     STATUS STRIP
+============================================================ -->
+
+<div class="statusStrip">
+
+    <div>
+
+        Transit Date :
+
+        <span id="statusTransitDate">
+
+            --
+
+        </span>
+
+    </div>
+
+    <div>
+
+        Moon :
+
+        <span id="statusMoon">
+
+            --
+
+        </span>
+
+    </div>
+
+    <div>
+
+        Asc :
+
+        <span id="statusAsc">
+
+            --
+
+        </span>
+
+    </div>
+
+    <div>
+
+        Current Dasa :
+
+        <span id="statusDasa">
+
+            --
+
+        </span>
+
+    </div>
+
+    <div>
+
+        Bhukti :
+
+        <span id="statusBhukti">
+
+            --
+
+        </span>
+
+    </div>
+
+</div>
+
+<!-- ==========================================================
+     MAIN WORKSPACE
+========================================================== -->
+
+<div class="workspace">
+
+<div class="workspaceMain">
+
+    <!-- ===========================================
+         CHART WORKSPACE
+    ============================================ -->
+
+    <div class="chartWorkspace">
+
+        <!-- =========================
+             NATAL HOROSCOPE
+        ========================== -->
+
+        <section class="chartPanel natalPanel">
+
+            <div class="chartHeader">
+
+                <div class="chartTitle">
+
+                    Natal Chart
+
+                </div>
+
+                <div class="chartToolbar">
+
+                    <button id="showNatalPlanets">
+
+                        Planets
+
+                    </button>
+
+                    <button id="showNatalCusps">
+
+                        Cusps
+
+                    </button>
+
+                    <button id="refreshNatalChart">
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+
+                id="birthChart"
+
+                class="north-chart-container">
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TRANSIT HOROSCOPE
+        ========================== -->
+
+        <section class="chartPanel transitPanel">
+
+            <div class="chartHeader">
+
+                <div class="chartTitle">
+
+                    Transit Chart
+
+                </div>
+
+                <div class="chartToolbar">
+
+                    <button id="showTransitPlanets">
+
+                        Planets
+
+                    </button>
+
+                    <button id="showTransitCusps">
+
+                        Cusps
+
+                    </button>
+					<button id="zoomTransitCusps">
+
+                        Zoom
+
+                    </button>
+
+                    <button id="refreshTransitChart">
+
+                        Refresh
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div
+
+                id="currentChart"
+
+                class="north-chart-container">
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- ===========================================
+         ANALYSIS NAVIGATOR
+    ============================================ -->
+
+    <aside class="analysisPanel">
+
+        <div class="analysisHeader">
+
+            Sutra Transit Analysis
+
+        </div>
+
+        <button id="btnPlanetPositions">
+
+            Planet Positions
+
+        </button>
+
+        <button id="btnComparison">
+
+            Natal vs Transit
+
+        </button>
+
+        <button id="btnTransitContacts">
+
+            Transit Contacts
+
+        </button>
+
+        <button id="btnCuspalContacts">
+
+            Cuspal Contacts
+
+        </button>
+
+        <button id="btnSutraGrid">
+
+            Sutra Grid
+
+        </button>
+
+        <button id="btnHouseActivation">
+
+            House Activation
+
+        </button>
+
+        <button id="btnMoonTrigger">
+
+            Moon Trigger
+
+        </button>
+
+        <button id="btnExactHits">
+
+            Exact Hits
+
+        </button>
+
+        <button id="btnEventEvidence">
+
+            Event Evidence
+
+        </button>
+
+        <button id="btnPrintWorkspace">
+
+            Print Workspace
+
+        </button>
+
+        <button id="btnHome">
+
+            Home
+
+        </button>
+
+    </aside>
+
+</div>
+
+
+<!-- ===========================================
+     CHART FOOTER
+=========================================== -->
+
+<div class="chartFooter">
+
+    <div>
+
+        Natal Asc :
+
+        <span id="natalAsc">--</span>
+
+    </div>
+
+    <div>
+
+        Transit Asc :
+
+        <span id="transitAsc">--</span>
+
+    </div>
+
+    <div>
+
+        Moon :
+
+        <span id="transitMoon">--</span>
+
+    </div>
+
+    <div>
+
+        Transit Strength :
+
+        <span id="transitStrength">--</span>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================================
+     ANALYSIS WORKSPACE
+========================================================== -->
+
+<div class="analysisWorkspace">
+
+    <div class="analysisTabs">
+
+        <button class="analysisTab active"
+                data-tab="planetPositions">
+
+            Planet Positions
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="comparison">
+
+            Natal vs Transit
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="sutraGrid">
+
+            Sutra Grid
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="contacts">
+
+            Transit Contacts
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="cusps">
+
+            Cuspal Contacts
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="houses">
+
+            House Activation
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="moon">
+
+            Moon Trigger
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="hits">
+
+            Exact Hits
+
+        </button>
+
+        <button class="analysisTab"
+                data-tab="events">
+
+            Event Evidence
+
+        </button>
+
+    </div>
+	<div id="planetPositions"
+
+     class="analysisPage active">
+
+    <h2>
+
+        Planet Positions
+
+    </h2>
+
+    <div class="dualTable">
+
+        <div id="natalPlanetTable">
+
+        </div>
+
+        <div id="transitPlanetTable">
+
+        </div>
+
+    </div>
+
+</div>
+<div id="comparison"
+
+     class="analysisPage">
+
+    <h2>
+
+        Natal vs Transit
+
+    </h2>
+
+    <div id="comparisonTable">
+
+    </div>
+
+</div>
+<div id="sutraGrid"
+
+     class="analysisPage">
+
+    <h2>
+
+        Sutra Grid
+
+    </h2>
+
+    <div id="sutraGridTable">
+
+    </div>
+
+</div>
+<div id="contacts"
+
+     class="analysisPage">
+
+    <h2>
+
+        Transit Contacts
+
+    </h2>
+
+    <div id="transitContactsTable">
+
+    </div>
+
+</div>
+<div id="cusps"
+
+     class="analysisPage">
+
+    <h2>
+
+        Cuspal Contacts
+
+    </h2>
+
+    <div id="cuspalContactTable">
+
+    </div>
+
+</div>
+<div id="houses"
+
+     class="analysisPage">
+
+    <h2>
+
+        House Activation
+
+    </h2>
+
+    <div id="houseActivationTable">
+
+    </div>
+
+</div>
+<div id="moon"
+
+     class="analysisPage">
+
+    <h2>
+
+        Moon Trigger
+
+    </h2>
+
+    <div id="moonTriggerTable">
+
+    </div>
+
+</div>
+<div id="hits"
+
+     class="analysisPage">
+
+    <h2>
+
+        Exact Transit Hits
+
+    </h2>
+
+    <div id="exactHitTable">
+
+    </div>
+
+</div>
+<div id="events"
+
+     class="analysisPage">
+
+    <h2>
+
+        Event Evidence
+
+    </h2>
+
+    <div id="eventEvidenceTable">
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ========================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script src="/static/js/north_chart.js?v=1001"></script>
+
+<script src="/static/js/transit_chart.js?v=1001"></script>
+
+<script src="/static/js/time_navigation_v2.js?v=1001"></script>
+
+<script src="/static/js/transit_workspace.js?v=1001"></script>
+<script src="/static/js/sutra_help.js?v=20260928-H1"></script>
+
+</body>
+
+</html>

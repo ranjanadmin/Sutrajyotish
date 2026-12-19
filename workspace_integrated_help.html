@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SutraJyotish Workspace</title>
+    <link rel="stylesheet" href="/static/css/workspace.css">
+    <link rel="stylesheet" href="/static/css/north_chart.css">
+    <link rel="stylesheet" href="/static/css/sutra_help.css">
+</head>
+<body>
+<div class="top-toolbar">
+
+    <div class="left-toolbar">
+
+        <button class="landing-btn"
+            onclick="window.location.href='/transit_workspace'">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+    <div class="brand-logo">🕉 SutraJyotish</div><div class="right-toolbar">
+
+        <button class="toolbar-btn"
+            onclick="window.location.href='/'">
+
+              Home
+
+        </button>
+
+        <button type="button" class="toolbar-btn sj-help-button" id="btnSutraHelp" onclick="window.openSutraHelp && window.openSutraHelp()">
+            Help
+        </button>
+
+    </div>
+
+</div>
+  
+
+
+<div class="workspace-tabs">
+
+<button class="workspace-tab active-tab" onclick="showWorkspacePanel('chartsPanel', this)">Charts</button>
+
+<button class="workspace-tab" onclick="showWorkspacePanel('planetsPanel', this)">Planets</button>
+
+</div>
+
+<div class="workspace-container">
+   <div class="workspace-panel" id="chartsPanel">
+<div class="top-section">
+
+    <div class="chart-box">
+
+        <div class="panel-title">
+            Lagna Chart
+        </div>
+
+        <div id="lagnaChart"
+             class="north-chart-container">
+        </div>
+
+    </div>
+
+    <div class="chart-box">
+
+        <div class="panel-title">
+            Bhav Chalit
+        </div>
+
+        <div id="bhavChart"
+             class="north-chart-container">
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <!-- existing right panel -->
+
+    </div>
+
+</div>
+     <div class="dasa-panel">
+      <div class="dasa-panel">
+       <div class="panel-title">
+        Vimshottari Dasa
+       <div id="dasaDrilldownContainer"></div>
+      </div>
+      <div class="details-panel">
+       <div class="detail-row">
+        <span>
+         Date of Birth
+        </span>
+        <span id="dobValue">
+        </span>
+       </div>
+       <div class="detail-row">
+        <span>
+         Latitude
+        </span>
+        <span id="latValue">
+        </span>
+       </div>
+       <div class="detail-row">
+        <span>
+         Longitude
+        </span>
+        <span id="lonValue">
+        </span>
+       </div>
+       <div class="detail-row">
+        <span>
+         Sidereal Time
+        </span>
+        <span id="siderealValue">
+        </span>
+       </div>
+      </div>
+      <div class="ruling-panel">
+       <div class="panel-title">
+        Ruling Planets
+       </div>
+       <div id="rulingPlanets">
+       </div>
+      </div>
+      <div class="time-tool-panel">
+       <div class="panel-title">
+        Time Tool
+       </div>
+       <div class="time-tool-grid">
+        <div class="time-row">
+         <span>
+          1 Day
+         </span>
+         <button onclick="adjustBirthTime('day',1)">
+          +
+         </button>
+         <button onclick="adjustBirthTime('day',-1)">
+          -
+         </button>
+        </div>
+        <div class="time-row">
+         <span>
+          1 Hour
+         </span>
+         <button onclick="adjustBirthTime('hour',1)">
+          +
+         </button>
+         <button onclick="adjustBirthTime('hour',-1)">
+          -
+         </button>
+        </div>
+        <div class="time-row">
+         <span>
+          10 Minute
+         </span>
+         <button onclick="adjustBirthTime('minute10',1)">
+          +
+         </button>
+         <button onclick="adjustBirthTime('minute10',-1)">
+          -
+         </button>
+        </div>
+        <div class="time-row">
+         <span>
+          1 Minute
+         </span>
+         <button onclick="adjustBirthTime('minute1',1)">
+          +
+         </button>
+         <button onclick="adjustBirthTime('minute1',-1)">
+          -
+         </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    </div>
+
+   
+<div class="grid-section">
+
+    <div class="panel-title">
+        Sutra Grid
+    </div>
+
+    <table class="sutra-grid-horosoft" id="sutraGrid">
+
+        <tbody id="sutraGridBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ====================================== -->
+<!-- CUSPAL HOUSES -->
+<!-- ====================================== -->
+
+<div class="grid-section">
+
+    <div class="panel-title">
+        Cuspal Houses
+    </div>
+
+    <div id="cuspalHouseTable"></div>
+
+
+<!-- ========================================= -->
+<!-- NUMEROLOGY -->
+<!-- ========================================= -->
+
+<div class="numerology-section">
+
+    <div class="panel-title">
+        Numerology
+    </div>
+
+    <div id="numerologyContainer">
+
+    </div>
+
+</div>
+</div>
+
+<div class="workspace-panel" id="planetsPanel" style="display:none;">
+<div class="panel-title">Planets</div>
+<div id="planetsContent"></div>
+</div>
+
+<div class="workspace-panel" id="cuspsPanel" style="display:none;">
+<div class="panel-title">Cusps</div>
+<div id="cuspsContent"></div>
+</div>
+
+  </div>
+ 
+<script src="/static/js/north_layout.js"></script>
+
+<script src="/static/js/north_house.js"></script>
+
+<script src="/static/js/north_planets.js"></script>
+
+<script src="/static/js/north_bhav.js"></script>
+
+<script src="/static/js/north_renderer.js"></script>
+
+<script src="/static/js/north_chart.js"></script>
+
+<script src="/static/js/workspace.js?v=1005"></script>
+<script src="/static/js/sutra_help.js?v=20260928-H1"></script>
+
+</body>
+</html>

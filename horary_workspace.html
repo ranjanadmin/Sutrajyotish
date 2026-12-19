@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SutraJyotish Workspace — Horary V44 House Repeat (Classical Planets)</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f3f6fa;color:#111827}.top{background:#0b1730;color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}.container{padding:14px;max-width:1600px;margin:auto}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.horary-info-panel{background:#fffdf2;border:1px solid #d8c98a;padding:10px 14px;margin-bottom:12px}.horary-info-title{text-align:center;font-size:18px;font-weight:700;color:#0b1730;margin-bottom:7px}.horary-info-row{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;font-size:15px}.horary-info-row span{white-space:nowrap}.panel{background:#fff;padding:12px;border-radius:10px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.08)}button,select{padding:7px 12px;border-radius:6px;border:1px solid #aab2bf;background:#fff;cursor:pointer;font-size:14px}button:hover{background:#eef4ff}.tables-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.table-card{padding:12px;background:#fff;border:1px solid #dfe5ec;border-radius:9px;min-width:0}.section-title{margin:0 0 10px;text-align:center;font-size:18px}.asc-banner{background:#edf5ff;border:1px solid #cfe0f5;border-radius:6px;padding:8px;text-align:center;font-weight:700;margin-bottom:9px}table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #d8dde5;padding:6px 8px;text-align:center}th{background:#0b1730;color:#fff;font-weight:700}tr:nth-child(even) td{background:#fafbfc}.lower-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(420px,1.45fr);gap:12px;align-items:start}.nirayana-row{margin-top:12px}.nirayana-table td,.nirayana-table th,.planet-position-table td,.planet-position-table th{white-space:nowrap}.kp-panel{overflow:hidden}.table-wrap{overflow-x:auto}.kp-row-label{font-weight:700;text-align:left;background:#eef2f7!important}.kp-planet{color:#b91c1c;font-weight:700}.kp-nak{color:#075bd6;font-weight:700}.kp-sub{color:#15803d;font-weight:700}.dasa-panel{min-width:0}.dasa-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.dasa-current{text-align:center;flex:1;font-weight:700}.drill-panel{margin-top:12px}.drill-note{font-size:12px;color:#475569;text-align:center;margin-top:7px}.note{background:#edf5ff;border:1px solid #cfe0f5;padding:9px;border-radius:6px;font-size:12px}.clickable{cursor:pointer}.clickable:hover td{background:#edf5ff!important}.dasa-row td{font-weight:700}.bhukti-row td{background:#f8fbff!important}.antara-row td{background:#f4f8fc!important}.antara-row.antara-selected td{background:#dbeafe!important;box-shadow:inset 3px 0 0 #075bd6}.dasa-nav button:disabled{opacity:.45;cursor:not-allowed}.antara-row.antara-selected td{background:#fff4cc!important;box-shadow:inset 3px 0 0 #b8860b}.dasa-child{display:none}.dasa-child.open{display:table-row}.toggle-icon{display:inline-block;width:18px;font-weight:700;color:#075bd6}.level-indent-1{padding-left:28px!important}.level-indent-2{padding-left:52px!important}@media(max-width:1100px){.tables-row,.lower-grid{grid-template-columns:1fr}}
+
+/* Horary layout alignment with Natal workspace (UI-only; preserve Horary rendering logic). */
+.workspace-section{background:#fff;border:1px solid #dfe5ec;border-radius:9px;padding:12px;margin:0 0 12px;min-width:0;box-shadow:0 1px 3px rgba(15,23,42,.08);box-sizing:border-box;width:100%;}
+.workspace-section-title{font-size:18px;font-weight:700;color:#0b1730;text-align:left;margin:0 0 8px;padding:0 0 7px;border-bottom:1px solid #e4e8ef;}
+.horary-sutra-section .horary-sutra-table-wrap{width:100%;overflow-x:auto;}
+.horary-sutra-section #kpTable{width:100%;min-width:680px;}
+.horary-dasa-section{width:100%;box-sizing:border-box;}
+.horary-dasa-navigator,.horary-dasa-tree{width:100%;min-width:0;box-sizing:border-box;}
+.horary-dasa-section #dasaNavigator{margin-bottom:10px;}
+.horary-dasa-section #dasaTree{overflow-x:auto;max-width:100%;}
+.horary-dasa-section .drill-panel{margin-top:12px;border:1px solid #e1e7ef;box-shadow:none;}
+.horary-dasa-section .section-title{text-align:left;font-size:16px;border-bottom:1px solid #e4e8ef;padding-bottom:7px;}
+.horary-dasa-section table{min-width:560px;}
+@media(max-width:700px){.container{padding:8px}.workspace-section{padding:9px}.workspace-section-title{font-size:16px}.horary-sutra-section #kpTable{min-width:620px}.horary-dasa-section table{min-width:520px}}
+
+
+/* Clean Horary Dasa navigator; isolated from Natal scripts. */
+.horary-dasa-section .dasa-nav{display:flex;align-items:center;gap:12px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px}
+.horary-dasa-section .dasa-current{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.4;min-width:0}
+.horary-dasa-section .dasa-current small{font-size:12px;font-weight:400;color:#475569}.dasa-current-hint{font-size:11px;color:#64748b;font-weight:400}
+.dasa-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.dasa-toolbar button{font-size:12px;padding:5px 10px;border-color:#cbd5e1;color:#334155}.dasa-toolbar span{font-size:12px;color:#64748b;margin-left:auto}
+.horary-dasa-tree{overflow:auto;border:1px solid #e2e8f0;border-radius:9px}.horary-dasa-section .dasa-hierarchy{min-width:640px;border-collapse:separate;border-spacing:0}.horary-dasa-section .dasa-hierarchy th{position:sticky;top:0;z-index:1;padding:10px 9px;font-size:12px;letter-spacing:.02em}.horary-dasa-section .dasa-hierarchy td{padding:7px 9px;font-size:13px;border-top:0;border-left:0}.horary-dasa-section .dasa-hierarchy tr td:last-child,.horary-dasa-section .dasa-hierarchy tr th:last-child{border-right:0}.horary-dasa-section .dasa-name-col{width:36%;text-align:left}.horary-dasa-section .period-name{text-align:left;white-space:nowrap;min-width:230px}
+.tree-toggle{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;padding:0;margin-right:7px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#1d4ed8;font-size:17px;line-height:1;vertical-align:middle}.tree-toggle:hover{background:#eff6ff;border-color:#93c5fd}.period-select{border:0;background:transparent;padding:4px 3px;color:#0f172a;text-align:left;vertical-align:middle;font-weight:600}.period-select:hover{background:#eff6ff}.period-select small{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;font-weight:600;margin-left:4px}
+.dasa-row td{background:#f1f5f9;font-weight:600}.bhukti-row td{background:#f8fafc}.antara-row td{background:#fff}.period-active td{box-shadow:inset 0 1px 0 #bfdbfe,inset 0 -1px 0 #bfdbfe}.period-active .period-select{color:#1d4ed8}.indent-one{padding-left:31px!important}.indent-two{padding-left:61px!important}.antara-dot{display:inline-block;width:20px;color:#64748b;font-size:12px;text-align:center;margin-right:6px}.antara-selected td{background:#fffbeb!important}.antara-selected .period-select{color:#92400e}.empty-child td{font-size:12px!important;color:#64748b;text-align:left;padding-left:70px!important}.dasa-empty{padding:14px;color:#64748b;background:#f8fafc;border-radius:8px}
+.horary-dasa-section .drill-panel{background:#f8fafc;border-radius:10px;padding:12px}.drill-selection{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;padding:4px 0}.drill-label{width:100%;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}.drill-selection strong{font-size:14px;color:#0f172a}.drill-selection .drill-antar{color:#92400e}.drill-separator{color:#94a3b8}.drill-dates{width:100%;font-size:12px;color:#64748b;margin-top:2px}.drill-nav{margin-top:10px!important;margin-bottom:0!important;justify-content:center!important}.drill-nav .dasa-current{flex:0 1 150px}
+@media(max-width:650px){.horary-dasa-section .dasa-nav{gap:6px;padding:8px}.horary-dasa-section .dasa-nav button{font-size:12px;padding:6px}.dasa-toolbar span{width:100%;margin-left:0}.horary-dasa-section .period-name{min-width:210px}.horary-dasa-section .dasa-hierarchy{min-width:600px}}
+
+</style>
+
+<style id="sj-horary-aspects-style">
+.sj-horary-aspects-card{display:none;margin:14px 0 18px;min-width:0;background:#fffef7;color:#171717;border:1px solid #c9a84c;border-radius:8px;padding:14px 16px}
+.sj-horary-aspects-card.horary-aspects-open{display:block!important}
+.sj-horary-aspects-card .panel-title{font-weight:700;margin-bottom:5px}
+.sj-horary-aspects-note{font-size:12px;color:#555;margin:0 0 10px}
+.sj-horary-aspects-wrap{width:100%;overflow-x:auto}
+.sj-horary-aspects-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+.sj-horary-aspects-table th,.sj-horary-aspects-table td{border:1px solid #d9d2b8;padding:7px 9px;text-align:left;color:#171717}
+.sj-horary-aspects-table th{background:#f4ecd5;font-weight:700}
+.sj-horary-aspects-table td:first-child{font-weight:700;white-space:nowrap}
+.sj-horary-aspects-status{font-size:11px;color:#7a5a12;margin-top:6px}
+.sj-horary-aspects-control{margin:8px 0 0;padding:7px 10px;border:1px solid #d8cfb3;border-radius:6px;background:#fffdf4;text-align:left;display:flex;align-items:center;justify-content:flex-start;gap:18px;flex-wrap:wrap}
+.sj-horary-tool-panel{display:none}.sj-horary-tool-panel.horary-tool-open{display:block}
+.sj-horary-tool-link{appearance:none;border:0;background:transparent;color:#174a91;text-decoration:underline;text-underline-offset:2px;font:700 13px/1.4 Arial,sans-serif;cursor:pointer;padding:2px 0}.sj-horary-tool-link:hover{color:#8b1a1a}.sj-horary-tool-link:focus-visible{outline:2px solid #b9943e;outline-offset:3px;border-radius:2px}
+.sj-horary-aspects-button{appearance:none;border:0;background:transparent;color:#174a91;text-decoration:underline;text-underline-offset:2px;font:700 13px/1.4 Arial,sans-serif;cursor:pointer;padding:2px 0}
+.sj-horary-aspects-button:hover{color:#8b1a1a}
+.sj-horary-aspects-button:focus-visible{outline:2px solid #b9943e;outline-offset:3px;border-radius:2px}
+.horary-chart-heading{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}.horary-chart-heading .section-title{margin:0;text-align:center}
+</style>
+
+<style id="sj-horary-report-link-style">
+.horary-report-link{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 13px;border:1px solid #b9943e;border-radius:6px;background:#fff8e6;color:#174a91;font:700 13px Arial,sans-serif;text-decoration:none;white-space:nowrap}
+.horary-report-link:hover{background:#f8edcf;color:#8b1a1a}
+@media(max-width:600px){.horary-report-link{width:100%;box-sizing:border-box}}
+</style>
+<script id="sj-horary-report-link-script">
+(function(){
+  function syncHoraryReportLink(){
+    var picker=document.getElementById('horarySutraEventList');
+    var link=document.getElementById('horaryReportLink');
+    if(!picker||!link)return;
+    link.href='/horary_report?event='+encodeURIComponent(picker.value||'career');
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    syncHoraryReportLink();
+    var picker=document.getElementById('horarySutraEventList');
+    if(picker)picker.addEventListener('change',syncHoraryReportLink);
+  });
+  window.addEventListener('load',syncHoraryReportLink);
+})();
+</script>
+
+</head>
+<body data-workspace="horary">
+<div class="top">
+<div>🔱 SutraJyotish Workspace</div>
+<div>
+<button onclick="window.location.href='/'">Home</button>
+<button onclick="window.print()">Print</button>
+</div>
+</div>
+
+<div class="container">
+
+<div id="horaryInfo" class="panel horary-info-panel">
+  <div class="horary-info-title">Horary Details</div>
+  <div class="horary-info-row">
+    <span><b>Date &amp; Time:</b> <span id="horaryDateTime">—</span></span>
+    <span><b>Place:</b> <span id="horaryPlace">—</span></span>
+    <span><b>Latitude:</b> <span id="horaryLatitude">—</span></span>
+    <span><b>Longitude:</b> <span id="horaryLongitude">—</span></span>
+    <span><b>Horary No.:</b> <span id="horaryNumber">—</span></span>
+  </div>
+  <div class="sj-horary-aspects-control" aria-label="Horary reference tables">
+    <button type="button" id="toggleHoraryAspects" class="sj-horary-aspects-button" data-horary-aspects-toggle aria-controls="sjHoraryAspectPanel" aria-expanded="false">View Planet Aspects ↗</button>
+    <button type="button" id="toggleHoraryNirayana" class="sj-horary-tool-link" aria-controls="horaryNirayanaPanel" aria-expanded="false">Nirayana Cusp ↗</button>
+    <button type="button" id="toggleHoraryPlanetPositions" class="sj-horary-tool-link" aria-controls="horaryPlanetPositionsPanel" aria-expanded="false">Planetary Position ↗</button>
+  </div>
+</div>
+
+<section class="sj-horary-aspects-card" id="sjHoraryAspectPanel" aria-hidden="true">
+  <div class="panel-title">Planet Aspects</div>
+  <p class="sj-horary-aspects-note">Same rules as the Natal workspace. The occupied sign counts as the 1st house; aspect targets are read from the Horary Lagna house/planet table.</p>
+  <div class="sj-horary-aspects-wrap">
+    <table id="sjHoraryAspectTable" class="sj-horary-aspects-table">
+      <thead><tr><th>Planet</th><th>Aspect Houses</th><th>Aspected Planet</th><th>Aspecting Planet</th></tr></thead>
+      <tbody><tr><td colspan="4">Waiting for Horary chart data…</td></tr></tbody>
+    </table>
+  </div>
+  <div id="sjHoraryAspectStatus" class="sj-horary-aspects-status" aria-live="polite"></div>
+</section>
+
+<div class="panel">
+<label>Revolve From House</label>
+<select id="rev">
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10</option>
+<option value="11">11</option>
+<option value="12">12</option>
+</select>
+<button onclick="revolve()">Revolve</button>
+</div>
+
+<div class="tables-row">
+  <div class="table-card">
+    <div class="horary-chart-heading">
+      <h2 class="section-title">Lagna — House / Sign / Planet</h2>
+    </div>
+    <div id="lagnaAsc" class="asc-banner"></div>
+    <div class="table-wrap"><table id="lagnaHouseTable"></table></div>
+  </div>
+  <div class="table-card">
+    <div class="horary-chart-heading">
+      <h2 class="section-title">Bhav Chalit — House / Sign / Planet</h2>
+    </div>
+    <div id="bhavAsc" class="asc-banner"></div>
+    <div class="table-wrap"><table id="bhavHouseTable"></table></div>
+  </div>
+</div>
+
+<!-- Horary Sutra Grid with the same shared event color-highlighting routine used by Natal. -->
+<section class="workspace-section horary-sutra-section" id="kp">
+  <div class="horary-sutra-heading-row">
+    <div class="workspace-section-title">Sutra Grid</div>
+    <label class="horary-event-picker-label" for="horarySutraEventList">Event List</label>
+    <select id="horarySutraEventList" class="horary-event-picker" aria-label="Select event for Sutra Grid">
+          <option value="normal" selected>Normal — No Color Coding</option>
+          <option value="child_birth">Child Birth</option>
+          <option value="marriage">Marriage</option>
+          <option value="education">Education</option>
+          <option value="vehicle_purchase">Vehicle Purchase</option>
+          <option value="health">Health</option>
+          <option value="dowry_legacy">Dowry / Legacy</option>
+          <option value="divorce">Divorce</option>
+          <option value="love">Love</option>
+          <option value="abortion">Abortion</option>
+          <option value="property_purchase">Property Purchase</option>
+          <option value="vehicle_snatch">Vehicle Snatch</option>
+          <option value="vehicle_theft">Vehicle Theft</option>
+          <option value="litigation">Litigation</option>
+          <option value="bail">Bail</option>
+          <option value="win_in_litigation">Win in Litigation</option>
+          <option value="arrest">Arrest</option>
+          <option value="underground">Underground</option>
+          <option value="career">Career / Profession</option>
+          <option value="job_change">Job Change</option>
+          <option value="transfer">Transfer</option>
+          <option value="transfer_back">Transfer Back</option>
+          <option value="coming_home">Coming Home</option>
+          <option value="travel">Travel</option>
+          <option value="cold_nature">Cold Nature</option>
+          <option value="aggression">Aggression</option>
+          <option value="depression">Depression</option>
+          <option value="loving_and_caring">Loving and Caring</option>
+          <option value="award">Award</option>
+          <option value="prize">Prize</option>
+          <option value="property_sale">Property Sale</option>
+          <option value="political_custody">Political Custody</option>
+        </select>
+        <a id="horaryReportLink" class="horary-report-link" href="/horary_report?event=career" target="_blank" rel="noopener">View Horary Report ↗</a>
+  </div>
+  <div class="horary-sutra-tools-row">
+    <div class="horary-event-color-legend" aria-label="Event color legend">
+      <span><i class="legend-swatch legend-green"></i> Positive houses</span>
+      <span><i class="legend-swatch legend-red"></i> Negative houses</span>
+      <span><i class="legend-swatch legend-blue"></i> Additional houses</span>
+      <span><i class="legend-swatch legend-pink"></i> Special / duplicate houses</span>
+    </div>
+    <label class="horary-event-picker-label" for="horaryHouseRepeatList">House Repeat</label>
+    <select id="horaryHouseRepeatList" class="horary-event-picker" aria-label="Analyze repeated houses among bad planets">
+      <option value="off" selected>House Repeat — Select</option>
+      <option value="analyze">Analyze repeated houses</option>
+    </select>
+  </div>
+  <div id="horaryHouseRepeatResults" class="horary-house-repeat-results" hidden aria-live="polite"></div>
+  <div class="table-wrap horary-sutra-table-wrap">
+    <table id="kpTable" class="sutra-kp-grid"></table>
+  </div>
+</section>
+<style id="horary-event-list-style">
+  .horary-sutra-heading-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .horary-sutra-heading-row .workspace-section-title{flex:1 1 auto;margin:0;padding-bottom:7px}
+  .horary-event-picker-label{font:700 12px Arial,sans-serif;color:#29251a;white-space:nowrap}
+  .horary-event-picker{box-sizing:border-box;min-width:220px;max-width:100%;height:32px;padding:4px 9px;border:1px solid #a9a18b;border-radius:5px;background:#fffdf4;color:#171717;font:13px Arial,sans-serif}
+  .horary-event-picker:focus-visible{outline:2px solid #b9943e;outline-offset:2px}
+  .horary-event-color-legend{display:flex;gap:12px;flex-wrap:wrap;margin:2px 0 9px;color:#596273;font:12px Arial,sans-serif}
+  .horary-event-color-legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend-swatch{display:inline-block;width:11px;height:11px;border:1px solid #9ca3af;border-radius:2px}
+  .legend-green{background:#d9f3df;border-color:#65bf7c}.legend-red{background:#fde0e0;border-color:#e48b8b}.legend-blue{background:#dbeafe;border-color:#7aa7e8}.legend-pink{background:#fce7f3;border-color:#e9a8cc}
+  #kpTable .sutra-event-positive-house{background:#d9f3df!important;color:#08752c!important;border:1px solid #65bf7c!important;border-radius:2px;font-weight:800!important;box-shadow:inset 0 0 0 1px rgba(8,117,44,.08)}
+  #kpTable .sutra-event-negative-house{background:#fde0e0!important;color:#b5121b!important;border:1px solid #e48b8b!important;border-radius:2px;font-weight:800!important;box-shadow:inset 0 0 0 1px rgba(181,18,27,.06)}
+  #kpTable .sutra-event-blue-house{background:#dbeafe!important;color:#1d4ed8!important;border:1px solid #7aa7e8!important;border-radius:2px;font-weight:800!important}
+  #kpTable .sutra-event-pink-house{background:#fce7f3!important;color:#9d174d!important;border:1px solid #e9a8cc!important;border-radius:2px;font-weight:800!important}
+  #kpTable .sutra-event-positive-house,#kpTable .sutra-event-negative-house,#kpTable .sutra-event-blue-house,#kpTable .sutra-event-pink-house{display:inline-block;min-width:1.25em;text-align:center;padding:0 2px;margin:0 1px}
+  /* Normal mode: neutral monochrome presentation, no event fills or semantic colors. */
+  #kpTable.horary-sutra-normal-mode td,#kpTable.horary-sutra-normal-mode td *{color:#202124!important;}
+  #kpTable.horary-sutra-normal-mode .sutra-event-positive-house,#kpTable.horary-sutra-normal-mode .sutra-event-negative-house,#kpTable.horary-sutra-normal-mode .sutra-event-blue-house,#kpTable.horary-sutra-normal-mode .sutra-event-pink-house{background:transparent!important;border-color:transparent!important;box-shadow:none!important;font-weight:inherit!important;border-radius:0!important;}
+  .horary-sutra-tools-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 9px}
+  .horary-sutra-tools-row .horary-event-color-legend{flex:1 1 320px;margin:0}
+  .horary-sutra-section #kpTable{border-collapse:separate;border-spacing:0;border:1px solid #cbd5e1;border-radius:7px;overflow:hidden;background:#fff;font-size:13px}
+  .horary-sutra-section #kpTable th,.horary-sutra-section #kpTable td{padding:9px 8px;border-right:1px solid #d7dee7;border-bottom:1px solid #d7dee7;text-align:center;vertical-align:middle;white-space:normal}
+  .horary-sutra-section #kpTable thead th{background:#294b66;color:#fff;font-weight:700;position:sticky;top:0;z-index:1}
+  .horary-sutra-section #kpTable tbody tr:nth-child(odd) td{background:#f8fafc}
+  .horary-sutra-section #kpTable tbody tr:hover td{background:#eef5fc}
+  .horary-sutra-section #kpTable .kp-row-label{min-width:120px;text-align:left;background:#eaf0f6!important;color:#23384d!important;font-weight:700}
+  .horary-sutra-section #kpTable .kp-planet{color:#a51d24;font-weight:700}
+  .horary-sutra-section #kpTable .kp-nak{color:#174a91;font-weight:700}
+  .horary-sutra-section #kpTable .kp-sub{color:#187044;font-weight:700}
+  .horary-sutra-section #kpTable td small{display:inline-block;margin-top:3px;color:#475569;font-weight:500}
+  .horary-house-repeat-results{margin:8px 0 12px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;color:#1f2937}
+  .horary-house-repeat-results h3{margin:0 0 7px;font-size:14px;color:#294b66}
+  .horary-house-repeat-results p{margin:4px 0;font-size:12px;line-height:1.5}
+  .horary-house-repeat-results table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+  .horary-house-repeat-results th,.horary-house-repeat-results td{padding:7px 8px;border:1px solid #d7dee7;text-align:left;vertical-align:top}
+  .horary-house-repeat-results th{background:#294b66;color:#fff}
+  @media(max-width:600px){.horary-sutra-heading-row{align-items:stretch}.horary-event-picker{width:100%;min-width:0}.horary-sutra-heading-row .workspace-section-title{width:100%;flex-basis:100%}.horary-sutra-tools-row{align-items:stretch}.horary-sutra-section #kpTable{min-width:680px}.horary-house-repeat-results{overflow-x:auto}.horary-house-repeat-results table{min-width:360px}}
+</style>
+<script src="{{ url_for('static', filename='js/shared/event_house_highlighting.js') }}?v=20261017-HORARY-EVENT-ALL-OPTIONS-LIST-SHARED-V1"></script>
+<script>
+(function initHoraryEventHouseHighlighting(){
+  function attach(){
+    if(!window.SutraEventHouseHighlighting || typeof window.SutraEventHouseHighlighting.create!=='function'){
+      console.warn('[Horary Event List] Shared event-highlighting routine is unavailable.');
+      return;
+    }
+    if(window.__horaryEventHouseHighlighting && typeof window.__horaryEventHouseHighlighting.disconnect==='function'){
+      window.__horaryEventHouseHighlighting.disconnect();
+    }
+    window.__horaryEventHouseHighlighting = window.SutraEventHouseHighlighting.create({
+      selectId:'horarySutraEventList',
+      gridId:'kpTable',
+      rules: window.SutraEventHouseHighlighting.defaults.rules
+    });
+    window.__horaryEventHouseHighlighting.init();
+    const select=document.getElementById('horarySutraEventList');
+    const grid=document.getElementById('kpTable');
+    const legend=document.querySelector('.horary-event-color-legend');
+    function syncNormalMode(){
+      const normal=!!select && select.value==='normal';
+      if(grid) grid.classList.toggle('horary-sutra-normal-mode',normal);
+      if(legend) legend.hidden=normal;
+    }
+    if(select){
+      select.removeEventListener('change',syncNormalMode);
+      select.addEventListener('change',syncNormalMode);
+    }
+    syncNormalMode();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',attach,{once:true}); else attach();
+})();
+</script>
+
+<!-- Horary retains its own Dasa renderer and data IDs; only the presentation is aligned with Natal. -->
+<section class="workspace-section horary-dasa-section panel dasa-panel" id="dasa">
+  <div class="workspace-section-title">Vimshottari Dasa Navigator</div>
+  <div id="dasaNavigator" class="horary-dasa-navigator"></div>
+  <div id="dasaTree" class="horary-dasa-tree"></div>
+  <div class="panel drill-panel" id="dasaDrill">
+    <h2 class="section-title">Dasa → Bhukti → Antar</h2>
+    <div id="drillDown"></div>
+  </div>
+</section>
+
+<div class="tables-row nirayana-row">
+  <div class="table-card sj-horary-tool-panel" id="horaryNirayanaPanel" aria-hidden="true">
+    <h2 class="section-title">Nirayana Cusp</h2>
+    <div class="table-wrap"><table id="nirayanaCuspTable"></table></div>
+  </div>
+  <div class="table-card sj-horary-tool-panel" id="horaryPlanetPositionsPanel" aria-hidden="true">
+    <h2 class="section-title">Planetary Position</h2>
+    <div class="table-wrap"><table id="horaryPlanetPositionTable"></table></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="note">ℹ️ <b>Note:</b> Lagna uses whole-sign houses. Horary Bhav Chalit uses the HoraSoft Nirayana cusp-to-next-cusp Bhava intervals. Sutra Grid house ownership uses the Nirayana sign on each Horary cusp, so duplicated cusp signs are retained.</div>
+</div>
+
+<script>
+let workspaceData={};
+
+function esc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function signName(n){return ({1:"Aries",2:"Taurus",3:"Gemini",4:"Cancer",5:"Leo",6:"Virgo",7:"Libra",8:"Scorpio",9:"Sagittarius",10:"Capricorn",11:"Aquarius",12:"Pisces"})[Number(n)]||"";}
+function getMap(o,h){return o?.[h] ?? o?.[String(h)];}
+
+function normalizeSignMap(src){
+  const r={};
+  if(!src || typeof src!=="object") return r;
+  for(let h=1;h<=12;h++){
+    const v=Number(src[h] ?? src[String(h)]);
+    if(Number.isInteger(v)&&v>=1&&v<=12) r[h]=v;
+  }
+  return r;
+}
+function getSigns(data,bhav=false){
+  const raw=data||{};
+  // ALWAYS normalize here.  The backend payload may carry an authoritative
+  // cusp marker, but the displayed Bhav sign map must be rebuilt from the
+  // current cusp array after every refresh/revolve.
+  const d=(window.HoraryWrapper?.normalize
+    ? window.HoraryWrapper.normalize(raw)
+    : raw);
+  return bhav
+    ? (d.__horary_bhav_house_signs||{})
+    : (d.__horary_lagna_house_signs||{});
+}
+function normalizePlanetList(raw){
+  if(!Array.isArray(raw)) return [];
+  return raw.map(p=>typeof p==="string"?p:(p?.planet||p?.name||p?.short_name||p?.id||"")).filter(Boolean);
+}
+function houseRows(chart,signs,occupancy){
+  const houses=occupancy || chart?.houses || chart || {};
+  let html='<thead><tr><th>House</th><th>Sign No.</th><th>Sign</th><th>Planets</th></tr></thead><tbody>';
+  for(let h=1;h<=12;h++){
+    const sign=signs[h];
+    const raw=houses[h] ?? houses[String(h)] ?? [];
+    const planets=normalizePlanetList(raw);
+    html+=`<tr><td><b>${h===1?'1 (Asc)':h}</b></td><td>${esc(sign||'')}</td><td>${esc(signName(sign))}</td><td>${esc(planets.join(', ')||'—')}</td></tr>`;
+  }
+  return html+'</tbody>';
+}
+function renderHouseTables(data){
+  const raw=data||{};
+  // Do not trust a previously normalized Bhav map.  Cusp data can change
+  // after a Horary refresh/time update, so rebuild the display map every time.
+  const d=(window.HoraryWrapper?.normalize
+    ? window.HoraryWrapper.normalize(raw)
+    : raw);
+  const ls=d.__horary_lagna_house_signs||{};
+  const bs=d.__horary_bhav_house_signs||{};
+
+  const ascSign=Number(d.asc_sign||ls[1]||0);
+  document.getElementById('lagnaAsc').innerHTML=
+    `⚕ Asc Lagna: <span style="color:#075bd6">Sign ${esc(ascSign)} (${esc(signName(ascSign))})</span>`;
+
+  // Bhav Chalit sign labels use HoraSoft's continuous sign sequence from
+  // the selected Ascendant; planet occupancy remains cusp-centred.
+  const bhavAsc=Number(bs[1]||d.asc_sign||0);
+  document.getElementById('bhavAsc').innerHTML=
+    `⚕ Asc Bhav: <span style="color:#075bd6">Sign ${esc(bhavAsc)} (${esc(signName(bhavAsc))})</span>`;
+
+  const lagnaOcc=d.__horary_lagna_house_planets||{};
+  // Bhav table uses cusp-centred (midpoint) house placement, not the
+  // backend's cusp-to-next-cusp interval map. This matches the Horasoft-style
+  // Bhav Chalit presentation while leaving the calculation engine untouched.
+  const bhavOcc=d.__horary_bhav_house_planets||window.HoraryWrapper?.bhavHousePlanets?.(d)||{};
+
+  document.getElementById('lagnaHouseTable').innerHTML=
+    houseRows(d.lagna_chart_workspace||{},ls,lagnaOcc);
+
+  document.getElementById('bhavHouseTable').innerHTML=
+    houseRows(d.bhav_chart||{},bs,bhavOcc);
+}
+
+function dms30(value){
+  const x=((Number(value)||0)%30+30)%30;
+  let d=Math.floor(x);
+  let mm=(x-d)*60;
+  let m=Math.floor(mm);
+  let sec=Math.round((mm-m)*60);
+  if(sec>=60){sec=0;m++;}
+  if(m>=60){m=0;d++;}
+  return `${String(d).padStart(2,'0')}°${String(m).padStart(2,'0')}'${String(sec).padStart(2,'0')}\"`;
+}
+function planetDisplayName(p){
+  const name=String(p?.planet||p?.name||'');
+  return p?.retro ? `${name}-R` : name;
+}
+function renderNirayanaTables(data){
+  const cusps=Array.isArray(data?.cusp_table) ? data.cusp_table : (Array.isArray(data?.cusps) ? data.cusps : []);
+  let c='<thead><tr><th>Cusp</th><th>Sign</th><th>Degree</th><th>Nak.</th><th>Sub</th><th>S.Sl</th></tr></thead><tbody>';
+  cusps.slice(0,12).forEach((x,i)=>{
+    const house=x?.house??(i+1);
+    const sign=x?.sign||'';
+    const degree=x?.sign_degree || dms30(x?.degree);
+    const nak=x?.nakshatra||x?.nak||x?.stl||'';
+    const sub=x?.sub_lord||x?.sub||x?.sl||'';
+    const ssl=x?.sub_sub_lord||x?.ssl||'';
+    c+=`<tr><td><b>${esc(house)}</b></td><td>${esc(sign)}</td><td>${esc(degree)}</td><td>${esc(nak)}</td><td>${esc(sub)}</td><td>${esc(ssl)}</td></tr>`;
+  });
+  c+='</tbody>';
+  const ce=document.getElementById('nirayanaCuspTable');
+  if(ce) ce.className='nirayana-table';
+  if(ce) ce.innerHTML=c;
+
+  const planets=Array.isArray(data?.planets)?data.planets:[];
+  let q='<thead><tr><th>Pla</th><th>Sign</th><th>Degree</th><th>Nak.</th><th>Sub</th><th>S.Sl</th></tr></thead><tbody>';
+  planets.forEach(p=>{
+    const degree=p?.sign_degree || dms30(p?.longitude ?? p?.degree);
+    const nak=p?.star_lord||p?.star||p?.nak||'';
+    const sub=p?.sub_lord||p?.sub||p?.sl||'';
+    const ssl=p?.ssl||p?.sub_sub_lord||'';
+    q+=`<tr><td><b>${esc(planetDisplayName(p))}</b></td><td>${esc(p?.sign||'')}</td><td>${esc(degree)}</td><td>${esc(nak)}</td><td>${esc(sub)}</td><td>${esc(ssl)}</td></tr>`;
+  });
+  q+='</tbody>';
+  const pe=document.getElementById('horaryPlanetPositionTable');
+  if(pe) pe.className='planet-position-table';
+  if(pe) pe.innerHTML=q;
+}
+
+/* HORARY HOUSE REPEAT V44 — excludes Uranus, Neptune and Pluto; reads only the active Horary kp_grid. */
+(function initHoraryHouseRepeat(){
+  'use strict';
+  const BAD_CORE=[6,8,12], OTHER_HOUSES=[1,2,3,4,5,7,9,10,11];
+  const EXCLUDED_PLANETS=new Set(['uranus','neptune','pluto']);
+  const $=id=>document.getElementById(id);
+  function parseHouses(value){
+    if(Array.isArray(value))return value.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=12);
+    if(value&&typeof value==='object'){
+      if(Array.isArray(value.houses))return parseHouses(value.houses);
+      value=value.value||value.house||value.significators||'';
+    }
+    return (String(value==null?'':value).match(/\d{1,2}/g)||[]).map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=12);
+  }
+  function rowsFromWorkspace(){
+    const grid=window.workspaceData&&(window.workspaceData.kp_grid||window.workspaceData.kpGrid||window.workspaceData.sutra_grid||window.workspaceData.sutraGrid);
+    if(!Array.isArray(grid))return [];
+    return grid.map(r=>({
+      planet:String(r?.planet||r?.name||r?.planet_name||'').trim(),
+      sitting:parseHouses(r?.planet_houses??r?.planetHouses??r?.sitting_houses??r?.sitting??r?.planet_significator_houses),
+      nak:parseHouses(r?.star_houses??r?.starHouses??r?.nak_houses??r?.nakshatra_houses??r?.nakshatra_significator_houses),
+      sub:parseHouses(r?.sub_houses??r?.subHouses??r?.sublord_houses??r?.sub_lord_houses??r?.sub_significator_houses)
+    })).filter(r=>r.planet&&!EXCLUDED_PLANETS.has(r.planet.toLowerCase().replace(/[^a-z]/g,'')));
+  }
+  function hasBadPair(list){const set=new Set(list);return BAD_CORE.filter(h=>set.has(h)).length>=2;}
+  function render(){
+    const box=$('horaryHouseRepeatResults');if(!box)return;
+    const rows=rowsFromWorkspace();
+    if(!rows.length){box.hidden=false;box.innerHTML='<h3>House Repeat Analysis</h3><p>Horary KP Grid data is not available yet. Wait for the Horary workspace to finish loading, then select Analyze repeated houses again.</p>';return;}
+    const bad=rows.filter(r=>hasBadPair(r.sitting)||hasBadPair(r.nak)||hasBadPair(r.sub));
+    const counts={},names={};OTHER_HOUSES.forEach(h=>{counts[h]=0;names[h]=[];});
+    bad.forEach(r=>[r.sitting,r.nak,r.sub].forEach(list=>list.forEach(h=>{
+      if(!OTHER_HOUSES.includes(h))return;counts[h]++;if(!names[h].includes(r.planet))names[h].push(r.planet);
+    })));
+    const ranked=OTHER_HOUSES.map(h=>({house:h,count:counts[h],planets:names[h]})).filter(x=>x.count>0).sort((a,b)=>b.count-a.count||a.house-b.house);
+    const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let html='<h3>House Repeat — Bad-Planet Significator Analysis</h3>';
+    html+='<p><b>Bad-planet rule:</b> at least two of houses 6, 8, and 12 must occur together in any one of the Planet, Nakshatra-lord, or Sub-lord significator lists. A single 6, 8, or 12 does not qualify. Uranus, Neptune, and Pluto are excluded from this analysis.</p>';
+    html+='<p><b>Qualifying planets ('+bad.length+'):</b> '+(bad.length?bad.map(r=>safe(r.planet)).join(', '):'None identified')+'</p>';
+    html+='<p>Houses 6, 8, and 12 are excluded from the repeat ranking. Counts include occurrences across the qualifying planets’ Planet, Nakshatra-lord, and Sub-lord house lists.</p>';
+    if(!ranked.length)html+='<p>No repeated houses outside 6, 8, and 12 were found for the qualifying planets.</p>';
+    else{
+      html+='<table><thead><tr><th>House No.</th><th>Repeat Count</th><th>Planet(s)</th></tr></thead><tbody>';
+      ranked.forEach(x=>{html+='<tr><td>'+x.house+'</td><td>'+x.count+'</td><td>'+x.planets.map(safe).join(', ')+'</td></tr>';});
+      html+='</tbody></table><p><b>Most repeated house(s):</b> '+ranked.filter(x=>x.count===ranked[0].count).map(x=>x.house+' ('+x.count+')').join(', ')+'</p>';
+    }
+    box.innerHTML=html;box.hidden=false;
+  }
+  function init(){
+    const select=$('horaryHouseRepeatList');if(!select)return;
+    select.addEventListener('change',()=>{if(select.value==='analyze')render();else{$('horaryHouseRepeatResults').hidden=true;}});
+    window.addEventListener('horary:workspace-ready',()=>{if(select.value==='analyze')render();});
+    window.addEventListener('sutra:workspace-data-updated',()=>{if(select.value==='analyze')render();});
+    const table=$('kpTable');if(table&&window.MutationObserver)new MutationObserver(()=>{if(select.value==='analyze')render();}).observe(table,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  window.renderHoraryHouseRepeat=render;
+})();
+
+function renderBasicTables(data){
+  const rows=Array.isArray(data?.kp_grid)?data.kp_grid:[];
+  const ketu=rows.find(x=>String(x?.planet||'').trim().toLowerCase()==='ketu');
+  console.log('[Horary] LIVE KP GRID -> kpTable:', {
+    rows: rows.length,
+    ketu: ketu ? {
+      planet_houses: ketu.planet_houses,
+      star_lord: ketu.star_lord,
+      star_houses: ketu.star_houses,
+      sub_lord: ketu.sub_lord,
+      sub_houses: ketu.sub_houses
+    } : null
+  });
+  let k='<thead><tr><th class="kp-row-label">Sutra</th>';rows.forEach(x=>k+=`<th>${esc(x.planet)}</th>`);k+='</tr></thead><tbody><tr><th class="kp-row-label kp-planet">Planet</th>';rows.forEach(x=>k+=`<td class="kp-planet">${esc(x.planet_houses)}</td>`);k+='</tr><tr><th class="kp-row-label kp-nak">Nak (Star Lord)</th>';rows.forEach(x=>k+=`<td class="kp-nak">${esc(x.star_lord)}<br><small>${esc(x.star_houses)}</small></td>`);k+='</tr><tr><th class="kp-row-label kp-sub">Sub Lord</th>';rows.forEach(x=>k+=`<td class="kp-sub">${esc(x.sub_lord)}<br><small>${esc(x.sub_houses)}</small></td>`);k+='</tr></tbody>';const el=document.getElementById('kpTable');if(el)el.innerHTML=k;}
+
+let selectedDasa=0,selectedBhukti=null,selectedAntara=null;
+function dasaName(x){return x?.lord||x?.name||x?.planet||x?.maha||'';}
+function childList(x,key1,key2){return Array.isArray(x?.[key1])?x[key1]:(Array.isArray(x?.[key2])?x[key2]:[]);}
+function toggleDasaNode(id){const el=document.getElementById(id),icon=document.getElementById(id+'_icon');if(!el)return;const open=el.classList.toggle('open');if(icon)icon.textContent=open?'▾':'▸';}
+function renderDasa(data){
+ const tree=Array.isArray(data.dasa_tree)?data.dasa_tree:[];
+ if(!tree.length){document.getElementById('dasaNavigator').innerHTML='<div>No Vimshottari Dasa data available.</div>';document.getElementById('dasaTree').innerHTML='';document.getElementById('drillDown').innerHTML='';return;}
+ if(selectedDasa>=tree.length)selectedDasa=0;
+ const m=tree[selectedDasa];
+ const bhuktis=childList(m,'bhukti','children');
+ document.getElementById('dasaNavigator').innerHTML=`<div class="dasa-nav"><button onclick="selectDasa(${selectedDasa-1})">&lt;&lt; Prev</button><div class="dasa-current">Current Dasa: ${esc(dasaName(m))}<br><small>${esc(m.start||m.start_date||'')} to ${esc(m.end||m.end_date||'')}</small></div><button onclick="selectDasa(${selectedDasa+1})">Next &gt;&gt;</button></div>`;
+ let html='<table class="dasa-hierarchy"><thead><tr><th style="width:38%">Dasa / Bhukti / Antar</th><th>Start Date</th><th>End Date</th><th>Duration</th></tr></thead><tbody>';
+ tree.forEach((x,i)=>{
+   const id='dasa_node_'+i;
+   const active=i===selectedDasa;
+   html+=`<tr class="clickable dasa-row" onclick="selectDasa(${i})"><td><span id="${id}_icon" class="toggle-icon" onclick="event.stopPropagation();toggleDasaNode('${id}')">${active?'▾':'▸'}</span>${esc(dasaName(x))}</td><td>${esc(x.start||x.start_date||'')}</td><td>${esc(x.end||x.end_date||'')}</td><td>${esc(x.duration||'')}</td></tr>`;
+   const bs=childList(x,'bhukti','children');
+   html+=`<tr id="${id}" class="dasa-child ${active?'open':''}"><td colspan="4" style="padding:0"><table style="width:100%"><tbody>`;
+   bs.forEach((b,j)=>{
+     const bid=`${id}_b_${j}`; const isSel=active&&selectedBhukti===j; const antars=childList(b,'antar','children');
+     html+=`<tr class="clickable bhukti-row" onclick="selectDasa(${i});selectBhukti(${j})"><td class="level-indent-1"><span id="${bid}_icon" class="toggle-icon" onclick="event.stopPropagation();toggleDasaNode('${bid}')">${isSel?'▾':'▸'}</span>${esc(dasaName(b))}</td><td>${esc(b.start||b.start_date||'')}</td><td>${esc(b.end||b.end_date||'')}</td><td>${esc(b.duration||'')}</td></tr>`;
+     html+=`<tr id="${bid}" class="dasa-child ${isSel?'open':''}"><td colspan="4" style="padding:0"><table style="width:100%"><tbody>`;
+     antars.forEach((a,k)=>{ const isAntarSel=isSel&&selectedAntara===k; html+=`<tr class="clickable antara-row ${isAntarSel?'antara-selected':''}" data-mi="${i}" data-bi="${j}" data-ai="${k}" onclick="selectAntara(${i},${j},${k})"><td class="level-indent-2"><span class="toggle-icon">${isAntarSel?'●':'○'}</span>${esc(dasaName(a))}</td><td>${esc(a.start||a.start_date||'')}</td><td>${esc(a.end||a.end_date||'')}</td><td>${esc(a.duration||'')}</td></tr>`; });
+     html+='</tbody></table></td></tr>';
+   });
+   html+='</tbody></table></td></tr>';
+ });
+ html+='</tbody></table>';
+ document.getElementById('dasaTree').innerHTML=html;
+ const drill=document.getElementById('drillDown');
+ const activeB=selectedBhukti!==null?bhuktis[selectedBhukti]:null;
+ if(activeB && selectedAntara!==null){
+   const antars=childList(activeB,'antar','children'); const a=antars[selectedAntara];
+   const prev=selectedAntara>0, next=selectedAntara<antars.length-1;
+   drill.innerHTML=`<div style="font-weight:700;text-align:center">${esc(dasaName(m))} / ${esc(dasaName(activeB))} / <span style="color:#075bd6">${esc(dasaName(a))}</span></div><div class="dasa-nav" style="margin-top:10px"><button ${prev?'':'disabled'} onclick="selectAntara(${selectedDasa},${selectedBhukti},${selectedAntara-1})">&lt;&lt; Prev Antar</button><div class="dasa-current"><small>Antar ${selectedAntara+1} of ${antars.length}<br>${esc(a.start||a.start_date||'')} to ${esc(a.end||a.end_date||'')}</small></div><button ${next?'':'disabled'} onclick="selectAntara(${selectedDasa},${selectedBhukti},${selectedAntara+1})">Next Antar &gt;&gt;</button></div><div class="drill-note">Selected Antara. Use Prev Antar / Next Antar to navigate within this Bhukti.</div>`;
+ } else if(activeB){
+   drill.innerHTML=`<div style="font-weight:700;text-align:center">${esc(dasaName(m))} / ${esc(dasaName(activeB))} → Antar</div><div class="drill-note">Click an Antar row to select it and enable Antar navigation.</div>`;
+ } else {
+   drill.innerHTML=`<div style="font-weight:700;text-align:center">${esc(dasaName(m))} Dasa</div><div class="drill-note">Click ▸ to expand a Dasa, then click a Bhukti to open its Antar periods.</div>`;
+ }
+}
+window.selectDasa=function(i){const n=Array.isArray(workspaceData.dasa_tree)?workspaceData.dasa_tree.length:0;if(!n)return;selectedDasa=Math.max(0,Math.min(n-1,i));selectedBhukti=null;selectedAntara=null;renderDasa(workspaceData);};
+window.selectBhukti=function(i){const tree=workspaceData.dasa_tree||[];const m=tree[selectedDasa];const b=childList(m,'bhukti','children');selectedBhukti=(i>=0&&i<b.length)?i:null;selectedAntara=null;renderDasa(workspaceData);};
+window.selectAntara=function(mi,bi,ai){const tree=workspaceData.dasa_tree||[];const m=tree[mi];const bs=childList(m,'bhukti','children');const b=bs[bi];const as=childList(b,'antar','children');if(!b||ai<0||ai>=as.length)return;selectedDasa=mi;selectedBhukti=bi;selectedAntara=ai;const a=as[ai];document.dispatchEvent(new CustomEvent('sutra:dasa:selected',{detail:{level:'antara',maha:dasaName(m),bhukti:dasaName(b),antara:dasaName(a),start:a.start||a.start_date||'',end:a.end||a.end_date||'',data:a}}));renderDasa(workspaceData);};
+window.showAllBhukti=function(){selectedBhukti=null;selectedAntara=null;renderDasa(workspaceData);};
+function renderHoraryTables(data){
+  const raw=(data&&typeof data==='object')?data:{};
+  let d=raw;
+  try{
+    if(raw && raw.__horary_authoritative_cusp_house){
+      d=raw;
+    }else if(window.HoraryWrapper && typeof window.HoraryWrapper.normalize==='function'){
+      d=window.HoraryWrapper.normalize(raw);
+    }
+  }catch(e){
+    console.error('[Horary] normalization failed; using raw workspace data:',e);
+    d=raw;
+  }
+  workspaceData=d;
+  window.workspaceData=d;
+
+  // Render the critical Horary tables independently so one optional panel
+  // (Dasa/prediction) can never blank the Lagna/Bhav/Sutra workspace.
+  try{ renderHouseTables(d); }
+  catch(e){ console.error('[Horary] Lagna/Bhav render failed:',e); }
+  try{ renderNirayanaTables(d); }
+  catch(e){ console.error('[Horary] Nirayana/Planetary tables render failed:',e); }
+  try{ renderBasicTables(d); }
+  catch(e){ console.error('[Horary] Sutra Grid render failed:',e); }
+  try{ window.dispatchEvent(new CustomEvent('horary:workspace-ready',{detail:{data:d}})); }
+  catch(e){ console.warn('[Horary] workspace-ready event could not be dispatched:',e); }
+  try{
+    // HORARY: use the local hierarchical renderer so Antara clicks remain
+    // owned by the Horary workspace. The shared navigator is not allowed
+    // to replace #dasaNavigator after this render.
+    renderDasa(d);
+  }catch(e){
+    console.error('[Horary] Vimshottari navigator render failed:',e);
+    const el=document.getElementById('dasaNavigator');
+    if(el) el.innerHTML='<div style="padding:12px">Vimshottari Dasa Navigator unavailable.</div>';
+  }
+}
+</script>
+<!-- Horary house placement is owned by horary_wrapper.js V28 authoritative cusp-sign revolve map. Natal logic is not loaded or modified here. -->
+<!-- Shared Vimshottari navigator intentionally not loaded here: Horary owns Dasa/Bhukti/Antara navigation. -->
+<script src="/static/js/app/horary_wrapper.js?v=20260916-HORASOFT-REVOLVE-V42"></script>
+<script src="/static/js/app/horary.js?v=20260902-HORARY-GRID-V9"></script>
+<script src="/static/js/app/horary_revolve.js?v=20260916-HORASOFT-ROTATE-V42"></script>
+<script src="/static/js/app/horary_dasa_navigation.js?v=20261006-HORARY-DASA-V2"></script>
+
+<script>
+/* HORARY HOUSE REVOLVE V2
+ * Always revolves from the original generated Horary workspace.
+ * House 1 therefore restores the exact original state.
+ */
+window.revolve = async function(){
+  const input=document.getElementById('rev');
+  const house=Number(input?.value || 1);
+  if(!Number.isInteger(house)||house<1||house>12){
+    alert('Enter house 1-12');
+    return;
+  }
+  const base=window.__horaryOriginalWorkspace;
+  if(!base){
+    alert('Horary workspace data is not available.');
+    return;
+  }
+  const button=document.querySelector('button[onclick="revolve()"]');
+  if(button){button.disabled=true;button.textContent='Revolving...';}
+  try{
+    /*
+     * IMPORTANT V42:
+     * House revolve is now authoritative on the Python Horary engine.
+     * The server recomputes Raphael/Placidus Nirayana cusps using the
+     * selected original cusp as the new Ascendant. We must NOT locally
+     * renumber the old cusp-degree sequence because that was the source of
+     * the HoraSoft mismatch (especially cusps 2-6 after 7th-house revolve).
+     */
+    const response=await fetch('/horary_revolve',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({house})
+    });
+    const payload=await response.json();
+    if(!response.ok || !payload?.success){
+      throw new Error(payload?.error || `Horary revolve failed (${response.status})`);
+    }
+    const data=payload.workspace;
+    window.workspaceData=data;
+    workspaceData=data;
+    renderHoraryTables(data);
+    const banner=document.getElementById('horaryRevolveStatus');
+    if(banner) banner.textContent=`Current reference house: ${house}`;
+    input.value=String(house);
+    console.log('[Horary] authoritative revolve applied:', {
+      house,
+      asc_sign:data?.asc_sign,
+      asc_degree:data?.asc_degree,
+      cusps:data?.cusps?.map(x=>({house:x.house,degree:x.degree,sign:x.sign,sign_degree:x.sign_degree}))
+    });
+  }catch(err){
+    console.error('[Horary] authoritative revolve failed:',err);
+    alert(err.message || 'Horary revolve failed.');
+  }finally{
+    if(button){button.disabled=false;button.textContent='Revolve';}
+  }
+};
+
+function updateHoraryHeader(data){
+  const d=data||{};
+  const dt=d.birth_datetime || d.horary_datetime || d.datetime || '';
+  const place=d.place || d.horary_place || '';
+  const lat=d.latitude, lon=d.longitude;
+  const placeText=place || '—';
+  const latitudeText=d.latitude_dms || (lat!==undefined ? `${lat}` : '—');
+  const longitudeText=d.longitude_dms || (lon!==undefined ? `${lon}` : '—');
+  const n=d.horary_number ?? d.number ?? d.horary_result?.number ?? '—';
+  const dtEl=document.getElementById('horaryDateTime');
+  const placeEl=document.getElementById('horaryPlace');
+  const latEl=document.getElementById('horaryLatitude');
+  const lonEl=document.getElementById('horaryLongitude');
+  const numEl=document.getElementById('horaryNumber');
+  if(dtEl) dtEl.textContent=dt || '—';
+  if(placeEl) placeEl.textContent=placeText;
+  if(latEl) latEl.textContent=latitudeText;
+  if(lonEl) lonEl.textContent=longitudeText;
+  if(numEl) numEl.textContent=n;
+}
+
+/* Keep the header data fixed while house revolve changes only the reference view. */
+window.addEventListener('DOMContentLoaded',()=>{
+  updateHoraryHeader(window.workspaceData || {});
+  const panel=document.querySelector('.horary-info-panel');
+  if(panel && !document.getElementById('horaryRevolveStatus')){
+    const s=document.createElement('div');
+    s.id='horaryRevolveStatus';
+    s.style.cssText='text-align:center;font-size:12px;color:#475569;margin-top:5px';
+    s.textContent='Current reference house: 1';
+    panel.appendChild(s);
+  }
+});
+</script>
+
+<!-- Antara navigation is handled entirely by the Horary local renderer. -->
+<script>
+/* Horary Antara navigation fallback: delegated click handler. */
+document.addEventListener('click', function(ev){
+  const row=ev.target && ev.target.closest ? ev.target.closest('.antara-row[data-mi][data-bi][data-ai]') : null;
+  if(!row) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  const mi=Number(row.dataset.mi), bi=Number(row.dataset.bi), ai=Number(row.dataset.ai);
+  if(Number.isInteger(mi)&&Number.isInteger(bi)&&Number.isInteger(ai)&&typeof window.selectAntara==='function'){
+    window.selectAntara(mi,bi,ai);
+  }
+}, true);
+</script>
+<script>
+/*
+ * Horary loader bridge V14 CLEAN.
+ * IMPORTANT: load the Horary JSON directly.  Do not call horary.js
+ * loadWorkspace() here because that routine performs the North-renderer
+ * validation before chart_library.js is loaded, which can leave these
+ * table panels blank even though the page itself loads correctly.
+ */
+async function loadHoraryWorkspace(){
+  try {
+    const response = await fetch('/horary_workspace_data', {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' },
+      cache: 'no-store'
+    });
+    if(!response.ok) throw new Error(`Horary workspace request failed (${response.status})`);
+    const data = await response.json();
+    if(!data || typeof data !== 'object') throw new Error('Horary workspace data is empty or invalid.');
+    const normalized=(window.HoraryWrapper && typeof window.HoraryWrapper.normalize==='function')
+      ? window.HoraryWrapper.normalize(data) : data;
+    window.__horaryOriginalWorkspace=JSON.parse(JSON.stringify(normalized));
+    window.workspaceData=JSON.parse(JSON.stringify(normalized));
+    workspaceData=window.workspaceData;
+    if(typeof updateHoraryHeader==='function') updateHoraryHeader(normalized);
+    console.log('[Horary] JSON received:', {
+      keys:Object.keys(data),
+      asc_sign:data.asc_sign,
+      planets:Array.isArray(data.planets)?data.planets.length:'not-array',
+      cusps:Array.isArray(data.cusps)?data.cusps.length:'not-array',
+      kp_grid:Array.isArray(data.kp_grid)?data.kp_grid.length:'not-array',
+      dasa_tree:Array.isArray(data.dasa_tree)?data.dasa_tree.length:'not-array'
+    });
+    if(data.horary_grid_warning){
+      console.warn('[Horary] Sutra Grid warning:', data.horary_grid_warning);
+      const kp=document.getElementById('kpTable');
+      if(kp) kp.innerHTML=`<tbody><tr><td colspan="13" style="text-align:left;color:#92400e;background:#fffbeb;padding:12px">${String(data.horary_grid_warning).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</td></tr></tbody>`;
+    }
+    requestAnimationFrame(function(){
+      try {
+        /* Horary owns the Sutra Grid DOM (#kpTable). Do not route this
+           through the generic SutraGridPanel (#sutraGridBody) renderer. */
+        renderHoraryTables(window.workspaceData);
+      }
+      catch(e){
+        console.error('[Horary] top-level render failure:',e);
+        const msg=document.createElement('div');
+        msg.className='panel';
+        msg.style.color='#b91c1c';
+        msg.innerHTML='<b>Horary render error.</b><br><small>'+esc(e.message||e)+'</small>';
+        document.querySelector('.container')?.prepend(msg);
+      }
+    });
+  } catch (e) {
+    console.error('[Horary] Workspace load failed:', e);
+    const msg = document.createElement('div');
+    msg.className = 'panel';
+    msg.style.color = '#b91c1c';
+    msg.innerHTML = '<b>Horary workspace data could not be loaded.</b><br><small>' + esc(e.message || e) + '</small>';
+    document.querySelector('.container')?.prepend(msg);
+  }
+}
+</script>
+<script src="/static/js/chart_library.js"></script>
+<script>loadHoraryWorkspace();</script>
+<script src="/static/js/app/consultation_file_manager.js?v=1.0.0"></script>
+<script src="/static/js/sutra_help_v4.js?v=20261101-UNIFIED-SHARED-CHAPTERS-V43-FULLSCREEN"></script>
+<script>
+/* HORARY DASA OWNER V3 — isolated, predictable expand/collapse + drill-down */
+(function(){
+  'use strict';
+  const S={maha:0,bhukti:null,antar:null,expandedMaha:new Set(),expandedBhukti:new Set()};
+  const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const list=(n,a,b)=>Array.isArray(n?.[a])?n[a]:(Array.isArray(n?.[b])?n[b]:[]);
+  const name=n=>n?(n.lord||n.name||n.planet||n.maha||''):'';
+  const st=n=>n?.start||n?.start_date||'', en=n=>n?.end||n?.end_date||'', dur=n=>n?.duration||'';
+  const treeOf=d=>Array.isArray(d?.dasa_tree)?d.dasa_tree:[], key=(mi,bi)=>`${mi}:${bi}`;
+  function currentMaha(t){const c=window.workspaceData?.current_dasa||{}, target=String(c.maha||c.dasa||'').trim().toLowerCase();const i=target?t.findIndex(x=>String(name(x)).trim().toLowerCase()===target):-1;return i>=0?i:0;}
+  function toggleMaha(i){if(S.expandedMaha.has(i)){S.expandedMaha.delete(i);for(const k of [...S.expandedBhukti])if(k.startsWith(`${i}:`))S.expandedBhukti.delete(k);}else S.expandedMaha.add(i);render(window.workspaceData);}
+  function toggleBhukti(mi,bi){const k=key(mi,bi);if(S.expandedBhukti.has(k))S.expandedBhukti.delete(k);else S.expandedBhukti.add(k);S.maha=mi;S.bhukti=bi;S.antar=null;render(window.workspaceData);}
+  function selectMaha(i){const t=treeOf(window.workspaceData);if(!t.length)return;S.maha=Math.max(0,Math.min(t.length-1,Number(i)||0));S.bhukti=null;S.antar=null;S.expandedMaha.add(S.maha);render(window.workspaceData);}
+  function selectBhukti(mi,bi){const m=treeOf(window.workspaceData)[mi];if(!m)return;S.maha=mi;S.bhukti=bi;S.antar=null;S.expandedMaha.add(mi);S.expandedBhukti.add(key(mi,bi));render(window.workspaceData);}
+  function selectAntar(mi,bi,ai){const t=treeOf(window.workspaceData),m=t[mi],bs=list(m,'bhukti','children'),b=bs[bi],as=list(b,'antar','children'),a=as[ai];if(!a)return;S.maha=mi;S.bhukti=bi;S.antar=ai;S.expandedMaha.add(mi);S.expandedBhukti.add(key(mi,bi));render(window.workspaceData);document.dispatchEvent(new CustomEvent('sutra:dasa:selected',{detail:{level:'antara',maha:name(m),bhukti:name(b),antara:name(a),start:st(a),end:en(a),data:a}}));}
+  function render(data){
+    const nav=document.getElementById('dasaNavigator'),out=document.getElementById('dasaTree'),drill=document.getElementById('drillDown');if(!nav||!out||!drill)return false;
+    const t=treeOf(data);if(!t.length){nav.innerHTML='<div class="dasa-empty">Vimshottari Dasa data unavailable.</div>';out.innerHTML='';drill.innerHTML='<div class="drill-note">No Dasa → Bhukti → Antar data was returned by the Horary engine.</div>';return false;}
+    if(S.maha<0||S.maha>=t.length)S.maha=currentMaha(t);const m=t[S.maha],bs=list(m,'bhukti','children');if(S.bhukti!==null&&(S.bhukti<0||S.bhukti>=bs.length)){S.bhukti=null;S.antar=null;}
+    const cur=data?.current_dasa||{},current=[cur.maha||cur.dasa,cur.bhukti,cur.antar||cur.pratyantar].filter(Boolean).join(' / ');
+    nav.innerHTML=`<div class="dasa-nav"><button type="button" onclick="window.HoraryDasaV3.prevMaha()" ${S.maha===0?'disabled':''}>‹ Prev Dasa</button><div class="dasa-current"><strong>Selected Dasa: ${esc(name(m))}</strong><small>${esc(st(m))}${en(m)?' – '+esc(en(m)):''}</small>${current?`<span class="dasa-current-hint">Current period: ${esc(current)}</span>`:''}</div><button type="button" onclick="window.HoraryDasaV3.nextMaha()" ${S.maha===t.length-1?'disabled':''}>Next Dasa ›</button></div><div class="dasa-toolbar"><button type="button" onclick="window.HoraryDasaV3.expandAll()">Expand all</button><button type="button" onclick="window.HoraryDasaV3.collapseAll()">Collapse all</button><span>Use + / − to expand or collapse each level; select a period to drill down.</span></div>`;
+    let h='<table class="dasa-hierarchy"><thead><tr><th class="dasa-name-col">Period</th><th>Start Date</th><th>End Date</th><th>Duration</th></tr></thead><tbody>';
+    t.forEach((dm,mi)=>{const openM=S.expandedMaha.has(mi),bhs=list(dm,'bhukti','children'),activeM=S.maha===mi;
+      h+=`<tr class="dasa-row ${activeM?'period-active':''}"><td class="period-name"><button type="button" class="tree-toggle" aria-label="${openM?'Collapse':'Expand'} Dasa" onclick="event.stopPropagation();window.HoraryDasaV3.toggleMaha(${mi})">${openM?'−':'+'}</button><button type="button" class="period-select" onclick="window.HoraryDasaV3.selectMaha(${mi})">${esc(name(dm))} <small>Dasa</small></button></td><td>${esc(st(dm))}</td><td>${esc(en(dm))}</td><td>${esc(dur(dm))}</td></tr>`;
+      if(openM)bhs.forEach((b,bi)=>{const bk=key(mi,bi),openB=S.expandedBhukti.has(bk),activeB=S.maha===mi&&S.bhukti===bi,as=list(b,'antar','children');
+        h+=`<tr class="bhukti-row ${activeB?'period-active':''}"><td class="period-name indent-one"><button type="button" class="tree-toggle" aria-label="${openB?'Collapse':'Expand'} Bhukti" onclick="event.stopPropagation();window.HoraryDasaV3.toggleBhukti(${mi},${bi})">${openB?'−':'+'}</button><button type="button" class="period-select" onclick="window.HoraryDasaV3.selectBhukti(${mi},${bi})">${esc(name(b))} <small>Bhukti</small></button></td><td>${esc(st(b))}</td><td>${esc(en(b))}</td><td>${esc(dur(b))}</td></tr>`;
+        if(openB){if(as.length)as.forEach((a,ai)=>{const sel=S.maha===mi&&S.bhukti===bi&&S.antar===ai;h+=`<tr class="antara-row ${sel?'antara-selected':''}"><td class="period-name indent-two"><span class="antara-dot">${sel?'●':'○'}</span><button type="button" class="period-select" onclick="window.HoraryDasaV3.selectAntar(${mi},${bi},${ai})">${esc(name(a))} <small>Antar</small></button></td><td>${esc(st(a))}</td><td>${esc(en(a))}</td><td>${esc(dur(a))}</td></tr>`;});else h+='<tr class="empty-child"><td colspan="4">No Antar periods available for this Bhukti.</td></tr>';}
+      });
+    });h+='</tbody></table>';out.innerHTML=h;
+    const b=S.bhukti===null?null:bs[S.bhukti],as=b?list(b,'antar','children'):[],a=S.antar===null?null:as[S.antar];
+    if(a)drill.innerHTML=`<div class="drill-selection"><span class="drill-label">Selected period</span><strong>${esc(name(m))}</strong><span class="drill-separator">›</span><strong>${esc(name(b))}</strong><span class="drill-separator">›</span><strong class="drill-antar">${esc(name(a))}</strong><div class="drill-dates">${esc(st(a))} – ${esc(en(a))}${dur(a)?' · '+esc(dur(a)):''}</div></div><div class="dasa-nav drill-nav"><button type="button" ${S.antar===0?'disabled':''} onclick="window.HoraryDasaV3.selectAntar(${S.maha},${S.bhukti},${S.antar-1})">‹ Prev Antar</button><div class="dasa-current"><small>Antar ${S.antar+1} of ${as.length}</small></div><button type="button" ${S.antar>=as.length-1?'disabled':''} onclick="window.HoraryDasaV3.selectAntar(${S.maha},${S.bhukti},${S.antar+1})">Next Antar ›</button></div>`;
+    else if(b)drill.innerHTML=`<div class="drill-selection"><span class="drill-label">Selected Bhukti</span><strong>${esc(name(m))} › ${esc(name(b))}</strong><div class="drill-dates">${esc(st(b))} – ${esc(en(b))}</div><div class="drill-note">Expand this Bhukti to view Antar periods, then select an Antar to navigate.</div></div>`;
+    else drill.innerHTML=`<div class="drill-selection"><span class="drill-label">Selected Dasa</span><strong>${esc(name(m))}</strong><div class="drill-dates">${esc(st(m))} – ${esc(en(m))}</div><div class="drill-note">Expand a Dasa, then expand a Bhukti to reveal its Antar periods.</div></div>`;
+    return true;
+  }
+  window.HoraryDasaV3={render,toggleMaha,toggleBhukti,selectMaha,selectBhukti:i=>selectBhukti(S.maha,Number(i)),selectAntar,prevMaha:()=>{if(S.maha>0)selectMaha(S.maha-1);},nextMaha:()=>{if(S.maha<treeOf(window.workspaceData).length-1)selectMaha(S.maha+1);},expandAll:()=>{const t=treeOf(window.workspaceData);t.forEach((m,mi)=>{S.expandedMaha.add(mi);list(m,'bhukti','children').forEach((b,bi)=>S.expandedBhukti.add(key(mi,bi)));});render(window.workspaceData);},collapseAll:()=>{S.expandedMaha.clear();S.expandedBhukti.clear();S.bhukti=null;S.antar=null;render(window.workspaceData);},refresh:()=>render(window.workspaceData)};
+  window.HoraryDasaV2=window.HoraryDasaV3;
+  window.selectDasa=i=>selectMaha(i);window.selectBhukti=i=>selectBhukti(S.maha,Number(i));window.selectAntara=(mi,bi,ai)=>selectAntar(mi,bi,ai);window.showAllBhukti=()=>{S.bhukti=null;S.antar=null;render(window.workspaceData);};window.renderHoraryDasaV2=render;
+  window.addEventListener('horary:workspace-ready',()=>render(window.workspaceData));document.addEventListener('horary:workspace-ready',()=>render(window.workspaceData));
+  const old=window.renderHoraryTables;if(typeof old==='function')window.renderHoraryTables=function(data){const r=old(data);Promise.resolve().then(()=>render(window.workspaceData||data));return r;};
+  if(window.workspaceData&&treeOf(window.workspaceData).length){S.maha=currentMaha(treeOf(window.workspaceData));S.expandedMaha.add(S.maha);render(window.workspaceData);}
+  console.log('[Horary Dasa V3] isolated Dasa/Bhukti/Antar renderer installed');
+})();
+
+</script>
+<script src="/static/js/app/sutra_unified_header.js?v=20261013-UNIFIED-FILE-1"></script>
+<script id="sj-horary-aspects-renderer">
+/* SJ_HORARY_ASPECTS_RENDERER_V5
+   Source of truth: each row in lagnaHouseTable. Read House and Planet columns,
+   then aspect target house = source house + aspect number - 1 (wrap 12). */
+(function(){
+  "use strict";
+  var RULES={"Sun":[7],"Moon":[7],"Mars":[4,7,8],"Rahu":[5,9],"Ketu":[5,9],
+    "Venus":[7],"Jupiter":[5,7,9],"Saturn":[3,7,10],"Neptune":[7],"Pluto":[7],"Uranus":[7],"Mercury":[7]};
+  var SIGN={"aries":1,"taurus":2,"gemini":3,"cancer":4,"leo":5,"virgo":6,"libra":7,"scorpio":8,"sagittarius":9,"capricorn":10,"aquarius":11,"pisces":12};
+  var PLANET_ALIASES={
+    "sun":"Sun","surya":"Sun","moon":"Moon","chandra":"Moon","mars":"Mars","mangal":"Mars","kuja":"Mars",
+    "mercury":"Mercury","budha":"Mercury","jupiter":"Jupiter","guru":"Jupiter","venus":"Venus","shukra":"Venus",
+    "saturn":"Saturn","shani":"Saturn","rahu":"Rahu","ketu":"Ketu","uranus":"Uranus","neptune":"Neptune","pluto":"Pluto"
+  };
+  function $(id){return document.getElementById(id);}
+  function clean(v){return String(v==null?"":v).replace(/\s+/g," ").trim();}
+  function status(v){var e=$("sjHoraryAspectStatus");if(e)e.textContent=v||"";}
+  function canonicalPlanet(raw){
+    var s=clean(raw);
+    if(!s)return "";
+    // Split comma/semicolon/newline lists, but strip common retrograde/degree decorations.
+    s=s.replace(/\([^)]*\)/g," ").replace(/\b(retrograde|retro|direct|r)\b/ig," ");
+    var pieces=s.split(/[,;\n|]+/);
+    var found=[];
+    pieces.forEach(function(piece){
+      var token=clean(piece).replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");
+      var key=token.toLowerCase();
+      if(PLANET_ALIASES[key] && found.indexOf(PLANET_ALIASES[key])<0)found.push(PLANET_ALIASES[key]);
+      else {
+        // Handle cell values like "Sun 12°", "Jupiter (R)" or multiple names separated by spaces.
+        var words=token.split(/\s+/);
+        words.forEach(function(w){var c=PLANET_ALIASES[w.toLowerCase()];if(c&&found.indexOf(c)<0)found.push(c);});
+      }
+    });
+    return found;
+  }
+  function houseNumber(text){
+    var s=clean(text).toLowerCase();
+    var m=s.match(/(?:house|bhava|cusp)?\s*#?\s*(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/);
+    if(m)return Number(m[1]);
+    // Some tables use sign names in the house cell; accept only explicit house-number forms.
+    return 0;
+  }
+  function parseLagnaTable(){
+    var table=$("lagnaHouseTable");
+    if(!table)return {map:{},entries:0,reason:"lagnaHouseTable element not found."};
+    var rows=Array.from(table.querySelectorAll("tr"));
+    var map={},entries=0, houseCol=-1, planetCol=-1, signCol=-1;
+    // Detect column positions from table headings when present.
+    var headers=Array.from(table.querySelectorAll("thead th")).map(function(th){return clean(th.textContent).toLowerCase();});
+    headers.forEach(function(h,i){
+      if(/house|bhava|cusp/.test(h))houseCol=i;
+      if(/planet|occupant/.test(h))planetCol=i;
+      if(/sign|rasi|rashi/.test(h))signCol=i;
+    });
+    rows.forEach(function(row){
+      if(row.querySelector("th"))return;
+      var cells=Array.from(row.querySelectorAll("td"));
+      if(!cells.length)return;
+      var values=cells.map(function(td){return clean(td.textContent);});
+      var h=houseCol>=0?houseNumber(values[houseCol]||""):0;
+      // Typical table layout is House | Sign | Planet; infer from row if headings are absent.
+      if(!h) {
+        for(var i=0;i<values.length;i++){var candidate=houseNumber(values[i]);if(candidate){h=candidate;if(houseCol<0)houseCol=i;break;}}
+      }
+      if(!h || h<1 || h>12)return;
+      var pIndex=planetCol;
+      if(pIndex<0 || pIndex>=values.length) {
+        // Prefer the explicit third column in House / Sign / Planet tables.
+        if(values.length>=3)pIndex=2;
+        else pIndex=values.length-1;
+      }
+      var names=canonicalPlanet(values[pIndex]||"");
+      // If inferred planet column was actually the house/sign column, scan remaining cells for known planet names.
+      if(!names.length){
+        values.forEach(function(value,i){if(i===houseCol||i===signCol)return;canonicalPlanet(value).forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+      }
+      if(!map[h])map[h]=[];
+      names.forEach(function(name){if(!map[h].includes(name)){map[h].push(name);entries++;}});
+    });
+    return {map:map,entries:entries,reason:"Read "+rows.length+" table rows."};
+  }
+  function render(){
+    var table=$("sjHoraryAspectTable");if(!table)return;
+    var body=table.querySelector("tbody");if(!body)return;
+    var parsed=parseLagnaTable(),map=parsed.map;
+    body.textContent="";
+    var total=Object.keys(map).reduce(function(n,h){return n+(map[h]||[]).length;},0);
+    function message(msg){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent=msg;tr.appendChild(td);body.appendChild(tr);}
+    if(!total){
+      message("No planets could be read from the Planet column of the Horary Lagna table.");
+      status(parsed.reason+" Expected rows with House | Sign | Planet; verify the table's rendered columns.");
+      return;
+    }
+    var planetHouse={};
+    Object.keys(map).forEach(function(h){map[h].forEach(function(p){planetHouse[p]=Number(h);});});
+    // Build reverse aspect map too: for each occupied house, list planets
+    // whose existing Natal-compatible rules cast an aspect into that house.
+    var aspectorsByHouse={};
+    Object.keys(RULES).forEach(function(aspectingPlanet){
+      var sourceHouse=planetHouse[aspectingPlanet];if(!sourceHouse)return;
+      RULES[aspectingPlanet].forEach(function(aspectNo){
+        // Keep the Natal rule unchanged: source house + aspect number - 1, wrapped to 1..12.
+        var targetHouse=((sourceHouse+aspectNo-2)%12)+1;
+        if(!aspectorsByHouse[targetHouse])aspectorsByHouse[targetHouse]=[];
+        if(!aspectorsByHouse[targetHouse].includes(aspectingPlanet))aspectorsByHouse[targetHouse].push(aspectingPlanet);
+      });
+    });
+    var count=0;
+    Object.keys(RULES).forEach(function(planet){
+      var sourceHouse=planetHouse[planet];if(!sourceHouse)return;
+      var targets=[];
+      RULES[planet].forEach(function(aspectNo){
+        var targetHouse=((sourceHouse+aspectNo-2)%12)+1;
+        (map[targetHouse]||[]).forEach(function(name){if(!targets.includes(name))targets.push(name);});
+      });
+      var aspecting=(aspectorsByHouse[sourceHouse]||[]).filter(function(name){return name!==planet;});
+      var tr=document.createElement("tr");
+      [planet,RULES[planet].map(function(n){return n+"th";}).join(", "),targets.length?targets.join(", "):"—",aspecting.length?aspecting.join(", "):"—"].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+      body.appendChild(tr);count++;
+    });
+    if(!count)message("Planet column was read, but none of the planet names matched the aspect rules.");
+    status("Read "+total+" planet/house entries from lagnaHouseTable. Ascendant house = 1.");
+  }
+  function init(){
+    render();
+    var source=$("lagnaHouseTable");
+    if(source&&window.MutationObserver)new MutationObserver(render).observe(source,{childList:true,subtree:true,characterData:true});
+    [250,700,1400,2500,4000].forEach(function(ms){setTimeout(render,ms);});
+    window.addEventListener("focus",render);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
+<script id="sj-horary-reference-table-toggles">
+(function(){
+  'use strict';
+  function setup(){
+    function bind(buttonId,panelId,openText,closeText){
+      var button=document.getElementById(buttonId),panel=document.getElementById(panelId);
+      if(!button||!panel)return;
+      button.addEventListener('click',function(){
+        var open=button.getAttribute('aria-expanded')!=='true';
+        button.setAttribute('aria-expanded',open?'true':'false');
+        button.textContent=open?closeText:openText;
+        panel.classList.toggle('horary-tool-open',open);
+        panel.setAttribute('aria-hidden',open?'false':'true');
+        if(open)window.setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'nearest'});},30);
+      });
+    }
+    bind('toggleHoraryNirayana','horaryNirayanaPanel','Nirayana Cusp ↗','Hide Nirayana Cusp ↑');
+    bind('toggleHoraryPlanetPositions','horaryPlanetPositionsPanel','Planetary Position ↗','Hide Planetary Position ↑');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
+
+<script id="sj-horary-aspects-toggle">
+(function(){
+  'use strict';
+  function setup(){
+    var panel=document.getElementById('sjHoraryAspectPanel');
+    var buttons=Array.prototype.slice.call(document.querySelectorAll('[data-horary-aspects-toggle]'));
+    if(!panel||!buttons.length)return;
+    function sync(open){
+      panel.setAttribute('aria-hidden',open?'false':'true');
+      panel.classList.toggle('horary-aspects-open',open);
+      buttons.forEach(function(button){
+        button.setAttribute('aria-expanded',open?'true':'false');
+        button.textContent=open?'Hide Planet Aspects ↑':'View Planet Aspects ↗';
+      });
+    }
+    buttons.forEach(function(button){
+      button.addEventListener('click',function(){
+        var open=panel.getAttribute('aria-hidden')!=='false';
+        sync(open);
+        if(open)window.setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'nearest'});},30);
+      });
+    });
+    sync(false);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SutraJyotish Workspace</title>
+
+    <link rel="stylesheet"
+          href="/static/css/workspace.css">
+
+    <link rel="stylesheet"
+          href="/static/css/north_chart.css">
+
+
+<style id="workspace-tabs-hidden">
+/* =========================================================
+   SutraJyotish Workspace
+   Charts / Planets / Cusps navigation removed visually.
+   Underlying DOM and compatibility layer are preserved.
+   ========================================================= */
+.workspace-tabs {
+    display: none !important;
+}
+</style>
+
+
+<style id="nirayana-cusps-style">
+/* =========================================================
+   NIRAYANA CUSPS — SAMPLE COMPATIBLE PRESENTATION
+========================================================= */
+.nirayana-cusps-section {
+    margin-top: 2px;
+    padding: 0;
+    background: #fbfaef;
+}
+
+.nirayana-cusps-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    margin-bottom: 0;
+}
+
+.nirayana-cusps-title {
+    margin: 0;
+    color: #111;
+}
+
+.nirayana-cusps-options {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.nirayana-cusps-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.nirayana-cusps-options input {
+    margin: 0;
+}
+
+.nirayana-cusps-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.nirayana-cusps-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fbfaef;
+    font-size: 14px;
+    line-height: 1.15;
+}
+
+.nirayana-cusps-table th {
+    padding: 4px 8px;
+    text-align: left;
+    font-weight: 500;
+    color: #a32616;
+    border-bottom: 1px solid #d9d2b8;
+    white-space: nowrap;
+}
+
+.nirayana-cusps-table td {
+    padding: 5px 8px;
+    color: #111;
+    border: 0;
+    white-space: nowrap;
+}
+
+.nirayana-cusps-table td:first-child {
+    width: 44px;
+}
+
+.nirayana-cusps-empty {
+    padding: 12px 8px;
+    color: #777;
+    font-size: 16px;
+}
+
+</style>
+
+<style id="nirayana-cusps-tight-spacing-final">
+/* Planetary Positions → Nirayana Cusps: intentional compact adjacency. */
+.nirayana-cusps-section {
+    margin-top: 2px !important;
+}
+.nirayana-cusps-section .nirayana-cusps-heading-row {
+    margin-bottom: 0 !important;
+}
+.nirayana-cusps-section .nirayana-cusps-title {
+    margin-top: 0 !important;
+    margin-bottom: 2px !important;
+}
+.nirayana-cusps-table-wrap {
+    margin-top: 0 !important;
+}
+</style>
+
+
+<style id="dasa-numerology-parallel-v35">
+/* V35: keep the full 76-card numerology view parallel to Vimshottari Dasa. */
+.dasa-numerology-parallel-row{display:grid;grid-template-columns:minmax(320px,.38fr) minmax(0,.62fr);gap:0;width:100%;align-items:stretch;box-sizing:border-box;margin:0;}
+.dasa-numerology-parallel-row>.parallel-dasa-panel,.dasa-numerology-parallel-row>.parallel-numerology-panel{min-width:0;box-sizing:border-box;border-radius:0;}
+.parallel-dasa-panel{border-right:1px solid #7ac943;overflow:hidden;}
+.parallel-numerology-panel{overflow:hidden;}
+.parallel-numerology-panel .numerology-panel-content{padding:0;}
+.parallel-numerology-panel .numerology-next-years{width:100%;min-width:0;box-sizing:border-box;}
+.parallel-numerology-panel .numerology-years-scroll{width:100%;max-height:760px;overflow:auto;box-sizing:border-box;}
+@media(max-width:1100px){.dasa-numerology-parallel-row{grid-template-columns:1fr;}.parallel-dasa-panel{border-right:0;border-bottom:1px solid #7ac943;}}
+</style>
+
+<style id="compact-bottom-tables-v36">
+/* V36 compact bottom layout: Planetary Positions immediately followed by Nirayana Bhav. */
+.bottom-data-section {
+    margin: 3px 0 0 !important;
+    padding: 0 !important;
+}
+.bottom-data-section + .bottom-data-section {
+    margin-top: 3px !important;
+}
+.bottom-data-section .panel-title,
+.nirayana-cusps-title {
+    margin: 0 0 2px !important;
+    padding: 3px 6px !important;
+    line-height: 1.15 !important;
+}
+.nirayana-cusps-section {
+    background: #fbfaef;
+}
+.nirayana-cusps-table {
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+}
+.nirayana-cusps-table th {
+    padding: 3px 6px !important;
+}
+.nirayana-cusps-table td {
+    padding: 3px 6px !important;
+}
+.nirayana-cusps-table-wrap {
+    margin: 0 !important;
+}
+/* Keep the two bottom data blocks full-width and visually continuous. */
+.planet-positions-section {
+    border-bottom: 1px solid #d9d2b8;
+}
+</style>
+<style id="sutra-natal-planet-table-v1">
+.sutra-natal-planet-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+.sutra-natal-planet-table th,.sutra-natal-planet-table td{padding:4px 6px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sutra-natal-planet-table th:nth-child(1){width:12%;}.sutra-natal-planet-table th:nth-child(2){width:12%;}.sutra-natal-planet-table th:nth-child(3){width:11%;}.sutra-natal-planet-table th:nth-child(4){width:14%;}.sutra-natal-planet-table th:nth-child(5){width:13%;}.sutra-natal-planet-table th:nth-child(6){width:13%;}.sutra-natal-planet-table th:nth-child(7){width:12%;}.sutra-natal-planet-table th:nth-child(8){width:13%;}
+</style>
+<style id="nirayana-cusps-final-v42-1">
+/* V40: one canonical Nirayana Bhav table only.
+   It belongs immediately after Planetary Positions. */
+#nirayanaCuspsSection {
+    display:block !important;
+    width:100% !important;
+    margin:2px 0 0 !important;
+    padding:0 !important;
+}
+#nirayanaCuspsSection .nirayana-cusps-table {
+    width:100% !important;
+    border-collapse:collapse !important;
+    table-layout:auto;
+}
+#nirayanaCuspsSection .nirayana-cusps-table th,
+#nirayanaCuspsSection .nirayana-cusps-table td {
+    padding:3px 8px !important;
+    line-height:1.15 !important;
+}
+/* PP/CO controls belong to the legacy cusp presentation and are
+   deliberately excluded from the canonical Nirayana Bhav table. */
+#nirayanaCuspsSection .nirayana-cusps-options,
+#nirayanaCuspsSection .pp-control,
+#nirayanaCuspsSection .co-control {
+    display:none !important;
+}
+</style>
+
+<style>
+.ruling-panel{font-size:14px;line-height:1.35;}
+.rp-section-title{font-weight:700;margin:6px 8px 3px;color:#000066;}
+.rp-grid{display:grid;grid-template-columns:minmax(125px,1fr) minmax(120px,1.05fr);column-gap:10px;row-gap:3px;padding:2px 8px 6px;}
+.rp-label{white-space:nowrap;}
+.rp-value{font-weight:600;white-space:nowrap;}
+.rp-current-title{font-weight:700;margin:5px 8px 3px;padding-top:4px;border-top:1px solid #bbb;}
+.rp-current-time{font-weight:700;margin:0 8px 3px;}
+@media(max-width:900px){.rp-grid{grid-template-columns:1fr 1fr;column-gap:6px;font-size:13px;}.rp-value{overflow:hidden;text-overflow:ellipsis;}}
+</style>
+
+<style>
+.rp-navigator-panel{font-size:14px;line-height:1.35;margin-top:8px;}
+.rp-nav-current{font-weight:700;margin:5px 8px 6px;}
+.rp-nav-grid{padding-top:0;}
+</style>
+
+<style id="horizontal-navigation-layout-v1">
+.workspace-navigation-row{
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);
+    gap:10px;
+    width:100%;
+    margin:10px 0 0;
+    align-items:stretch;
+}
+.workspace-navigation-row .navigation-card{
+    min-width:0;
+    box-sizing:border-box;
+    border:1px solid #bbb;
+    background:#fff;
+    border-radius:3px;
+    overflow:hidden;
+}
+.workspace-navigation-row .panel-title{
+    margin:0;
+}
+.workspace-navigation-row .ruling-panel,
+.workspace-navigation-row .time-tool-panel,
+.workspace-navigation-row .rp-navigator-panel{
+    margin-top:0;
+    padding-bottom:5px;
+}
+.workspace-navigation-row .rp-section-title{margin:6px 8px 3px;}
+.workspace-navigation-row .rp-grid{padding-bottom:5px;}
+.workspace-navigation-row .rp-current-title{margin-top:4px;}
+.workspace-navigation-row .time-tool-grid{padding:5px 8px 4px;}
+.workspace-navigation-row .time-row{
+    display:grid;
+    grid-template-columns:1fr 32px 32px;
+    gap:5px;
+    align-items:center;
+    margin:3px 0;
+}
+.workspace-navigation-row .time-row span{white-space:nowrap;}
+.workspace-navigation-row .time-row button{min-width:30px;}
+.workspace-navigation-row .rp-nav-current{margin:6px 8px 3px;}
+@media(max-width:1050px){
+    .workspace-navigation-row{grid-template-columns:1fr 1fr;}
+    .workspace-navigation-row .ruling-card{grid-column:1 / -1;}
+}
+@media(max-width:700px){
+    .workspace-navigation-row{grid-template-columns:1fr;}
+    .workspace-navigation-row .ruling-card{grid-column:auto;}
+}
+</style>
+
+<style>.natal-print-btn{font-weight:700;border-color:#d88b16!important;}</style>
+<style id="natal-capture-horasoft-style-v1">
+/* Natal-only birth-details capture: HoraSoft-inspired, calculation-neutral. */
+.natal-capture-panel{background:transparent!important;border:0!important;padding:0!important;min-width:0!important;}
+.natal-capture-panel > .panel-title,.natal-capture-status{display:none!important;}
+.natal-enter-detail-btn{width:100%;padding:10px 12px;border:1px solid #7b7b7b;border-radius:3px;background:linear-gradient(#f8f8f8,#dcdcdc);color:#222;font-weight:700;cursor:pointer;box-shadow:inset 0 1px #fff;}
+.natal-enter-detail-btn:hover{background:linear-gradient(#fff,#e7e7e7);}
+.natal-detail-summary{margin-top:8px;padding:8px;border:1px solid #d8cfb3;background:#fffdf4;border-radius:5px;font-size:12px;line-height:1.45;}
+.natal-detail-summary .summary-title{font-weight:700;color:#8b1a1a;margin-bottom:4px;}
+.natal-detail-summary .summary-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee8d4;padding:2px 0;}
+.natal-detail-summary .summary-row:last-child{border-bottom:0;}
+.natal-detail-summary .summary-label{color:#555;}.natal-detail-summary .summary-value{font-weight:600;color:#111;text-align:right;}
+.natal-detail-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.34);align-items:center;justify-content:center;padding:16px;box-sizing:border-box;}
+.natal-detail-overlay.open{display:flex;}
+.natal-detail-dialog{width:min(690px,96vw);max-height:94vh;overflow:auto;background:#fffef0;border:1px solid #8d8d8d;box-shadow:0 12px 40px rgba(0,0,0,.38);font-family:Arial,sans-serif;color:#111;}
+.natal-detail-titlebar{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:linear-gradient(#f6f6f6,#dedede);border-bottom:1px solid #999;font-size:16px;color:#333;}
+.natal-detail-titlebar .title-left{display:flex;align-items:center;gap:7px;}.natal-detail-titlebar .title-mark{width:17px;height:17px;border:1px solid #9a9a9a;background:#d8d8d8;display:inline-block;}
+.natal-detail-close{border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:#333;padding:0 4px;}
+.natal-detail-body{padding:10px 14px 6px;}
+.natal-detail-name-row{margin-bottom:7px;}.natal-detail-label{color:#e22;font-size:15px;font-weight:700;margin-bottom:3px;display:block;}
+.natal-detail-name-row input{width:390px;max-width:100%;height:36px;border:1px solid #a8a8a8;background:#fff;padding:4px 7px;box-sizing:border-box;font-size:16px;}
+.natal-detail-sex{border:1px solid #aeb7c0;padding:8px 10px 6px;margin:0 0 8px;position:relative;display:flex;gap:34px;align-items:center;}
+.natal-detail-sex legend{color:#e22;font-size:15px;font-weight:700;padding:0 4px;}.natal-detail-sex label{color:#e22;font-size:16px;display:flex;align-items:center;gap:8px;}
+.natal-detail-sex input{accent-color:#222;}
+.natal-detail-date-time{border:1px solid #aeb7c0;padding:8px 10px 10px;margin-bottom:8px;position:relative;}
+.natal-detail-date-time .section-label{color:#e22;font-size:15px;font-weight:700;position:absolute;top:-10px;left:9px;background:#fffef0;padding:0 4px;}
+.natal-date-line{display:flex;align-items:center;gap:7px;margin:4px 0 7px;}.natal-date-line input{height:32px;border:1px solid #aaa;padding:3px 6px;font-size:15px;box-sizing:border-box;}
+#captureDob{width:175px;} #captureWeekday{font-size:16px;color:#183aa0;font-weight:700;min-width:110px;}
+.natal-date-picker-btn{height:32px;width:32px;border:1px solid #888;background:#e6e6e6;cursor:pointer;font-size:17px;}
+.natal-time-labels{display:flex;gap:18px;color:#e22;font-size:13px;font-weight:700;margin-bottom:2px;}.natal-time-fields{display:flex;align-items:center;gap:5px;}.natal-time-fields input{width:48px;height:32px;text-align:center;font-size:16px;border:1px solid #aaa;}.natal-time-fields .colon{font-size:18px;}
+.natal-clock-row{display:flex;gap:30px;margin-top:8px;color:#e22;font-size:14px;}.natal-clock-row label{display:flex;gap:7px;align-items:center;}.natal-clock-row input{accent-color:#222;}
+.natal-location-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-bottom:8px;}.natal-location-field{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:7px;}.natal-location-field label{color:#e22;font-size:15px;font-weight:700;}.natal-location-field input,.natal-location-field select{height:32px;border:1px solid #aaa;background:#fff;padding:3px 6px;font-size:14px;box-sizing:border-box;width:100%;}
+.natal-location-field .readonly-location{border:0;background:transparent;color:#c33;font-weight:600;}
+.natal-location-full{grid-column:1/-1;}.natal-place-wrap{display:flex;gap:5px;}.natal-place-wrap input{flex:1;}.natal-find-place{height:32px;border:1px solid #888;background:#e4e4e4;cursor:pointer;padding:0 9px;font-weight:700;}
+.natal-meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:4px 0 5px;}.natal-meta{display:grid;grid-template-columns:150px 1fr;gap:7px;align-items:start;}.natal-meta .meta-label{color:#e22;font-size:14px;font-weight:700;}.natal-meta .meta-value{color:#c33;font-size:14px;font-weight:600;}
+.natal-warning{color:#e22;font-size:14px;font-weight:700;margin:7px 0 8px;}
+.natal-detail-footer{display:flex;justify-content:center;gap:12px;padding:8px 14px 14px;border-top:1px solid #ddd;background:#fffef0;}.natal-detail-footer button{min-width:120px;height:38px;border:1px solid #888;background:linear-gradient(#f8f8f8,#dcdcdc);font-size:15px;cursor:pointer;}.natal-detail-footer .primary{font-weight:700;background:linear-gradient(#fafafa,#d4d4d4);}
+.natal-detail-note{font-size:11px;color:#666;margin-top:2px;}
+@media(max-width:720px){.natal-location-grid,.natal-meta-grid{grid-template-columns:1fr;}.natal-location-full{grid-column:auto;}.natal-detail-sex{gap:16px;}.natal-detail-dialog{width:98vw;}.natal-detail-name-row input{width:100%;}}
+</style>
+<style id="sutra-natal-visual-recovery">
+#dasaDrilldownContainer,.dasa-drilldown-container,#dasaNavigator,#dasaTableContainer {
+    width:100%;
+    display:block;
+}
+#dasaDrilldownContainer { min-height:40px; }
+</style>
+
+
+<style id="sutra-dasa-scroll-final">
+#dasaParallelPanel {
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+#dasaNavigator {
+    max-height: 300px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: auto !important;
+}
+#dasaDrilldownContainer {
+    max-height: 560px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: auto !important;
+}
+#dasaTableContainer {
+    max-height: 320px !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+}
+
+/* Planetary Position V7 — six-column HoraSoft presentation */
+.sutra-natal-planet-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+.sutra-natal-planet-table th,.sutra-natal-planet-table td{
+    padding:4px 6px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sutra-natal-planet-table th:nth-child(1){width:14%;}
+.sutra-natal-planet-table th:nth-child(2){width:14%;}
+.sutra-natal-planet-table th:nth-child(3){width:18%;}
+.sutra-natal-planet-table th:nth-child(4){width:18%;}
+.sutra-natal-planet-table th:nth-child(5){width:18%;}
+.sutra-natal-planet-table th:nth-child(6){width:18%;}
+.planetary-group-header th{font-weight:700;text-align:left;}
+.planetary-group-header th:last-child{text-align:center;}
+
+</style>
+
+
+<style id="natal-house-table-presentation-v1">
+.natal-house-table-card{min-width:0;align-self:stretch}
+.natal-asc-banner{margin:8px 0 10px;padding:8px 10px;border-radius:6px;background:#eef4ff;color:#174a91;font-size:14px}
+.natal-house-table-wrap{width:100%;overflow:auto;max-height:520px}
+.natal-house-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35;background:#fff}
+.natal-house-table th,.natal-house-table td{padding:7px 8px;border:1px solid #d9e0ea;text-align:left;vertical-align:top}
+.natal-house-table thead th{position:sticky;top:0;background:#edf2fa;color:#173b70;font-weight:700;z-index:1}
+.natal-house-table tbody tr:nth-child(even){background:#f8faff}
+.natal-house-table .natal-asc-row{background:#fff4d8;font-weight:600}
+.natal-house-table td:first-child{white-space:nowrap;width:76px}
+.natal-house-table td:nth-child(2){width:70px;text-align:center}
+.natal-house-table td:nth-child(3){width:115px}
+@media(max-width:900px){.natal-house-table{font-size:12px}.natal-house-table th,.natal-house-table td{padding:6px}}
+</style>
+
+
+<style id="sutra-natal-toolbar-unified-file-colors">
+/* Natal toolbar: match the shared File menu's gold / navy color system. */
+.top-toolbar .right-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.top-toolbar .right-toolbar .sutra-file-style-btn,
+.top-toolbar .right-toolbar .natal-print-btn.sutra-file-style-btn {
+  background: #f4e7bf !important;
+  color: #102544 !important;
+  border: 1px solid #b9943e !important;
+  border-radius: 7px !important;
+  padding: 8px 14px !important;
+  font: 700 14px/1.2 Arial, sans-serif !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.top-toolbar .right-toolbar .sutra-file-style-btn:hover,
+.top-toolbar .right-toolbar .natal-print-btn.sutra-file-style-btn:hover {
+  background: #e8d49a !important;
+  border-color: #a9842f !important;
+  color: #102544 !important;
+  transform: none !important;
+}
+@media (max-width: 700px) {
+  .top-toolbar .right-toolbar { justify-content: flex-start; }
+}
+@media print {
+  .top-toolbar { display: none !important; }
+}
+</style>
+
+
+<style id="sj-natal-aspects-style">
+.sj-natal-aspects-card{margin:14px 0 18px;min-width:0;background:#fffef7;color:#171717;border:1px solid #c9a84c;border-radius:8px;padding:14px 16px}
+.sj-natal-aspects-card .panel-title{font-weight:700;margin-bottom:5px}
+.sj-natal-aspects-note{font-size:12px;color:#555;margin:0 0 10px}
+.sj-natal-aspects-wrap{width:100%;overflow-x:auto}
+.sj-natal-aspects-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+.sj-natal-aspects-table th,.sj-natal-aspects-table td{border:1px solid #d9d2b8;padding:7px 9px;text-align:left;color:#171717}
+.sj-natal-aspects-table th{background:#f4ecd5;font-weight:700}
+.sj-natal-aspects-table td:first-child{font-weight:700;white-space:nowrap}
+.sj-natal-aspects-status{font-size:11px;color:#7a5a12;margin-top:6px}
+</style>
+
+
+<style id="natal-optional-tools-links-v1">
+.natal-optional-tools{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:9px;padding:7px 8px;border:1px solid #d8cfb3;border-radius:5px;background:#fffdf4}
+.natal-tool-link{appearance:none;border:0;background:transparent;color:#174a91;text-decoration:underline;text-underline-offset:2px;font:700 12px/1.4 Arial,sans-serif;cursor:pointer;padding:2px 0;text-align:left}
+.natal-tool-link:hover{color:#8b1a1a}
+.natal-tool-link:focus-visible{outline:2px solid #b9943e;outline-offset:3px;border-radius:2px}
+#sjNatalAspectPanel,.workspace-navigation-row .ruling-card,.workspace-navigation-row .rp-navigator-panel,.workspace-navigation-row .time-tool-panel{display:none!important}
+#sjNatalAspectPanel.natal-tool-open,.workspace-navigation-row .ruling-card.natal-tool-open,.workspace-navigation-row .rp-navigator-panel.natal-tool-open,.workspace-navigation-row .time-tool-panel.natal-tool-open{display:block!important}
+/* Optional bottom tables must stay hidden until their Birth Details links are clicked.
+   The ID-level #nirayanaCuspsSection display rule elsewhere in this template is
+   intentionally overridden here by an equally specific ID + class selector. */
+#natalPlanetPositionsPanel.natal-tool-hidden,
+#nirayanaCuspsSection.natal-tool-hidden{display:none!important;visibility:hidden!important}
+#natalPlanetPositionsPanel.natal-tool-open,
+#nirayanaCuspsSection.natal-tool-open{display:block!important;visibility:visible!important}
+</style>
+
+
+<style id="sutra-event-house-highlight-colors-v2">
+.sutra-event-positive-house{background:#d9f3df!important;color:#08752c!important;border-radius:3px;padding:1px 4px;font-weight:700}
+.sutra-event-negative-house{background:#fde0e0!important;color:#b5121b!important;border-radius:3px;padding:1px 4px;font-weight:700}
+.sutra-event-blue-house{background:#dcecff!important;color:#174ea6!important;border-radius:3px;padding:1px 4px;font-weight:700}
+.sutra-event-pink-house{background:#f8d7f0!important;color:#9c176f!important;border-radius:3px;padding:1px 4px;font-weight:700}
+</style>
+
+<style id="sj-ruling-planets-reference-style">
+
+/* Horasoft-style Natal Ruling Planets panel: UI only */
+#natalRulingTools.ruling-card {
+  border: 3px solid #ffe600 !important;
+  border-radius: 0 !important;
+  background: #fffef2 !important;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+#natalRulingTools .panel-title,
+#natalRulingTools .rp-section-title {
+  background: #fff9d5;
+  color: #172033;
+  text-align: center;
+  font-weight: 700;
+  padding: 5px 8px;
+  margin: 0;
+}
+#natalRulingTools .rp-reference {
+  padding: 5px 8px 7px;
+  background: #fffef2;
+  color: #172033;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+#natalRulingTools .rp-reference-row {
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) minmax(100px, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  padding: 2px 0;
+}
+#natalRulingTools .rp-label {
+  color: #172033;
+  font-weight: 600;
+}
+#natalRulingTools .rp-value {
+  color: #172033;
+  overflow-wrap: anywhere;
+}
+#natalRulingTools .rp-current-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  border-top: 2px solid #ffe600;
+  margin-top: 3px;
+  padding: 5px 8px 2px;
+  font-weight: 700;
+  color: #172033;
+}
+#natalRulingTools .rp-current-heading label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#natalRulingTools .rp-current-heading input {
+  margin: 0;
+}
+@media (max-width: 700px) {
+  #natalRulingTools .rp-reference-row {
+    grid-template-columns: minmax(125px, 1fr) minmax(90px, 1fr);
+  }
+}
+
+</style>
+
+<style id="sutra-analysis-view-switch-v1">
+  #sutraAnalysisView { margin: 0; width:100%; }
+  #sutraAnalysisView .sutra-analysis-toolbar {
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:7px 10px; margin:0 0 5px; background:#fffdf4;
+    border:1px solid #d8cfb3; border-radius:4px;
+  }
+  #sutraAnalysisView .sutra-analysis-toolbar .view-label {
+    color:#5b4a24; font:700 13px Arial,sans-serif; margin-right:3px;
+  }
+  #sutraAnalysisView .sutra-analysis-toggle {
+    border:0; background:transparent; color:#174a91; cursor:pointer;
+    text-decoration:underline; text-underline-offset:3px;
+    font:700 13px Arial,sans-serif; padding:4px 2px;
+  }
+  #sutraAnalysisView .sutra-analysis-toggle[aria-pressed="true"] {
+    color:#8b1a1a; text-decoration:none; cursor:default;
+  }
+  #sutraAnalysisView .sutra-analysis-view[hidden] { display:none!important; }
+  #sutraAnalysisView #sutraGridSection { margin-top:0!important; }
+  #sutraAnalysisView #natalPlanetPositionsPanel,
+  #sutraAnalysisView #nirayanaCuspsSection {
+    display:block!important; visibility:visible!important;
+  }
+</style>
+<script id="sutra-analysis-view-switch-v1">
+(function(){
+  function setupSutraAnalysisView(){
+    const grid = document.getElementById('sutraGridSection');
+    const planet = document.getElementById('natalPlanetPositionsPanel');
+    const cusps = document.getElementById('nirayanaCuspsSection');
+    if (!grid || !planet || !cusps) return;
+    let root = document.getElementById('sutraAnalysisView');
+    if (!root) {
+      root = document.createElement('section');
+      root.id = 'sutraAnalysisView';
+      root.className = 'grid-section';
+      const toolbar = document.createElement('div');
+      toolbar.className = 'sutra-analysis-toolbar';
+      toolbar.innerHTML = '<span class="view-label">Analysis View:</span>' +
+        '<button type="button" class="sutra-analysis-toggle" data-view="sutra" aria-pressed="true">Sutra Grid</button>' +
+        '<button type="button" class="sutra-analysis-toggle" data-view="tables" aria-pressed="false">Planetary Tables</button>';
+      const sutraView = document.createElement('div');
+      sutraView.id = 'sutraAnalysisSutraView';
+      sutraView.className = 'sutra-analysis-view';
+      const tablesView = document.createElement('div');
+      tablesView.id = 'sutraAnalysisTablesView';
+      tablesView.className = 'sutra-analysis-view';
+      tablesView.hidden = true;
+      root.append(toolbar, sutraView, tablesView);
+      grid.parentNode.insertBefore(root, grid);
+      sutraView.appendChild(grid);
+      tablesView.append(planet, cusps);
+      toolbar.addEventListener('click', function(event){
+        const button = event.target.closest('button[data-view]');
+        if (!button) return;
+        const showTables = button.dataset.view === 'tables';
+        sutraView.hidden = showTables;
+        tablesView.hidden = !showTables;
+        toolbar.querySelectorAll('button[data-view]').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn === button));
+        });
+        if (showTables) {
+          planet.classList.remove('natal-tool-hidden');
+          cusps.classList.remove('natal-tool-hidden');
+          planet.classList.add('natal-tool-open');
+          cusps.classList.add('natal-tool-open');
+        }
+      });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupSutraAnalysisView, {once:true});
+  } else {
+    setupSutraAnalysisView();
+  }
+  // Workspace templates may be re-rendered without a full page reload.
+  window.addEventListener('load', setupSutraAnalysisView, {once:true});
+})();
+</script>
+
+</head>
+<body>
+<div class="top-toolbar">
+  <div class="right-toolbar">
+    <button class="toolbar-btn sutra-file-style-btn" onclick="window.location.href='/'">Home</button>
+    <button class="toolbar-btn sutra-file-style-btn" type="button" onclick="window.location.href='/transit_workspace'">Transit Workspace</button>
+    <button class="toolbar-btn natal-print-btn sutra-file-style-btn" onclick="openNatalBirthReport()">Print Birth Report</button>
+  </div>
+</div>
+
+<div class="workspace-tabs">
+  <button class="workspace-tab active-tab" onclick="showWorkspacePanel('chartsPanel', this)">Charts</button>
+  <button class="workspace-tab" onclick="showWorkspacePanel('planetsPanel', this)">Planets</button>
+  <button class="workspace-tab" onclick="showWorkspacePanel('cuspsPanel', this)">Cusps</button>
+</div>
+
+
+<!-- =========================================================
+     NATAL-ONLY BIRTH DETAILS CAPTURE — HORASOFT INSPIRED
+     Calculation engine is unchanged. Location is resolved by the
+     existing /natal_geocode endpoint and returned to the Natal form.
+========================================================= -->
+<div class="natal-detail-overlay" id="natalDetailOverlay" aria-hidden="true">
+  <div class="natal-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="natalDetailTitle">
+    <div class="natal-detail-titlebar">
+      <div class="title-left"><span class="title-mark"></span><span id="natalDetailTitle">Enter Detail</span></div>
+      <button type="button" class="natal-detail-close" id="closeNatalDetailDialog" aria-label="Close">×</button>
+    </div>
+    <form id="natalCaptureForm" method="POST" action="/generate" autocomplete="off">
+      <input type="hidden" name="mode" value="natal">
+      <input type="hidden" id="captureTob" name="tob" value="">
+    <input type="hidden" id="captureTimeMode" name="time_mode" value="standard">
+      <input type="hidden" id="captureCountry" name="country" value="INDIA">
+      <input type="hidden" id="captureTimezone" name="timezone" value="Asia/Kolkata">
+      <input type="hidden" id="captureIstReference" name="ist_reference" value="Varanasi / IST standard meridian 82°30′E">
+      <div class="natal-detail-body">
+        <div class="natal-detail-name-row">
+          <label class="natal-detail-label" for="capturePersonName">NAME</label>
+          <input id="capturePersonName" name="person_name" type="text" placeholder="">
+        </div>
+
+        <fieldset class="natal-detail-sex">
+          <legend>SEX</legend>
+          <label><input type="radio" name="gender" value="Male" id="captureGenderMale"> MALE</label>
+          <label><input type="radio" name="gender" value="Female" id="captureGenderFemale"> FEMALE</label>
+        </fieldset>
+
+        <div class="natal-detail-date-time">
+          <span class="section-label">DATE / TIME</span>
+          <div class="natal-date-line">
+            <label class="natal-detail-label" for="captureDob" style="margin:0">DATE</label>
+            <input id="captureDob" name="dob" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" required>
+            <button type="button" class="natal-date-picker-btn" id="openNatalDatePicker" title="Select date">▾</button>
+            <input id="captureDobPicker" type="date" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+            <span id="captureWeekday">—</span>
+          </div>
+          <div class="natal-time-labels"><span>HH</span><span>MM</span><span>SS</span></div>
+          <div class="natal-time-fields">
+            <input id="captureHour" type="text" inputmode="numeric" maxlength="2" placeholder="HH" required>
+            <span class="colon">:</span>
+            <input id="captureMinute" type="text" inputmode="numeric" maxlength="2" placeholder="MM" required>
+            <span class="colon">:</span>
+            <input id="captureSecond" type="text" inputmode="numeric" maxlength="2" placeholder="SS" value="00" required>
+          </div>
+          <div class="natal-clock-row">
+            <label><input type="radio" name="time_mode" value="standard" checked> Standard Time</label>
+            <label><input type="radio" name="time_mode" value="ghati"> Ghati/Pal Time</label>
+          </div>
+        </div>
+
+        <div class="natal-location-grid">
+          <div class="natal-location-field">
+            <label for="captureCountryDisplay">Country</label>
+            <select id="captureCountryDisplay"><option value="INDIA">INDIA</option><option value="OTHER">OTHER</option></select>
+          </div>
+          <div class="natal-location-field">
+            <label>Latitude</label>
+            <input id="captureLat" name="lat" class="readonly-location" type="text" readonly placeholder="Auto from city">
+          </div>
+          <div class="natal-location-field">
+            <label for="capturePlace">City</label>
+            <div class="natal-place-wrap"><input id="capturePlace" name="place" type="text" placeholder="Enter city / town" autocomplete="off" required><button type="button" class="natal-find-place" id="findNatalPlace">Find</button></div>
+          </div>
+          <div class="natal-location-field">
+            <label>Longitude</label>
+            <input id="captureLon" name="lon" class="readonly-location" type="text" readonly placeholder="Auto from city">
+          </div>
+        </div>
+        <div id="capturePlaceStatus" class="natal-detail-note"></div>
+
+        <div class="natal-meta-grid">
+          <div class="natal-meta"><span class="meta-label">Time Zone</span><span class="meta-value" id="captureTimezoneDisplay">Asia/Kolkata · IST · UTC+05:30 · Varanasi Reference</span></div>
+          <div class="natal-meta"><span class="meta-label">DayLight / War</span><span class="meta-value" id="captureDstDisplay">N1</span></div>
+          <div class="natal-meta"><span class="meta-label">Net Change in Time Zone</span><span class="meta-value" id="captureNetChangeDisplay">+05:30 · IST</span></div>
+          <div class="natal-meta"><span class="meta-label">Local Mean Time</span><span class="meta-value" id="captureLmtDisplay">IST reference · 82°30′E (Varanasi)</span></div>
+        </div>
+        <div class="natal-warning" id="captureDstWarning">* DST / historical time correction may apply. Verify it for the birth date and place.</div>
+      </div>
+      <div class="natal-detail-footer">
+        <button type="button" id="saveNatalDetail">Save</button>
+        <button type="submit" class="primary">OK / Generate</button>
+        <button type="button" id="cancelNatalDetail">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="workspace-container">
+  <div class="workspace-panel" id="chartsPanel">
+    <div class="top-section">
+      <div class="chart-box natal-house-table-card"><div class="panel-title">Lagna — House / Sign / Planet</div><div id="natalLagnaAsc" class="natal-asc-banner"></div><div class="natal-house-table-wrap"><table id="natalLagnaHouseTable" class="natal-house-table"></table></div><div id="lagnaChart" class="north-chart-container" aria-hidden="true" style="display:none!important"></div></div>
+      <div class="chart-box natal-house-table-card"><div class="panel-title">Bhav Chalit — House / Sign / Planet</div><div id="natalBhavAsc" class="natal-asc-banner"></div><div class="natal-house-table-wrap"><table id="natalBhavHouseTable" class="natal-house-table"></table></div><div id="bhavChart" class="north-chart-container" aria-hidden="true" style="display:none!important"></div></div>
+      <div class="right-panel natal-capture-panel">
+  <button type="button" class="natal-enter-detail-btn" id="openNatalDetailDialog">Enter Detail</button>
+  <div class="natal-detail-summary" id="natalDetailSummary">
+    <div class="summary-title">Birth Details</div>
+    <div class="summary-row"><span class="summary-label">Name</span><span class="summary-value" id="summaryName">—</span></div>
+    <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value" id="summaryDob">—</span></div>
+    <div class="summary-row"><span class="summary-label">Time</span><span class="summary-value" id="summaryTob">—</span></div>
+    <div class="summary-row"><span class="summary-label">Place</span><span class="summary-value" id="summaryPlace">—</span></div>
+    <div class="summary-row"><span class="summary-label">Coordinates</span><span class="summary-value" id="summaryCoords">—</span></div>
+    <div class="summary-row"><span class="summary-label">Timezone</span><span class="summary-value" id="summaryTimezone">—</span></div>
+  </div>
+  <nav class="natal-optional-tools" aria-label="Optional Natal tools">
+    <button type="button" class="natal-tool-link" id="toggleNatalAspects" aria-controls="sjNatalAspectPanel" aria-expanded="false">View Planet Aspects ↗</button>
+    <button type="button" class="natal-tool-link" id="toggleNatalRuling" aria-controls="natalRulingTools rulingPlanetNavigatorPanel" aria-expanded="false">Ruling Planets ↗</button>
+    <button type="button" class="natal-tool-link" id="toggleNatalTimeTool" aria-controls="timeToolPanel" aria-expanded="false">Time Tool Navigator ↗</button>
+    <button type="button" class="natal-tool-link" id="toggleNatalPlanetPositions" aria-controls="natalPlanetPositionsPanel" aria-expanded="false">Planetary Positions ↗</button>
+    <button type="button" class="natal-tool-link" id="toggleNatalNirayanaCusps" aria-controls="nirayanaCuspsSection" aria-expanded="false">Nirayana Cusps Table ↗</button>
+  </nav>
+</div>
+    </div>
+
+
+    <!-- Natal Planet Aspects: rendered in the actual workspace template -->
+    <section class="navigation-card sj-natal-aspects-card" id="sjNatalAspectPanel" aria-hidden="true">
+      <div class="panel-title">Planet Aspects</div>
+      <p class="sj-natal-aspects-note">The occupied sign counts as the 1st house. Aspected planets are listed from the Natal Lagna sign/planet table.</p>
+      <div class="sj-natal-aspects-wrap">
+        <table id="sjNatalAspectTable" class="sj-natal-aspects-table">
+          <thead><tr><th>Planet</th><th>Aspect Houses</th><th>Aspected Planet</th></tr></thead>
+          <tbody><tr><td colspan="3">Waiting for Natal chart data…</td></tr></tbody>
+        </table>
+      </div>
+      <div id="sjNatalAspectStatus" class="sj-natal-aspects-status" aria-live="polite"></div>
+    </section>
+
+    <!-- =====================================================
+         NAVIGATION / RULING PLANETS ROW
+         All three controls are horizontal below Lagna + Bhav.
+         BTR Time Tool and Ruling Planet Navigator remain fully
+         independent.
+    ====================================================== -->
+    <div class="workspace-navigation-row">
+      <div class="navigation-card ruling-card" id="natalRulingTools" aria-hidden="true">
+        <div class="panel-title">Ruling Planets</div>
+        <div id="rulingPlanets"></div>
+      </div>
+
+      <div class="navigation-card time-tool-panel" id="timeToolPanel" aria-hidden="true">
+        <div class="panel-title">Time Tool</div>
+        <div class="time-tool-grid">
+          <div class="time-row"><span>1 Day</span><button type="button" onclick="adjustBirthTime('day',1)">+</button><button type="button" onclick="adjustBirthTime('day',-1)">-</button></div>
+          <div class="time-row"><span>1 Hour</span><button type="button" onclick="adjustBirthTime('hour',1)">+</button><button type="button" onclick="adjustBirthTime('hour',-1)">-</button></div>
+          <div class="time-row"><span>10 Minute</span><button type="button" onclick="adjustBirthTime('minute10',1)">+</button><button type="button" onclick="adjustBirthTime('minute10',-1)">-</button></div>
+          <div class="time-row"><span>1 Minute</span><button type="button" onclick="adjustBirthTime('minute1',1)">+</button><button type="button" onclick="adjustBirthTime('minute1',-1)">-</button></div>
+          <div class="time-row"><span>10 Second</span><button type="button" onclick="adjustBirthTime('second10',1)">+</button><button type="button" onclick="adjustBirthTime('second10',-1)">-</button></div>
+          <div class="time-row"><span>1 Second</span><button type="button" onclick="adjustBirthTime('second1',1)">+</button><button type="button" onclick="adjustBirthTime('second1',-1)">-</button></div>
+        </div>
+      </div>
+
+      <div class="navigation-card rp-navigator-panel" id="rulingPlanetNavigatorPanel" aria-hidden="true">
+        <div class="panel-title">Ruling Planet Navigator</div>
+        <div class="rp-nav-current" id="rulingPlanetNavigatorTime">Loading current time…</div>
+        <div class="time-tool-grid rp-nav-grid">
+          <div class="time-row"><span>1 Day</span><button type="button" onclick="adjustRulingPlanetTime('day',1)">+</button><button type="button" onclick="adjustRulingPlanetTime('day',-1)">-</button></div>
+          <div class="time-row"><span>1 Hour</span><button type="button" onclick="adjustRulingPlanetTime('hour',1)">+</button><button type="button" onclick="adjustRulingPlanetTime('hour',-1)">-</button></div>
+          <div class="time-row"><span>10 Minute</span><button type="button" onclick="adjustRulingPlanetTime('minute10',1)">+</button><button type="button" onclick="adjustRulingPlanetTime('minute10',-1)">-</button></div>
+          <div class="time-row"><span>1 Minute</span><button type="button" onclick="adjustRulingPlanetTime('minute1',1)">+</button><button type="button" onclick="adjustRulingPlanetTime('minute1',-1)">-</button></div>
+          <div class="time-row"><span>10 Second</span><button type="button" onclick="adjustRulingPlanetTime('second10',1)">+</button><button type="button" onclick="adjustRulingPlanetTime('second10',-1)">-</button></div>
+          <div class="time-row"><span>1 Second</span><button type="button" onclick="adjustRulingPlanetTime('second1',1)">+</button><button type="button" onclick="adjustRulingPlanetTime('second1',-1)">-</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-section" id="sutraGridSection">
+      <div class="sutra-grid-heading-row">
+        <div class="panel-title">Sutra Grid</div>
+        <label class="sutra-event-picker-label" for="sutraEventList">Event</label>
+        <select id="sutraEventList" class="sutra-event-picker" aria-label="Select event for Sutra Grid">
+          <option value="normal" selected>Normal — No Color Coding</option>
+          <option value="child_birth">Child Birth</option>
+          <option value="marriage">Marriage</option>
+          <option value="education">Education</option>
+          <option value="vehicle_purchase">Vehicle Purchase</option>
+          <option value="health">Health</option>
+          <option value="dowry_legacy">Dowry Legacy</option>
+          <option value="divorce">Divorce</option>
+          <option value="love">Love</option>
+          <option value="abortion">Abortion</option>
+          <option value="property_purchase">Property Purchase</option>
+          <option value="vehicle_snatch">Vehicle Snatch</option>
+          <option value="vehicle_theft">Vehicle Theft</option>
+          <option value="litigation">Litigation</option>
+          <option value="bail">Bail</option>
+          <option value="win_in_litigation">Win in Litigation</option>
+          <option value="arrest">Arrest</option>
+          <option value="underground">Underground</option>
+          <option value="career">Career</option>
+          <option value="job_change">Job Change</option>
+          <option value="transfer">Transfer</option>
+          <option value="transfer_back">Transfer back</option>
+          <option value="travel">Travel</option>
+          <option value="cold_nature">Cold Nature</option>
+          <option value="aggression">Aggression</option>
+          <option value="depression">Depression</option>
+          <option value="loving_and_caring">Loving and Caring</option>
+          <option value="award">Award</option>
+          <option value="prize">Prize</option>
+          <option value="property_sale">Property Sale</option>
+          <option value="political_custody">Political Custody</option>
+        </select>
+        <label class="sutra-event-picker-label" for="sutraHouseRepeatList">House Repeat</label>
+        <select id="sutraHouseRepeatList" class="sutra-event-picker" aria-label="Analyze repeated houses among bad planets">
+          <option value="off" selected>House Repeat — Select</option>
+          <option value="analyze">Analyze repeated houses</option>
+        </select>
+      </div>
+      <div id="sutraHouseRepeatResults" class="sutra-house-repeat-results" hidden aria-live="polite"></div>
+      <table class="sutra-grid-horosoft" id="sutraGrid"><tbody id="sutraGridBody"></tbody></table>
+    </div>
+    <style id="sutra-event-list-style">
+      #sutraGridSection .sutra-grid-heading-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+      #sutraGridSection .sutra-grid-heading-row .panel-title{margin:0;flex:1 1 auto}
+      #sutraGridSection .sutra-event-picker-label{font:700 12px Arial,sans-serif;color:#29251a}
+      #sutraGridSection .sutra-event-picker{box-sizing:border-box;min-width:245px;max-width:100%;height:29px;padding:3px 8px;border:1px solid #a9a18b;border-radius:2px;background:#fffdf4;color:#171717;font:13px Arial,sans-serif}
+      #sutraGridSection .sutra-event-picker:focus-visible{outline:2px solid #b9943e;outline-offset:2px}
+      @media(max-width:600px){ #sutraGridSection .sutra-grid-heading-row{align-items:stretch} #sutraGridSection .sutra-event-picker{width:100%;min-width:0} }
+    </style>
+
+
+<style id="sutra-event-house-highlighting-style">
+  /* Event house highlighting is presentation-only; it never changes the grid data. */
+  #sutraGrid .sutra-event-positive-house{background:#d9f3df!important;color:#08752c!important;border:1px solid #65bf7c!important;border-radius:2px;font-weight:800!important;box-shadow:inset 0 0 0 1px rgba(8,117,44,.08)}
+  #sutraGrid .sutra-event-negative-house{background:#fde0e0!important;color:#b5121b!important;border:1px solid #e48b8b!important;border-radius:2px;font-weight:800!important;box-shadow:inset 0 0 0 1px rgba(181,18,27,.06)}
+  #sutraGrid .sutra-event-red-planet{background:#fde0e0!important;color:#b5121b!important;border:1px solid #e48b8b!important;border-radius:2px;font-weight:800!important;padding:1px 4px}
+  #sutraGrid .sutra-event-green-planet{background:#d9f3df!important;color:#08752c!important;border:1px solid #65bf7c!important;border-radius:2px;font-weight:800!important;padding:1px 4px}
+  #sutraGrid .sutra-event-positive-house,#sutraGrid .sutra-event-negative-house,#sutraGrid .sutra-event-pink-house{display:inline-block;min-width:1.25em;text-align:center;padding:0 2px;margin:0 1px}
+</style>
+<script src="{{ url_for('static', filename='js/shared/event_house_highlighting.js') }}?v=20261016-NATAL-POLITICAL-CUSTODY-EVENT-V1"></script>
+
+<style id="sutra-house-repeat-style">
+  #sutraGridSection .sutra-house-repeat-results{margin:8px 0 12px;padding:10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#1f2937}
+  #sutraGridSection .sutra-house-repeat-results h3{margin:0 0 7px;font-size:14px;color:#294b66}
+  #sutraGridSection .sutra-house-repeat-results p{margin:4px 0;font-size:12px}
+  #sutraGridSection .sutra-house-repeat-results table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+  #sutraGridSection .sutra-house-repeat-results th,#sutraGridSection .sutra-house-repeat-results td{padding:6px 8px;border:1px solid #d7dee7;text-align:left;vertical-align:top}
+  #sutraGridSection .sutra-house-repeat-results th{background:#294b66;color:#fff}
+  @media(max-width:600px){ #sutraGridSection .sutra-house-repeat-results{overflow-x:auto}#sutraGridSection .sutra-house-repeat-results table{min-width:360px}}
+</style>
+<script id="sutra-house-repeat-logic">
+(function(){
+  "use strict";
+  var BAD_CORE = [6,8,12];
+  var OTHER_HOUSES = [1,2,3,4,5,7,9,10,11];
+  var $ = function(id){ return document.getElementById(id); };
+
+  function parseHouses(value){
+    if(Array.isArray(value)) return value.map(Number).filter(function(n){return Number.isInteger(n)&&n>=1&&n<=12;});
+    if(value && typeof value === "object"){
+      if(Array.isArray(value.houses)) return parseHouses(value.houses);
+      value = value.value || value.house || value.significators || "";
+    }
+    var matches = String(value == null ? "" : value).match(/\d{1,2}/g) || [];
+    return matches.map(Number).filter(function(n){return Number.isInteger(n)&&n>=1&&n<=12;});
+  }
+  function rowValue(row, keys){
+    for(var i=0;i<keys.length;i++){
+      if(row && row[keys[i]] != null) return row[keys[i]];
+    }
+    return "";
+  }
+  function canonicalRows(data){
+    var grid = data && (data.kp_grid || data.kpGrid || data.sutra_grid || data.sutraGrid);
+    if(!Array.isArray(grid)) return [];
+    return grid.map(function(r){
+      return {
+        planet: String(rowValue(r,["planet","name","planet_name"]) || "").trim(),
+        sitting: parseHouses(rowValue(r,["planet_houses","planetHouses","sitting_houses","sitting","planet_significator_houses"])),
+        nak: parseHouses(rowValue(r,["star_houses","starHouses","nak_houses","nakshatra_houses","nakshatra_significator_houses"])),
+        sub: parseHouses(rowValue(r,["sub_houses","subHouses","sublord_houses","sub_lord_houses","sub_significator_houses"]))
+      };
+    }).filter(function(r){return !!r.planet;});
+  }
+  function findData(){
+    var candidates = [
+      window.workspaceData, window.workspace_data, window.natalWorkspaceData,
+      window.lastWorkspaceData, window.currentWorkspaceData, window.sutraWorkspaceData
+    ];
+    for(var i=0;i<candidates.length;i++){
+      var rows=canonicalRows(candidates[i]);
+      if(rows.length) return rows;
+    }
+    return [];
+  }
+  function includesBadPair(houses){
+    var set = new Set(houses);
+    var found = BAD_CORE.filter(function(h){return set.has(h);});
+    return found.length >= 2;
+  }
+  function render(){
+    var box=$("sutraHouseRepeatResults");
+    if(!box) return;
+    var rows=findData();
+    if(!rows.length){
+      box.hidden=false;
+      box.innerHTML="<h3>House Repeat Analysis</h3><p>Current Natal Sutra Grid data is not available yet. Refresh the Natal workspace, then select Analyze repeated houses again.</p>";
+      return;
+    }
+    // A planet qualifies when the combined Planet, Nakshatra-lord and Sub-lord
+    // significator lists contain at least two distinct houses from {6,8,12}.
+    // The houses may be distributed across rows: e.g. Planet=12 + Nakshatra=6.
+    // A lone 6, 8 or 12 across all three rows does not qualify.
+    var bad=rows.filter(function(r){
+      var combined = new Set([].concat(r.sitting || [], r.nak || [], r.sub || []));
+      var found = BAD_CORE.filter(function(h){ return combined.has(h); });
+      return found.length >= 2;
+    });
+    var counts={}, planetNames={};
+    OTHER_HOUSES.forEach(function(h){counts[h]=0;planetNames[h]=[];});
+    bad.forEach(function(r){
+      // Count each occurrence in the three Sutra Grid rows separately; repeated
+      // appearances across Planet/Nak/Sub signify distinct occurrences.
+      [r.sitting,r.nak,r.sub].forEach(function(list){
+        list.forEach(function(h){
+          if(OTHER_HOUSES.indexOf(h)<0) return;
+          counts[h]++;
+          if(planetNames[h].indexOf(r.planet)<0) planetNames[h].push(r.planet);
+        });
+      });
+    });
+    var ranked=OTHER_HOUSES.map(function(h){return {house:h,count:counts[h],planets:planetNames[h]};})
+      .filter(function(x){return x.count>0;})
+      .sort(function(a,b){return b.count-a.count || a.house-b.house;});
+    var html="<h3>House Repeat — Bad-Planet Significator Analysis</h3>";
+    html+="<p><b>Bad-planet rule:</b> at least two of houses 6, 8, and 12 must occur together in any one of the Planet, Nakshatra-lord, or Sub-lord significator lists. A single 6, 8, or 12 does not qualify.</p>";
+    html+="<p><b>Qualifying planets ("+bad.length+"):</b> "+(bad.length?bad.map(function(r){return r.planet;}).join(", "):"None identified")+"</p>";
+    html+="<p>Houses 6, 8, and 12 are excluded from the repeat ranking. Counts include occurrences across the qualifying planets’ Planet, Nakshatra-lord, and Sub-lord house lists.</p>";
+    if(!ranked.length){
+      html+="<p>No repeated houses outside 6, 8, and 12 were found for the qualifying planets.</p>";
+    } else {
+      html+='<table><thead><tr><th>House No.</th><th>Repeat Count</th><th>Planet(s)</th></tr></thead><tbody>';
+      ranked.forEach(function(x){
+        html+="<tr><td>"+x.house+"</td><td>"+x.count+"</td><td>"+x.planets.join(", ")+"</td></tr>";
+      });
+      html+="</tbody></table>";
+      html+="<p><b>Most repeated house(s):</b> "+ranked.filter(function(x){return x.count===ranked[0].count;}).map(function(x){return x.house+" ("+x.count+")";}).join(", ")+"</p>";
+    }
+    box.innerHTML=html;
+    box.hidden=false;
+  }
+  function init(){
+    var selector=$("sutraHouseRepeatList");
+    if(!selector) return;
+    selector.addEventListener("change",function(){
+      if(selector.value==="analyze") render();
+      else {var box=$("sutraHouseRepeatResults");if(box)box.hidden=true;}
+    });
+    // Re-render only if the user has opened the analysis; supports workspace refresh/time-tool changes.
+    var body=$("sutraGridBody");
+    if(body && window.MutationObserver){
+      new MutationObserver(function(){
+        if(selector.value==="analyze") render();
+      }).observe(body,{childList:true,subtree:true,characterData:true});
+    }
+    window.addEventListener("sutra:workspace-data-updated",function(){
+      if(selector.value==="analyze") render();
+    });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();
+</script>
+
+    <div class="dasa-numerology-parallel-row">
+      <section class="workspace-panel dasa-panel parallel-dasa-panel" id="dasaParallelPanel">
+        <div class="panel-title">Vimshottari Dasa Navigator</div>
+        <div id="dasaNavigator" class="dasa-navigator"></div>
+        <div id="dasaDrilldownContainer" class="dasa-drilldown-container"></div>
+        <div id="dasaTableContainer" class="dasa-table-container"></div>
+      </section>
+      <section id="numerologyPanel" class="workspace-panel numerology-panel parallel-numerology-panel">
+        <div class="panel-header numerology-header"><div class="panel-title">Numerology — 75 Birthdays</div><div id="numerologyStatus" class="panel-status"></div></div>
+        <div id="numerologyPanelContent" class="numerology-panel-content"><div id="numerologyChartsGrid" class="numerology-charts-grid"></div></div>
+      </section>
+    </div>
+
+    <!-- =====================================================
+         COMPACT BOTTOM TABLES
+         Planetary Positions immediately followed by Nirayana Bhav
+    ====================================================== -->
+    <section id="natalPlanetPositionsPanel" class="grid-section bottom-data-section planet-positions-section natal-tool-hidden" aria-hidden="true">
+      {% include "panels/planets.html" %}
+    </section>
+
+    <section id="nirayanaCuspsSection" class="grid-section bottom-data-section nirayana-cusps-section natal-tool-hidden" aria-hidden="true">
+      <div class="nirayana-cusps-heading-row">
+        <div class="panel-title nirayana-cusps-title">Nirayana Cusps</div>
+      </div>
+      <div id="nirayanaCuspsTable" class="nirayana-cusps-table-wrap"></div>
+    </section>
+  </div>
+  <div class="workspace-panel" id="planetsPanel" style="display:none;"><div class="panel-title">Planets</div><div id="planetsContent"></div></div>
+  <div class="workspace-panel" id="cuspsPanel" style="display:none;"><div class="panel-title">Cusps</div><div id="cuspsContent"></div></div>
+</div>
+
+<!-- =========================================================
+     SUTRAJYOTISH WORKSPACE
+     NORTH CHART RENDERER + APPLICATION LOADERS
+     Version : V44
+========================================================= -->
+
+
+<!-- =========================================================
+     1. NORTH CHART CORE
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_constants.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/renderer/north_geometry.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/renderer/north_theme.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/renderer/north_labels.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/renderer/north_slots.js') }}"></script>
+
+
+<!-- =========================================================
+     2. NORTH CHART LAYOUT SYSTEM
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_layout_registry.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/renderer/north_layout_strategy.js') }}"></script>
+
+
+<!-- =========================================================
+     3. NORTH CHART DATA ADAPTER
+     
+     MUST LOAD BEFORE north_renderer.js
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_chart_data_adapter.js') }}"></script>
+
+
+<!-- =========================================================
+     4. NORTH HOUSE RENDERER
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_house_renderer.js') }}"></script>
+
+
+<!-- =========================================================
+     5. NORTH CHART RENDERER
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_chart_renderer.js') }}?v=20261006-NATAL-PLANET-TABLE-NAK-SUB-SSL-V1"></script>
+
+
+<!-- =========================================================
+     6. NORTH CHART ORCHESTRATOR
+     
+     MUST LOAD AFTER:
+       - NorthChartDataAdapter
+       - NorthHouseRenderer
+       - NorthChartRenderer
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_renderer.js') }}"></script>
+
+
+<!-- =========================================================
+     7. NORTH DEBUG
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/renderer/north_debug.js') }}"></script>
+
+
+<!-- =========================================================
+     8. SUTRA NATAL CHART WRAPPER
+
+     IMPORTANT:
+       Must load AFTER north_renderer.js because it uses:
+           window.NorthChart.render()
+
+     This is the ONLY chart wrapper to load.
+
+     DO NOT LOAD:
+         sutra_natal_chart_wrapper_v1.js
+
+     Standalone chart diagnostic/renderer.
+     Does NOT modify the core North renderer.
+========================================================= -->
+
+<script src="{{ url_for('static',
+    filename='js/wrappers/sutra_natal_chart_wrapper_v46.js') }}"></script>
+
+
+<!-- =========================================================
+     9. SUTRAJYOTISH WORKSPACE APPLICATION
+     
+     Loads after the complete North renderer + wrapper.
+========================================================= -->
+
+
+<script src="{{ url_for('static',
+    filename='js/app/workspace.js') }}?v=20261024-NATAL-BHAV-NIRAYANA-CUSP-SIGN-FIX-V5"></script>
+<!-- =========================================================
+     NORTH RENDERER VALIDATION
+========================================================= -->
+
+<script>
+
+console.group(
+    "SutraJyotish North Renderer Check"
+);
+
+console.log(
+    "NorthGeometry :",
+    typeof window.NorthGeometry
+);
+
+console.log(
+    "NorthTheme :",
+    typeof window.NorthTheme
+);
+
+console.log(
+    "NorthLabels :",
+    typeof window.NorthLabels
+);
+
+console.log(
+    "PlanetSlotEngine :",
+    typeof window.PlanetSlotEngine
+);
+
+console.log(
+    "NorthSlots :",
+    typeof window.NorthSlots
+);
+
+console.log(
+    "NorthLayoutRegistry :",
+    typeof window.NorthLayoutRegistry
+);
+
+console.log(
+    "NorthLayoutStrategy :",
+    typeof window.NorthLayoutStrategy
+);
+
+console.log(
+    "NorthChartDataAdapter :",
+    typeof window.NorthChartDataAdapter
+);
+
+console.log(
+    "NorthHouseRenderer :",
+    typeof window.NorthHouseRenderer
+);
+
+console.log(
+    "NorthChartRenderer :",
+    typeof window.NorthChartRenderer
+);
+
+console.log(
+    "NorthChart :",
+    typeof window.NorthChart
+);
+
+console.log(
+    "NorthChart.render :",
+    typeof window.NorthChart?.render
+);
+
+
+/*---------------------------------------------------------
+    NORTH RENDERER HEALTH
+---------------------------------------------------------*/
+
+const NORTH_RENDERER_HEALTH = {
+
+    NorthGeometry :
+        typeof window.NorthGeometry === "object",
+
+    NorthTheme :
+        typeof window.NorthTheme === "object",
+
+    NorthLabels :
+        typeof window.NorthLabels === "function",
+
+    PlanetSlotEngine :
+        typeof window.PlanetSlotEngine === "function",
+
+    NorthLayoutRegistry :
+        typeof window.NorthLayoutRegistry === "function",
+
+    NorthLayoutStrategy :
+        typeof window.NorthLayoutStrategy === "function",
+
+    NorthChartDataAdapter :
+        typeof window.NorthChartDataAdapter === "function",
+
+    NorthHouseRenderer :
+        typeof window.NorthHouseRenderer === "function",
+
+    NorthChartRenderer :
+        typeof window.NorthChartRenderer === "function",
+
+    NorthChart :
+        typeof window.NorthChart === "function",
+
+    NorthChartRender :
+        typeof window.NorthChart?.render === "function"
+
+};
+
+const NORTH_RENDERER_READY =
+    Object.values(NORTH_RENDERER_HEALTH).every(Boolean);
+
+console.log(
+    "NORTH RENDERER HEALTH:",
+    NORTH_RENDERER_HEALTH
+);
+
+console.log(
+    "NORTH RENDERER READY:",
+    NORTH_RENDERER_READY
+);
+
+if (!NORTH_RENDERER_READY) {
+
+    console.error(
+        "NORTH RENDERER INITIALIZATION FAILED.",
+        NORTH_RENDERER_HEALTH
+    );
+
+}
+else {
+
+    console.log(
+        "✓ NORTH RENDERER INITIALIZATION COMPLETE"
+    );
+
+}
+
+console.groupEnd();
+
+</script>
+
+
+<!-- =========================================================
+     7. APPLICATION CORE
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/app/cache.js') }}?v=20261026-CACHE-RECOVERY-V1"></script>
+
+<script src="{{ url_for('static', filename='js/app/api.js') }}?v=20260930-2"></script>
+
+<script src="{{ url_for('static', filename='js/app/chart.js') }}"></script>
+
+
+<!-- =========================================================
+     8. WORKSPACE PANELS
+========================================================= -->
+
+
+<!-- ---------------------------------------------------------
+     Birth Details
+--------------------------------------------------------- -->
+
+<script src="{{ url_for('static', filename='js/panels/birth_details_panel.js') }}?v=20260930-2"></script>
+
+
+<!-- ---------------------------------------------------------
+     Planets
+--------------------------------------------------------- -->
+
+<script src="{{ url_for('static', filename='js/panels/planets_panel.js') }}"></script>
+<script>
+
+console.group(
+    "PLANETS PANEL LOAD CHECK"
+);
+
+console.log(
+    "PlanetsPanel:",
+    window.PlanetsPanel
+);
+
+console.log(
+    "PlanetsPanel type:",
+    typeof window.PlanetsPanel
+);
+
+console.log(
+    "PlanetsPanel.render:",
+    window.PlanetsPanel
+        ? typeof window.PlanetsPanel.render
+        : "NOT AVAILABLE"
+);
+
+console.log(
+    "PlanetsPanel.VERSION:",
+    window.PlanetsPanel
+        ? window.PlanetsPanel.VERSION
+        : "NOT AVAILABLE"
+);
+
+console.groupEnd();
+
+</script>
+
+
+<!-- ---------------------------------------------------------
+     Sutra Grid
+--------------------------------------------------------- -->
+
+<script src="{{ url_for('static', filename='js/panels/sutra_grid_panel_v2_2.js') }}"></script>
+<!-- =========================================================
+     9. WORKSPACE ORCHESTRATOR
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/panels/vimshottari_navigator_v2.js') }}"></script>
+<script src="{{ url_for('static', filename='js/panels/numerology_panel.js') }}"></script>
+
+<!-- =========================================================
+     NUMEROLOGY API CHECK
+========================================================= -->
+
+<script>
+
+console.group(
+    "Numerology Load Check"
+);
+
+console.log(
+    "NumerologyPanel :",
+    typeof window.NumerologyPanel
+);
+
+console.log(
+    "NumerologyPanel.render :",
+    window.NumerologyPanel
+        ? typeof window.NumerologyPanel.render
+        : "NOT AVAILABLE"
+);
+
+console.log(
+    "NumerologyPanel.VERSION :",
+    window.NumerologyPanel
+        ? window.NumerologyPanel.VERSION
+        : "NOT AVAILABLE"
+);
+
+console.groupEnd();
+
+</script>
+
+
+<script src="{{ url_for('static', filename='js/app/workspace_time_tool_fix_v8.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/app/workspace_compat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/ruling_planet_navigator.js') }}"></script>
+
+
+
+
+<!-- =========================================================
+     NIRAYANA BHAV — CANONICAL BOTTOM TABLE
+     One table only, immediately after Planetary Positions.
+========================================================= -->
+<script>
+(function () {
+    "use strict";
+
+    function valueOf(obj, keys) {
+        for (const key of keys) {
+            if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") {
+                return obj[key];
+            }
+        }
+        return "";
+    }
+
+    const SIGN_SHORT = Object.freeze({
+        Aries:"Ari", Taurus:"Tau", Gemini:"Gem", Cancer:"Can",
+        Leo:"Leo", Virgo:"Vir", Libra:"Lib", Scorpio:"Sco",
+        Sagittarius:"Sag", Capricorn:"Cap", Aquarius:"Aqu", Pisces:"Pis"
+    });
+
+    const PLANET_SHORT = Object.freeze({
+        Sun:"Sun", Moon:"Mon", Mars:"Mar", Mercury:"Mer", Jupiter:"Jup",
+        Venus:"Ven", Saturn:"Sat", Rahu:"Rah", Ketu:"Ket", Uranus:"Ura",
+        Neptune:"Nep", Pluto:"Plu"
+    });
+
+    function shortSign(value) {
+        const text = String(value ?? "").trim();
+        return SIGN_SHORT[text] || text;
+    }
+
+    function shortPlanet(value) {
+        const text = String(value ?? "").trim();
+        return PLANET_SHORT[text] || text;
+    }
+
+    const KP_ORDER = [
+        "Ketu", "Venus", "Sun", "Moon", "Mars",
+        "Rahu", "Jupiter", "Saturn", "Mercury"
+    ];
+
+    const KP_VIMSOTTARI = Object.freeze({
+        Ketu:7, Venus:20, Sun:6, Moon:10, Mars:7,
+        Rahu:18, Jupiter:16, Saturn:19, Mercury:17
+    });
+
+    function calculateCuspSubSubLord(longitude, subLord) {
+        const lon = Number(longitude);
+        if (!Number.isFinite(lon) || !subLord || !KP_VIMSOTTARI[subLord]) return "";
+
+        const nakLength = 13 + 20 / 60;
+        const nakIndex = Math.floor(lon / nakLength);
+        const offset = lon - nakIndex * nakLength;
+        const nakLord = KP_ORDER[nakIndex % 9];
+        const sequence = KP_ORDER.slice(KP_ORDER.indexOf(nakLord))
+            .concat(KP_ORDER.slice(0, KP_ORDER.indexOf(nakLord)));
+
+        let cumulative = 0, subStart = 0, subSpan = 0;
+        for (const lord of sequence) {
+            const span = nakLength * KP_VIMSOTTARI[lord] / 120;
+            if (offset <= cumulative + span) {
+                subStart = cumulative;
+                subSpan = span;
+                break;
+            }
+            cumulative += span;
+        }
+        if (!subSpan) return "";
+
+        const relative = Math.max(0, offset - subStart);
+        const idx = KP_ORDER.indexOf(subLord);
+        if (idx < 0) return "";
+        const subSequence = KP_ORDER.slice(idx).concat(KP_ORDER.slice(0, idx));
+        cumulative = 0;
+        for (const lord of subSequence) {
+            const span = subSpan * KP_VIMSOTTARI[lord] / 120;
+            if (relative <= cumulative + span) return lord;
+            cumulative += span;
+        }
+        return subSequence[subSequence.length - 1];
+    }
+
+    const SIGN_INDEX = Object.freeze({
+        Aries:0, Taurus:1, Gemini:2, Cancer:3, Leo:4, Virgo:5,
+        Libra:6, Scorpio:7, Sagittarius:8, Capricorn:9, Aquarius:10, Pisces:11
+    });
+
+    function normalizeCusps(data) {
+        if (!data) return [];
+
+        const raw = Array.isArray(data.cusps)
+            ? data.cusps
+            : Object.values(data.cusps || {});
+
+        return raw.map(function (c, index) {
+            return {
+                house: valueOf(c, ["house", "hs", "index"]) || (index + 1),
+                sign: shortSign(valueOf(c, ["sign", "rasi"])),
+                degree: valueOf(c, ["sign_degree", "degree_text", "degree", "cusp_degree"]),
+                nak: shortPlanet(valueOf(c, ["nak", "stl", "nak_lord", "nakshatra_lord", "star_lord", "nakshatra", "star"])),
+                sub: shortPlanet(valueOf(c, ["sub", "sl", "sub_lord", "sublord"])),
+                ssub: shortPlanet(
+                    valueOf(c, ["ssl", "s_sub", "sub_sub", "sub_sub_lord", "sub_sub_lord_name"]) ||
+                    calculateCuspSubSubLord(
+                        Number(c.longitude ?? c.lon ?? c.long ?? (SIGN_INDEX[c.sign] * 30 + parseFloat(String(c.sign_degree || "0").replace(/[^0-9.]/g, "")))),
+                        valueOf(c, ["sub", "sl", "sub_lord", "sublord"])
+                    )
+                )
+            };
+        }).sort(function (a, b) {
+            return Number(a.house) - Number(b.house);
+        });
+    }
+
+    function removeNirayanaModeControls() {
+        const root = document.getElementById("nirayanaCuspsSection");
+        if (!root) return;
+
+        root.querySelectorAll(".nirayana-cusps-options, .pp-control, .co-control").forEach(function (el) {
+            el.remove();
+        });
+
+        root.querySelectorAll("input, label, button").forEach(function (el) {
+            const value = String(el.value || el.getAttribute("data-value") || "").trim().toUpperCase();
+            const text = String(el.textContent || "").trim().toUpperCase();
+            if (value === "PP" || value === "CO" || text === "PP" || text === "CO") {
+                const owner = el.closest("label") || el;
+                owner.remove();
+            }
+        });
+    }
+
+    function removeLegacyNirayana() {
+        /* Remove any dynamically injected legacy table containing PP/CO. */
+        document.querySelectorAll("table").forEach(function (table) {
+            if (table.closest("#nirayanaCuspsSection")) return;
+            const text = (table.innerText || table.textContent || "").replace(/\s+/g, " ").trim();
+            const headers = Array.from(table.querySelectorAll("th")).map(function (th) {
+                return (th.textContent || "").trim().toUpperCase();
+            });
+            const legacy = headers.includes("PP") || headers.includes("CO") ||
+                (/NIRAYANA CUSPS/i.test(text) && /PP/i.test(text) && /CO/i.test(text));
+            if (legacy) {
+                const owner = table.closest("section, .grid-section, .workspace-panel, .panel, div") || table;
+                if (owner && !owner.closest("#nirayanaCuspsSection")) owner.remove();
+            }
+        });
+
+        /* Remove orphan headings/containers outside the canonical section. */
+        document.querySelectorAll("body *").forEach(function (el) {
+            if (el.closest("#nirayanaCuspsSection")) return;
+            if (el.children.length > 3) return;
+            const text = (el.textContent || "").trim();
+            if (/^Nirayana\s+(Bhav|Cusps?)$/i.test(text)) {
+                const owner = el.closest("section, .grid-section, .workspace-panel") || el;
+                if (owner && !owner.closest("#nirayanaCuspsSection")) owner.remove();
+            }
+        });
+    }
+
+    function renderNirayanaCusps(data) {
+        const container = document.getElementById("nirayanaCuspsTable");
+        if (!container) return false;
+
+        const rows = normalizeCusps(data || window.workspaceData || {});
+
+        if (!rows.length) {
+            container.innerHTML = '<div class="nirayana-cusps-empty">Nirayana Bhav data unavailable.</div>';
+            removeLegacyNirayana();
+            return false;
+        }
+
+        let html = `
+            <table class="nirayana-cusps-table">
+                <thead>
+                    <tr>
+                        <th>Hs.</th>
+                        <th>Sign</th>
+                        <th>Degree</th>
+                        <th>Nak.</th>
+                        <th>Sub</th>
+                        <th>S.Sub</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+
+        rows.forEach(function (c) {
+            html += `
+                    <tr>
+                        <td>${c.house}</td>
+                        <td>${c.sign}</td>
+                        <td>${c.degree}</td>
+                        <td>${c.nak}</td>
+                        <td>${c.sub}</td>
+                        <td>${c.ssub}</td>
+                    </tr>`;
+        });
+
+        html += `
+                </tbody>
+            </table>`;
+
+        container.innerHTML = html;
+        removeNirayanaModeControls();
+        removeLegacyNirayana();
+        return true;
+    }
+
+    window.renderNirayanaCusps = renderNirayanaCusps;
+
+    function attach() {
+        if (typeof window.renderWorkspace !== "function") {
+            console.warn("Nirayana Bhav: renderWorkspace not available at attachment time.");
+            return;
+        }
+
+        if (window.__sutraNirayanaV40Attached) return;
+        window.__sutraNirayanaV40Attached = true;
+
+        const originalRenderWorkspace = window.renderWorkspace;
+        window.renderWorkspace = function (data) {
+            const result = originalRenderWorkspace.apply(this, arguments);
+            try {
+                renderNirayanaCusps(data || window.workspaceData || {});
+            } catch (error) {
+                console.error("Nirayana Bhav render error:", error);
+            }
+            return result;
+        };
+
+        console.log("Nirayana Cusps V42: canonical KP cusp table attached");
+    }
+
+    attach();
+    document.addEventListener("DOMContentLoaded", attach, { once:true });
+
+    /* Never allow legacy PP/CO mode controls to reappear inside the
+       canonical Nirayana section, even if an older compatibility
+       script injects them after the initial render. */
+    if (window.MutationObserver) {
+        const observer = new MutationObserver(function () {
+            removeNirayanaModeControls();
+        });
+        const startObserver = function () {
+            const root = document.getElementById("nirayanaCuspsSection");
+            if (root) observer.observe(root, {childList:true, subtree:true});
+            removeNirayanaModeControls();
+        };
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", startObserver, {once:true});
+        } else {
+            startObserver();
+        }
+    }
+})();
+</script>
+
+
+<!-- =========================================================
+     FINAL SUTRAJYOTISH WORKSPACE CHECK
+========================================================= -->
+
+<script>
+
+console.group(
+    "SutraJyotish Workspace Final Check"
+);
+
+
+/*===========================================================
+    NORTH CHART
+===========================================================*/
+
+console.group(
+    "North Chart"
+);
+
+console.log(
+    "NorthChart :",
+    typeof window.NorthChart
+);
+
+console.log(
+    "NorthChart.render :",
+    window.NorthChart
+        ? typeof window.NorthChart.render
+        : "NOT AVAILABLE"
+);
+
+console.log(
+    "NorthChartRenderer :",
+    typeof window.NorthChartRenderer
+);
+
+console.log(
+    "NorthHouseRenderer :",
+    typeof window.NorthHouseRenderer
+);
+
+console.groupEnd();
+
+
+/*===========================================================
+    NORTH DEPENDENCIES
+===========================================================*/
+
+console.group(
+    "North Dependencies"
+);
+
+console.log(
+    "NorthGeometry :",
+    typeof window.NorthGeometry
+);
+
+console.log(
+    "NorthTheme :",
+    typeof window.NorthTheme
+);
+
+console.log(
+    "NorthLabels :",
+    typeof window.NorthLabels
+);
+
+console.log(
+    "PlanetSlotEngine :",
+    typeof window.PlanetSlotEngine
+);
+
+console.log(
+    "NorthSlots :",
+    typeof window.NorthSlots
+);
+
+console.log(
+    "NorthLayoutRegistry :",
+    typeof window.NorthLayoutRegistry
+);
+
+console.log(
+    "NorthLayoutStrategy :",
+    typeof window.NorthLayoutStrategy
+);
+
+console.log(
+    "NorthChartDataAdapter :",
+    typeof window.NorthChartDataAdapter
+);
+
+console.groupEnd();
+
+
+/*===========================================================
+    SUTRA GRID
+===========================================================*/
+
+console.group(
+    "Sutra Grid"
+);
+
+console.log(
+    "SutraGridPanel :",
+    typeof window.SutraGridPanel
+);
+
+console.log(
+    "renderSutraGridPanel :",
+    typeof window.renderSutraGridPanel
+);
+
+console.groupEnd();
+
+
+/*===========================================================
+    NUMEROLOGY
+===========================================================*/
+
+console.group(
+    "Numerology"
+);
+
+console.log(
+    "NumerologyPanel :",
+    typeof window.NumerologyPanel
+);
+
+console.log(
+    "NumerologyPanel.render :",
+    window.NumerologyPanel
+        ? typeof window.NumerologyPanel.render
+        : "NOT AVAILABLE"
+);
+
+console.log(
+    "NumerologyPanel.VERSION :",
+    window.NumerologyPanel
+        ? window.NumerologyPanel.VERSION
+        : "NOT AVAILABLE"
+);
+
+console.groupEnd();
+
+
+/*===========================================================
+    WORKSPACE ORCHESTRATOR
+===========================================================*/
+
+console.group(
+    "Workspace"
+);
+
+console.log(
+    "loadWorkspace :",
+    typeof window.loadWorkspace
+);
+
+console.log(
+    "renderWorkspace :",
+    typeof window.renderWorkspace
+);
+
+console.log(
+    "renderCharts :",
+    typeof window.renderCharts
+);
+
+console.log(
+    "renderSutraGrid :",
+    typeof window.renderSutraGrid
+);
+
+console.log(
+    "renderNumerology :",
+    typeof window.renderNumerology
+);
+
+console.groupEnd();
+
+
+/*===========================================================
+    FINAL HEALTH CHECK
+===========================================================*/
+
+const workspaceHealth = {
+
+    northChart :
+        !!window.NorthChart,
+
+    northChartRender :
+        !!window.NorthChart &&
+        typeof window.NorthChart.render ===
+            "function",
+
+    houseRenderer :
+        !!window.NorthHouseRenderer,
+
+    chartRenderer :
+        !!window.NorthChartRenderer,
+
+    chartDataAdapter :
+        typeof window.NorthChartDataAdapter ===
+            "function",
+
+    layoutRegistry :
+        !!window.NorthLayoutRegistry,
+
+    layoutStrategy :
+        !!window.NorthLayoutStrategy,
+
+    geometry :
+        !!window.NorthGeometry,
+
+   slots :
+    !!window.NorthSlots,
+
+    sutraGrid :
+        typeof window.renderSutraGridPanel ===
+            "function",
+
+    numerology :
+        !!window.NumerologyPanel,
+
+    numerologyRender :
+        !!window.NumerologyPanel &&
+        typeof window.NumerologyPanel.render ===
+            "function",
+
+    workspace :
+        typeof window.loadWorkspace ===
+            "function"
+};
+
+console.log(
+    "WORKSPACE HEALTH:",
+    workspaceHealth
+);
+
+const WORKSPACE_READY =
+    Object.values(workspaceHealth).every(Boolean);
+
+console.log(
+    "WORKSPACE READY:",
+    WORKSPACE_READY
+);
+
+if (!WORKSPACE_READY) {
+
+    console.error(
+        "SUTRAJYOTISH WORKSPACE INITIALIZATION FAILED.",
+        workspaceHealth
+    );
+
+}
+else {
+
+    console.log(
+        "✓ SUTRAJYOTISH WORKSPACE INITIALIZATION COMPLETE"
+    );
+
+}
+
+console.groupEnd();
+
+</script>
+
+
+
+
+
+
+<script>
+(function(){
+  "use strict";
+  function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function displayPlanet(r, key, fallback){
+    return esc((r && r[key]) || fallback || "—");
+  }
+  function rulingRows(r, fallback){
+    return '<div class="rp-grid">'+
+      '<div class="rp-label">Ascendant Lord</div><div class="rp-value">'+displayPlanet(r,"asc_lrd",fallback.asc_lrd)+'</div>'+
+      '<div class="rp-label">Moon Sign Lord</div><div class="rp-value">'+displayPlanet(r,"moon_lrd",fallback.moon_sign_lord)+'</div>'+
+      '<div class="rp-label">Moon Star Lord</div><div class="rp-value">'+displayPlanet(r,"moon_stl",fallback.moon_star_lord)+'</div>'+
+      '<div class="rp-label">Day Lord</div><div class="rp-value">'+displayPlanet(r,"day_lord",fallback.day_lord)+'</div>'+
+    '</div>';
+  }
+  window.renderRulingPlanets = function(data){
+    var c=document.getElementById("rulingPlanets"); if(!c) return;
+    data=data || {};
+    var natal=data.natal_ruling_planets || {};
+    var cur=data.current_ruling_planets || {};
+    var curDt=cur.datetime || data.ruling_datetime || data.birth_datetime || "—";
+    c.innerHTML=
+      '<div class="rp-section-title">Natal / Birth Ruling Planets</div>'+
+      rulingRows(natal,{
+        asc_lrd:data.ascendant_lord || data.asc_ruling,
+        moon_sign_lord:data.moon_sign_lord,
+        moon_star_lord:data.moon_star_lord,
+        day_lord:data.day_lord
+      })+
+      '<div class="rp-current-title">Current R/P — '+esc(curDt)+'</div>'+
+      rulingRows(cur,{
+        asc_lrd:data.current_ascendant_lord,
+        moon_sign_lord:data.current_moon_sign_lord,
+        moon_star_lord:data.current_moon_star_lord,
+        day_lord:data.current_day_lord || data.day_lord
+      });
+  };
+})();
+</script>
+<script src="{{ url_for('static', filename='js/natal_report.js') }}"></script>
+<script>
+// Transit Workspace launcher — direct route, no popup dependency.
+window.openTransitWorkspace = function () {
+    window.location.href = "/transit_workspace";
+};
+</script>
+<script id="natal-capture-panel-js">
+(function(){
+  "use strict";
+  const form=document.getElementById("natalCaptureForm");
+  const overlay=document.getElementById("natalDetailOverlay");
+  const place=document.getElementById("capturePlace");
+  const lat=document.getElementById("captureLat");
+  const lon=document.getElementById("captureLon");
+  const status=document.getElementById("capturePlaceStatus");
+  const dob=document.getElementById("captureDob");
+  const picker=document.getElementById("captureDobPicker");
+  const hour=document.getElementById("captureHour");
+  const minute=document.getElementById("captureMinute");
+  const second=document.getElementById("captureSecond");
+  const tob=document.getElementById("captureTob");
+  const tz=document.getElementById("captureTimezone");
+  if(!form || !overlay || !place || !lat || !lon) return;
+
+  let timer=null, controller=null;
+  const $=id=>document.getElementById(id);
+  function openDialog(){ overlay.classList.add("open"); overlay.setAttribute("aria-hidden","false"); setTimeout(()=>$("capturePersonName")?.focus(),30); }
+  function closeDialog(){ overlay.classList.remove("open"); overlay.setAttribute("aria-hidden","true"); }
+  $("openNatalDetailDialog")?.addEventListener("click",openDialog);
+  $("closeNatalDetailDialog")?.addEventListener("click",closeDialog);
+  $("cancelNatalDetail")?.addEventListener("click",closeDialog);
+  overlay.addEventListener("click",e=>{if(e.target===overlay) closeDialog();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape" && overlay.classList.contains("open")) closeDialog();});
+
+  function syncTob(){
+    const h=String(hour.value||"").padStart(2,"0"), m=String(minute.value||"").padStart(2,"0"), s=String(second.value||"00").padStart(2,"0");
+    tob.value=`${h}:${m}:${s}`;
+  }
+  function syncTimeMode(){
+    const selected=document.querySelector('input[name="time_mode"]:checked');
+    const hidden=document.getElementById("captureTimeMode");
+    if(hidden) hidden.value=selected?.value||"standard";
+  }
+  [hour,minute,second].forEach(el=>el?.addEventListener("input",syncTob));
+  document.querySelectorAll('input[name="time_mode"]').forEach(el=>el.addEventListener("change",syncTimeMode));
+  syncTimeMode();
+
+  function normalizeDate(v){
+    const x=String(v||"").trim().replace(/[.\-]/g,"/");
+    const m=x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if(!m) return null;
+    return {d:m[1].padStart(2,"0"),m:m[2].padStart(2,"0"),y:m[3],iso:`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`};
+  }
+  function updateWeekday(){
+    const n=normalizeDate(dob.value); if(!n){$("captureWeekday").textContent="—"; return;}
+    const dt=new Date(`${n.iso}T12:00:00`); if(Number.isNaN(dt.getTime())) return;
+    $("captureWeekday").textContent=dt.toLocaleDateString("en-US",{weekday:"long"});
+    dob.value=`${n.d}/${n.m}/${n.y}`;
+  }
+  dob.addEventListener("blur",updateWeekday); dob.addEventListener("change",updateWeekday);
+  $("openNatalDatePicker")?.addEventListener("click",()=>{picker.showPicker ? picker.showPicker() : picker.click();});
+  picker?.addEventListener("change",()=>{ if(picker.value){const [y,m,d]=picker.value.split("-");dob.value=`${d}/${m}/${y}`;updateWeekday();} });
+
+  function tzLabel(value){
+    const map={"Asia/Kolkata":"Asia/Kolkata · IST · UTC+05:30 · Varanasi Reference","Asia/Dubai":"Asia/Dubai · UTC+04:00","Asia/Singapore":"Asia/Singapore · UTC+08:00","Europe/London":"Europe/London","America/New_York":"America/New_York","America/Los_Angeles":"America/Los_Angeles"};
+    return map[value]||value||"—";
+  }
+  function updateSummary(){
+    const gender=document.querySelector('input[name="gender"]:checked')?.value||"—";
+    $("summaryName").textContent=$("capturePersonName")?.value||"—";
+    $("summaryDob").textContent=dob.value||"—";
+    $("summaryTob").textContent=tob.value||"—";
+    $("summaryPlace").textContent=place.value||"—";
+    $("summaryCoords").textContent=(lat.value&&lon.value)?`${lat.value} / ${lon.value}`:"—";
+    $("summaryTimezone").textContent=tzLabel(tz.value);
+    $("natalDetailSummary")?.setAttribute("data-gender",gender);
+  }
+  $("saveNatalDetail")?.addEventListener("click",()=>{syncTob();updateWeekday();updateSummary();closeDialog();});
+
+  async function lookupPlace(){
+    const value=place.value.trim();
+    if(value.length<2){lat.value="";lon.value="";if(status)status.textContent="";updateSummary();return;}
+    if(controller) controller.abort(); controller=new AbortController();
+    if(status) status.textContent="Finding location…";
+    try{
+      const countryHint=(tz.value||'').startsWith('America/')?'United States':((tz.value||'').startsWith('Europe/')?'Europe':((tz.value||'').startsWith('Asia/')?'Asia':''));
+      const qs=new URLSearchParams({place:value});
+      if(countryHint) qs.set('region_hint',countryHint);
+      const r=await fetch('/natal_geocode?'+qs.toString(),{signal:controller.signal,cache:'no-store'});
+      const d=await r.json(); if(!r.ok||!d.success) throw new Error(d.error||"Place not found");
+
+      // HoraSoft Atlas compatibility: a bare "New Haven" resolves to
+      // New Haven Township, Olmsted County, Minnesota (44°09'N, 92°37'W).
+      // This is intentionally limited to the bare ambiguous name so that
+      // "New Haven, Connecticut" can still be resolved independently.
+      const atlasKey=value.trim().toLowerCase().replace(/\s+/g,' ');
+      if(atlasKey === 'new haven'){
+        d.latitude=44.1500000;
+        d.longitude=-92.6166667;
+        d.timezone='America/Chicago';
+        d.country='United States';
+        d.atlas_match='Horasoft Atlas: New Haven, Minnesota';
+      }
+
+      lat.value=Number(d.latitude).toFixed(7); lon.value=Number(d.longitude).toFixed(7);
+      if(d.timezone){tz.value=d.timezone;$("captureTimezoneDisplay").textContent=tzLabel(d.timezone);}
+      if(d.country) $("captureCountryDisplay").value=String(d.country).toUpperCase().includes("INDIA")?"INDIA":"OTHER";
+      if(status) status.textContent="Location data populated";
+      updateSummary();
+    }catch(e){if(e.name==="AbortError")return;if(status)status.textContent=e.message||"Unable to resolve place";}
+  }
+  $("findNatalPlace")?.addEventListener("click",lookupPlace);
+  place.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(lookupPlace,450);});
+  place.addEventListener("change",lookupPlace);
+  $("captureCountryDisplay")?.addEventListener("change",e=>{ $("captureCountry").value=e.target.value; });
+  tz?.addEventListener("change",()=>{$("captureTimezoneDisplay").textContent=tzLabel(tz.value);updateSummary();});
+
+  form.addEventListener("submit",function(){
+    syncTob(); syncTimeMode(); updateWeekday(); updateSummary();
+    const n=normalizeDate(dob.value); if(n) dob.value=`${n.d}/${n.m}/${n.y}`;
+  });
+
+  async function loadExisting(){
+    try{
+      const r=await fetch('/workspace_data',{cache:'no-store'}); if(!r.ok)return; const d=await r.json();
+      const set=(id,v)=>{const e=$(id);if(e&&v!=null&&String(v)!==''&&String(v)!=='—')e.value=v;};
+      set('capturePersonName',d.person_name||'');
+      const gender=d.gender||''; if(gender) $(gender==='Female'?'captureGenderFemale':'captureGenderMale').checked=true;
+      let bd=d.birth_date||d.dob||''; bd=String(bd).replace(/-/g,'/');
+      if(bd){dob.value=bd;updateWeekday();}
+      const bt=String(d.birth_time||'').split(':'); if(bt.length>=2){hour.value=bt[0];minute.value=bt[1];second.value=bt[2]||'00';syncTob();}
+      const existingPlace=String(d.place||d.birth_place||'').trim();
+      set('capturePlace',existingPlace);
+      // IMPORTANT: never trust saved coordinates when a place name is available.
+      // Older workspace state can contain coordinates belonging to a previous chart
+      // (e.g. New Haven displayed with New Delhi coordinates). Re-resolve the
+      // current place so the displayed location and calculation inputs stay aligned.
+      lat.value='';
+      lon.value='';
+      set('captureTimezone',d.timezone||'Asia/Kolkata');
+      $("captureTimezoneDisplay").textContent=tzLabel(tz.value);
+      updateSummary();
+      if(existingPlace.length>=2){
+        if(status)status.textContent='Refreshing location data…';
+        await lookupPlace();
+      }
+    }catch(e){console.warn('[Natal Capture] workspace data load failed',e);}
+  }
+  loadExisting();
+})();
+</script>
+<script src="/static/js/app/sutra_unified_header.js?v=20261013-UNIFIED-FILE-1"></script>
+
+<script id="sj-natal-aspects-renderer">
+/* SJ_NATAL_ASPECTS_RENDERER_V4
+   Source of truth: each row in natalLagnaHouseTable. Read House and Planet columns,
+   then aspect target house = source house + aspect number - 1 (wrap 12). */
+(function(){
+  "use strict";
+  var RULES={"Sun":[7],"Moon":[7],"Mars":[4,7,10],"Rahu":[5,9],"Ketu":[5,9],
+    "Venus":[7],"Jupiter":[5,7,9],"Saturn":[3,7,10],"Neptune":[7],"Pluto":[7],"Uranus":[7],"Mercury":[7]};
+  var SIGN={"aries":1,"taurus":2,"gemini":3,"cancer":4,"leo":5,"virgo":6,"libra":7,"scorpio":8,"sagittarius":9,"capricorn":10,"aquarius":11,"pisces":12};
+  var PLANET_ALIASES={
+    "sun":"Sun","surya":"Sun","moon":"Moon","chandra":"Moon","mars":"Mars","mangal":"Mars","kuja":"Mars",
+    "mercury":"Mercury","budha":"Mercury","jupiter":"Jupiter","guru":"Jupiter","venus":"Venus","shukra":"Venus",
+    "saturn":"Saturn","shani":"Saturn","rahu":"Rahu","ketu":"Ketu","uranus":"Uranus","neptune":"Neptune","pluto":"Pluto"
+  };
+  function $(id){return document.getElementById(id);}
+  function clean(v){return String(v==null?"":v).replace(/\s+/g," ").trim();}
+  function status(v){var e=$("sjNatalAspectStatus");if(e)e.textContent=v||"";}
+  function canonicalPlanet(raw){
+    var s=clean(raw);
+    if(!s)return "";
+    // Split comma/semicolon/newline lists, but strip common retrograde/degree decorations.
+    s=s.replace(/\([^)]*\)/g," ").replace(/\b(retrograde|retro|direct|r)\b/ig," ");
+    var pieces=s.split(/[,;\n|]+/);
+    var found=[];
+    pieces.forEach(function(piece){
+      var token=clean(piece).replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,"");
+      var key=token.toLowerCase();
+      if(PLANET_ALIASES[key] && found.indexOf(PLANET_ALIASES[key])<0)found.push(PLANET_ALIASES[key]);
+      else {
+        // Handle cell values like "Sun 12°", "Jupiter (R)" or multiple names separated by spaces.
+        var words=token.split(/\s+/);
+        words.forEach(function(w){var c=PLANET_ALIASES[w.toLowerCase()];if(c&&found.indexOf(c)<0)found.push(c);});
+      }
+    });
+    return found;
+  }
+  function houseNumber(text){
+    var s=clean(text).toLowerCase();
+    var m=s.match(/(?:house|bhava|cusp)?\s*#?\s*(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/);
+    if(m)return Number(m[1]);
+    // Some tables use sign names in the house cell; accept only explicit house-number forms.
+    return 0;
+  }
+  function parseLagnaTable(){
+    var table=$("natalLagnaHouseTable");
+    if(!table)return {map:{},entries:0,reason:"natalLagnaHouseTable element not found."};
+    var rows=Array.from(table.querySelectorAll("tr"));
+    var map={},entries=0, houseCol=-1, planetCol=-1, signCol=-1;
+    // Detect column positions from table headings when present.
+    var headers=Array.from(table.querySelectorAll("thead th")).map(function(th){return clean(th.textContent).toLowerCase();});
+    headers.forEach(function(h,i){
+      if(/house|bhava|cusp/.test(h))houseCol=i;
+      if(/planet|occupant/.test(h))planetCol=i;
+      if(/sign|rasi|rashi/.test(h))signCol=i;
+    });
+    rows.forEach(function(row){
+      if(row.querySelector("th"))return;
+      var cells=Array.from(row.querySelectorAll("td"));
+      if(!cells.length)return;
+      var values=cells.map(function(td){return clean(td.textContent);});
+      var h=houseCol>=0?houseNumber(values[houseCol]||""):0;
+      // Typical table layout is House | Sign | Planet; infer from row if headings are absent.
+      if(!h) {
+        for(var i=0;i<values.length;i++){var candidate=houseNumber(values[i]);if(candidate){h=candidate;if(houseCol<0)houseCol=i;break;}}
+      }
+      if(!h || h<1 || h>12)return;
+      var pIndex=planetCol;
+      if(pIndex<0 || pIndex>=values.length) {
+        // Prefer the explicit third column in House / Sign / Planet tables.
+        if(values.length>=3)pIndex=2;
+        else pIndex=values.length-1;
+      }
+      var names=canonicalPlanet(values[pIndex]||"");
+      // If inferred planet column was actually the house/sign column, scan remaining cells for known planet names.
+      if(!names.length){
+        values.forEach(function(value,i){if(i===houseCol||i===signCol)return;canonicalPlanet(value).forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+      }
+      if(!map[h])map[h]=[];
+      names.forEach(function(name){if(!map[h].includes(name)){map[h].push(name);entries++;}});
+    });
+    return {map:map,entries:entries,reason:"Read "+rows.length+" table rows."};
+  }
+  function render(){
+    var table=$("sjNatalAspectTable");if(!table)return;
+    var body=table.querySelector("tbody");if(!body)return;
+    var parsed=parseLagnaTable(),map=parsed.map;
+    body.textContent="";
+    var total=Object.keys(map).reduce(function(n,h){return n+(map[h]||[]).length;},0);
+    function message(msg){var tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent=msg;tr.appendChild(td);body.appendChild(tr);}
+    if(!total){
+      message("No planets could be read from the Planet column of the Natal Lagna table.");
+      status(parsed.reason+" Expected rows with House | Sign | Planet; verify the table's rendered columns.");
+      return;
+    }
+    var planetHouse={};
+    Object.keys(map).forEach(function(h){map[h].forEach(function(p){planetHouse[p]=Number(h);});});
+    var count=0;
+    Object.keys(RULES).forEach(function(planet){
+      var sourceHouse=planetHouse[planet];if(!sourceHouse)return;
+      var targets=[];
+      RULES[planet].forEach(function(aspectNo){
+        // As requested: source house + aspect number - 1; wrap to 1..12.
+        var targetHouse=((sourceHouse+aspectNo-2)%12)+1;
+        (map[targetHouse]||[]).forEach(function(name){if(!targets.includes(name))targets.push(name);});
+      });
+      var tr=document.createElement("tr");
+      [planet,RULES[planet].map(function(n){return n+"th";}).join(", "),targets.length?targets.join(", "):"—"].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+      body.appendChild(tr);count++;
+    });
+    if(!count)message("Planet column was read, but none of the planet names matched the aspect rules.");
+    status("Read "+total+" planet/house entries from natalLagnaHouseTable. Ascendant house = 1.");
+  }
+  function init(){
+    render();
+    var source=$("natalLagnaHouseTable");
+    if(source&&window.MutationObserver)new MutationObserver(render).observe(source,{childList:true,subtree:true,characterData:true});
+    [250,700,1400,2500,4000].forEach(function(ms){setTimeout(render,ms);});
+    window.addEventListener("focus",render);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
+
+<script id="natal-optional-tools-controller-v1">
+(function(){
+  "use strict";
+  function setup(){
+    var aspectPanel=document.getElementById('sjNatalAspectPanel');
+    var rulingPanel=document.getElementById('natalRulingTools');
+    var rulingNav=document.querySelector('.workspace-navigation-row .rp-navigator-panel');
+    var timePanel=document.getElementById('timeToolPanel');
+    var planetPositionsPanel=document.getElementById('natalPlanetPositionsPanel');
+    var nirayanaCuspsPanel=document.getElementById('nirayanaCuspsSection');
+    function toggle(buttonId, panels, openText, closeText){
+      var button=document.getElementById(buttonId); if(!button)return;
+      button.addEventListener('click',function(){
+        var open=button.getAttribute('aria-expanded')!=='true';
+        panels.filter(Boolean).forEach(function(panel){
+          panel.classList.toggle('natal-tool-open',open);
+          panel.setAttribute('aria-hidden',open?'false':'true');
+        });
+        button.setAttribute('aria-expanded',open?'true':'false');
+        button.textContent=open?closeText:openText;
+        if(open&&panels[0]){
+          window.setTimeout(function(){panels[0].scrollIntoView({behavior:'smooth',block:'nearest'});},30);
+        }
+      });
+    }
+    toggle('toggleNatalAspects',[aspectPanel],'View Planet Aspects ↗','Hide Planet Aspects ↑');
+    toggle('toggleNatalRuling',[rulingPanel,rulingNav],'Ruling Planets ↗','Hide Ruling Planets ↑');
+    toggle('toggleNatalTimeTool',[timePanel],'Time Tool Navigator ↗','Hide Time Tool Navigator ↑');
+    toggle('toggleNatalPlanetPositions',[planetPositionsPanel],'Planetary Positions ↗','Hide Planetary Positions ↑');
+    toggle('toggleNatalNirayanaCusps',[nirayanaCuspsPanel],'Nirayana Cusps Table ↗','Hide Nirayana Cusps Table ↑');
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
+
+
+<!-- SutraJyotish Help / Study Material + Gemstone Remedies extension.
+     UI-only additions; existing chart engines and renderers are untouched. -->
+<script src="{{ url_for('static', filename='js/sutra_help_v4.js') }}?v=20261105-NATAL-CHART-BASICS-RAPHAEL-PLACIDUS-V48"></script>
+<script src="{{ url_for('static', filename='js/sutra_gemstone_remedies.js') }}?v=20261018-MANTRA-REMEDIES-MERGED-V1"></script>
+
+<script src="{{ url_for('static', filename='js/app/natal_chart_library_v2.js') }}?v=20261123-NATAL-LIBRARY-RESTORE-FIX-V3"></script>
+
+<!-- Natal-only: hide the shared File dropdown injected by sutra_unified_header.js.
+     Match the visible word independently of leading menu icons and trailing arrows. -->
+<style id="sj-natal-hide-shared-file-menu">
+  .sj-natal-file-menu-hidden { display: none !important; visibility: hidden !important; }
+</style>
+<script id="sj-natal-hide-shared-file-menu-js">
+(function () {
+  'use strict';
+  function hideRedundantFileMenu() {
+    var roots = [document.querySelector('.top-toolbar'), document.querySelector('header'), document.body].filter(Boolean);
+    roots.forEach(function (root) {
+      root.querySelectorAll('button, a, [role="button"], [aria-haspopup="menu"], [aria-haspopup="true"]').forEach(function (el) {
+        var label = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+        // The shared header renders an icon + “File” + a dropdown arrow.
+        // Match the short control by its word, not by the first character.
+        if (label.length <= 32 && /\bfile\b/i.test(label)) {
+          el.classList.add('sj-natal-file-menu-hidden');
+          el.setAttribute('aria-hidden', 'true');
+          el.setAttribute('tabindex', '-1');
+        }
+      });
+    });
+  }
+  hideRedundantFileMenu();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideRedundantFileMenu);
+  if (window.MutationObserver) {
+    var observer = new MutationObserver(hideRedundantFileMenu);
+    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  }
+  window.addEventListener('load', hideRedundantFileMenu);
+})();
+</script>
+
+</body>
+</html>

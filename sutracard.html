@@ -1,0 +1,1934 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SutraJyotish Oracle Final</title>
+
+<style>
+body{
+font-family:Georgia,serif;
+background:#0e0a17;
+color:#e6d7a8;
+margin:0;
+display:flex;
+flex-wrap:wrap;
+align-items:stretch;
+}
+
+#left{flex:3;padding:20px;}
+#right{flex:2;border-left:1px solid #3a2c4f;padding:20px;background:#120d1f;}
+
+h1{text-align:center;color:#d6b56c}
+
+#consultation{text-align:center;margin:20px 0;}
+
+input{
+background:#0c0814;
+color:#e6d7a8;
+border:1px solid #6b5b3e;
+padding:6px;
+width:65%;
+}
+
+#spread{
+display:grid;
+grid-template-columns:repeat(auto-fill,110px);
+gap:12px;
+justify-content:center;
+min-height:200px;
+margin-top:30px;
+}
+
+.card{
+width:110px;
+height:150px;
+border-radius:8px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+font-size:14px;
+font-weight:bold;
+border:2px solid #222;
+text-align:center;
+}
+
+.zodiac{
+background:#2d1b69;
+border-color:#9d8cff;
+}
+
+.planet{
+background:#6b1b1b;
+border-color:#ff8c8c;
+}
+
+.house{
+background:#1d4d34;
+border-color:#7cffb0;
+}
+
+.element{
+margin-top:6px;
+padding:3px 8px;
+border-radius:4px;
+font-size:12px;
+}
+
+.fire{background:#ff5722}
+.water{background:#2196f3}
+.air{background:#9e9e9e}
+.earth{background:#795548}
+
+button{
+background:#1c1430;
+color:#d6b56c;
+border:1px solid #6b5b3e;
+padding:8px 12px;
+margin:6px;
+cursor:pointer;
+}
+
+textarea{
+width:100%;
+height:170px;
+background:#0c0814;
+color:#d6b56c;
+border:1px solid #6b5b3e;
+margin-bottom:10px;
+padding:8px;
+}
+
+#elementPanel{
+display:none;
+margin-top:15px;
+padding:10px;
+border:1px solid #6b5b3e;
+background:#0c0814;
+}
+
+
+/* ---------- CLEAN TOP BAR ---------- */
+.top-bar{
+display:flex;
+flex:0 0 100%;
+width:100%;
+box-sizing:border-box;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:10px 18px;
+padding:12px 20px;
+background:#0b0812;
+border-bottom:1px solid #2d2140;
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.brand{
+font-size:22px;
+font-weight:bold;
+color:#d6b56c;
+letter-spacing:1px;
+}
+
+.top-buttons{
+display:flex;
+gap:10px;
+align-items:center;
+justify-content:flex-end;
+flex-wrap:wrap;
+}
+
+.top-btn{
+background:#171022;
+color:#d6b56c;
+border:1px solid #4a385f;
+padding:8px 14px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+font-size:14px;
+}
+
+.top-btn:hover{
+background:#241735;
+}
+
+/* ---------- CLEAN CANVAS ---------- */
+#left{
+background:#0e0a17;
+min-height:100vh;
+}
+
+#consultation{
+background:#151020;
+padding:18px;
+border-radius:10px;
+border:1px solid #2f2442;
+}
+
+#spread{
+margin-top:20px;
+padding:10px;
+border-radius:10px;
+background:#120d1f;
+border:1px solid #2f2442;
+}
+
+#right{
+background:#120d1f;
+}
+
+
+/* ---------- SUTRACARD VIEWPORT-FIT SESSION LAYOUT ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(340px, 0.95fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.top-bar {
+  grid-column: 1 / -1;
+  min-width: 0;
+  position: relative;
+  flex-wrap: nowrap;
+  padding: 9px 18px;
+}
+
+.brand {
+  flex: 0 0 auto;
+}
+
+.top-buttons {
+  min-width: 0;
+  gap: 6px;
+}
+
+.top-btn {
+  white-space: nowrap;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+#left, #right {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#left {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.3vw, 18px);
+  overflow: hidden;
+}
+
+#left h1 {
+  flex: 0 0 auto;
+  margin: 4px 0 10px;
+  font-size: clamp(20px, 2vw, 27px);
+}
+
+#consultation {
+  flex: 0 0 auto;
+  margin: 8px 0 10px;
+  padding: 10px 12px;
+}
+
+#consultation input {
+  max-width: 620px;
+}
+
+#consultation br {
+  line-height: 1.1;
+}
+
+#left h3 {
+  flex: 0 0 auto;
+  margin: 8px 0 4px;
+}
+
+#spread {
+  flex: 1 1 0;
+  min-height: 180px;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 10px;
+  margin: 4px 0 8px;
+  padding: 10px;
+  scrollbar-gutter: stable;
+}
+
+.card {
+  width: 100%;
+  min-width: 0;
+  height: clamp(104px, 16vh, 150px);
+  padding: 6px;
+  font-size: clamp(12px, 1vw, 14px);
+  overflow-wrap: anywhere;
+}
+
+.element {
+  max-width: 100%;
+  font-size: clamp(10px, 0.85vw, 12px);
+}
+
+#left > button {
+  flex: 0 0 auto;
+  margin: 3px 4px;
+  padding: 7px 9px;
+}
+
+#elementPanel {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+  margin: 6px 0;
+}
+
+#right {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-left: 1px solid #3a3850;
+  padding: clamp(10px, 1.3vw, 18px);
+  overflow: hidden;
+  position: relative;
+}
+
+#right h3 {
+  flex: 0 0 auto;
+  margin: 5px 0 2px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 3px 0;
+}
+
+#right textarea {
+  display: block;
+  flex: 1 1 0;
+  min-height: 130px;
+  height: auto;
+  resize: vertical;
+  overflow: auto;
+  margin: 0 0 5px;
+  padding: 10px;
+  font: 13px/1.5 Georgia, serif;
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+  }
+
+  .top-buttons {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  #left, #right {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  #left {
+    min-height: 68vh;
+  }
+
+  #spread {
+    flex: 0 0 auto;
+    min-height: 240px;
+    max-height: 62vh;
+    grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+  }
+
+  .card {
+    height: clamp(105px, 27vw, 140px);
+  }
+
+  #right {
+    border-left: 0;
+    border-top: 1px solid #3a2c4f;
+  }
+
+  #right textarea {
+    min-height: 180px;
+    flex: 0 0 auto;
+    resize: vertical;
+  }
+}
+
+@media (max-height: 650px) and (min-width: 761px) {
+  #consultation {
+    padding: 7px 10px;
+    margin: 4px 0 6px;
+  }
+
+  #consultation br {
+    display: none;
+  }
+
+  #left h1 {
+    font-size: 20px;
+    margin: 2px 0 5px;
+  }
+
+  #spread {
+    min-height: 100px;
+  }
+
+  .card {
+    height: clamp(88px, 15vh, 112px);
+  }
+}
+
+
+/* ---------- PERSISTENT CONSULTATION WORKSPACE ---------- */
+body.sj-theme #right {
+  min-width: 0;
+  min-height: 0;
+  background: #edf1f7;
+  border-left: 1px solid #d2dbea;
+}
+body.sj-theme #right textarea {
+  background: #fff;
+  color: #17243b;
+  border: 1px solid #c7d2e3;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 2px rgba(20,35,60,.04);
+}
+body.sj-theme #right h3 {
+  color: #946300;
+}
+body.sj-theme #spread {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  align-items: start;
+  justify-items: stretch;
+}
+body.sj-theme #spread .card {
+  width: 100%;
+  min-height: 118px;
+  height: auto;
+  aspect-ratio: 0.76 / 1;
+  padding: 8px 6px;
+  border-radius: 10px;
+  line-height: 1.25;
+  box-shadow: 0 2px 7px rgba(20,35,60,.10);
+}
+body.sj-theme #spread .card .element {
+  margin-top: 8px;
+  white-space: normal;
+  line-height: 1.2;
+}
+@media (max-width: 760px) {
+  body.sj-theme #right {
+    overflow: visible;
+  }
+  body.sj-theme #right textarea {
+    min-height: 190px;
+  }
+}
+
+</style>
+    <link rel="stylesheet" href="/static/css/sutrajyotish-theme.css">
+
+<style id="sj-light-theme-sutracard">
+
+/* SutraCard: light reading canvas; preserve semantic card categories. */
+body.sj-theme { background:#edf1f7; color:#17243b; }
+body.sj-theme .top-bar { position:relative; background:linear-gradient(110deg,#081a38,#183965); }
+body.sj-theme .brand { color:#f0c96a; }
+body.sj-theme .top-btn { color:#f3e7c8; background:#183965; border-color:#c18a1b; }
+body.sj-theme #left, body.sj-theme #right { background:#edf1f7; color:#17243b; }
+body.sj-theme #consultation, body.sj-theme #spread, body.sj-theme #elementPanel {
+  background:#fff; border:1px solid #d5dce7; border-radius:10px;
+}
+body.sj-theme input, body.sj-theme textarea { background:#fff; color:#17243b; border:1px solid #b8c3d2; border-radius:7px; font:16px "Segoe UI",Arial,sans-serif; }
+body.sj-theme textarea { min-height:150px; }
+body.sj-theme h1, body.sj-theme h3 { color:#8a5d0c; }
+body.sj-theme .card { box-shadow:0 2px 8px rgba(20,37,63,.09); border-width:1px; }
+body.sj-theme .zodiac { color:#17243b; background:#e8eefd; border-color:#aabce4; }
+body.sj-theme .planet { color:#5b2020; background:#fff0ee; border-color:#e6b2ad; }
+body.sj-theme .house { color:#174b32; background:#eaf6ee; border-color:#a9d7b7; }
+body.sj-theme button { color:#fff; background:#0b2148; border:1px solid #c18a1b; border-radius:7px; }
+
+
+/* Event selector follows the Natal workspace event list and shared palette. */
+body.sj-theme .sutra-card-step-label {
+  color:#17365f;
+  font:700 14px/1.3 "Segoe UI",Arial,sans-serif;
+  margin:2px 0 7px;
+}
+body.sj-theme .sutra-card-event-row {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  margin:10px 0 12px;
+}
+body.sj-theme .sutra-card-event-row label {
+  color:#17365f;
+  font:700 13px/1.3 "Segoe UI",Arial,sans-serif;
+}
+body.sj-theme .sutra-card-event-select {
+  width:min(100%,520px);
+  min-height:36px;
+  padding:6px 10px;
+  color:#17243b;
+  background:#fffdf4;
+  border:1px solid #b9943e;
+  border-radius:7px;
+  font:14px "Segoe UI",Arial,sans-serif;
+}
+body.sj-theme .sutra-card-event-select:focus-visible {
+  outline:2px solid #b9943e;
+  outline-offset:2px;
+}
+body.sj-theme .sutra-card-event-help {
+  color:#596579;
+  font:12px/1.35 "Segoe UI",Arial,sans-serif;
+}
+body.sj-theme #spread .card.sutra-event-positive-house {
+  background:#d9f3df!important;color:#08752c!important;border:2px solid #65bf7c!important;
+  box-shadow:inset 0 0 0 1px rgba(8,117,44,.12),0 2px 8px rgba(20,37,63,.09);
+}
+body.sj-theme #spread .card.sutra-event-negative-house {
+  background:#fde0e0!important;color:#b5121b!important;border:2px solid #e48b8b!important;
+  box-shadow:inset 0 0 0 1px rgba(181,18,27,.08),0 2px 8px rgba(20,37,63,.09);
+}
+body.sj-theme #spread .card.sutra-event-blue-house {
+  background:#dcecff!important;color:#174ea6!important;border:2px solid #8bb6ed!important;
+}
+body.sj-theme #spread .card.sutra-event-pink-house {
+  background:#f8d7f0!important;color:#9c176f!important;border:2px solid #e9a8cc!important;
+}
+body.sj-theme #spread .sutra-card-event-legend {
+  display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;
+  margin:3px 0 5px;color:#42516a;font:11px/1.3 "Segoe UI",Arial,sans-serif;
+}
+body.sj-theme .sutra-card-event-legend span {display:inline-flex;align-items:center;gap:4px;}
+body.sj-theme .sutra-card-event-legend i {
+  width:10px;height:10px;display:inline-block;border-radius:2px;border:1px solid #9aa6b7;
+}
+body.sj-theme .sutra-card-event-legend .positive {background:#d9f3df;border-color:#65bf7c;}
+body.sj-theme .sutra-card-event-legend .negative {background:#fde0e0;border-color:#e48b8b;}
+body.sj-theme .sutra-card-event-legend .blue {background:#dcecff;border-color:#8bb6ed;}
+body.sj-theme .sutra-card-event-legend .pink {background:#f8d7f0;border-color:#e9a8cc;}
+
+
+/* Permanent compact Element Balance panel — updates as House cards are pulled. */
+body.sj-theme #elementPanel.sutra-element-balance {
+  display:block !important;
+  flex:0 0 auto;
+  max-height:none !important;
+  overflow:visible !important;
+  margin:5px 0 8px;
+  padding:8px 10px;
+  width:100%;
+  box-sizing:border-box;
+  background:#fffdf6;
+  border:1px solid #d7c58f;
+  border-radius:9px;
+  color:#17243b;
+}
+.sutra-element-heading {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 7px;color:#17365f;font:700 13px/1.2 "Segoe UI",Arial,sans-serif;
+}
+.sutra-element-subtitle {color:#68758a;font:11px/1.2 "Segoe UI",Arial,sans-serif;font-weight:400;}
+.sutra-element-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+}
+.sutra-element-item {
+  min-width:0;padding:5px 7px;border:1px solid #e0e5ed;border-radius:7px;
+  background:#fff;text-align:left;
+}
+.sutra-element-item-top {
+  display:flex;align-items:center;justify-content:space-between;gap:3px;
+  color:#34445c;font:600 11px/1.2 "Segoe UI",Arial,sans-serif;
+}
+.sutra-element-count {color:#142b4d;font:700 15px/1.1 "Segoe UI",Arial,sans-serif;}
+.sutra-element-track {height:4px;margin-top:5px;border-radius:4px;background:#edf0f4;overflow:hidden;}
+.sutra-element-fill {height:100%;width:0;border-radius:4px;transition:width .18s ease;}
+.sutra-element-fire .sutra-element-fill {background:#e8753d;}
+.sutra-element-water .sutra-element-fill {background:#4598d5;}
+.sutra-element-air .sutra-element-fill {background:#98a4b4;}
+.sutra-element-earth .sutra-element-fill {background:#7b9c55;}
+@media(max-width:760px) {
+  body.sj-theme #elementPanel.sutra-element-balance {margin:8px 0;padding:9px;}
+  .sutra-element-grid {gap:5px;}
+  .sutra-element-item {padding:5px;}
+  .sutra-element-item-top {font-size:10px;}
+}
+
+</style>
+
+
+
+
+<style id="sutra-card-visible-workspace-v2">
+/* SutraCard: every pulled card stays rendered in a clear, scrollable workspace. */
+@media (min-width: 761px) {
+  html, body {
+    width:100%;
+    height:100%;
+    min-height:0;
+    overflow:hidden !important;
+  }
+  body.sj-theme {
+    display:grid !important;
+    grid-template-columns:minmax(0, 1.7fr) minmax(330px, 1fr) !important;
+    grid-template-rows:64px minmax(0, 1fr) !important;
+    align-items:stretch;
+  }
+  body.sj-theme > .top-bar {
+    grid-column:1 / -1;
+    grid-row:1;
+    min-width:0;
+    min-height:0;
+    height:64px;
+    overflow:hidden;
+  }
+  body.sj-theme > #left {
+    grid-column:1;
+    grid-row:2;
+    display:flex !important;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    height:100%;
+    overflow:hidden !important;
+    padding:10px 14px;
+  }
+  body.sj-theme > #right {
+    grid-column:2;
+    grid-row:2;
+    display:flex !important;
+    flex-direction:column;
+    min-width:0;
+    min-height:0;
+    height:100%;
+    overflow:hidden !important;
+    padding:10px 14px;
+    gap:6px;
+    border-left:1px solid #d2dbea;
+  }
+  body.sj-theme #consultation {
+    flex:0 0 auto;
+    margin:3px 0 6px;
+    padding:8px 10px;
+  }
+  body.sj-theme #consultation h1 {
+    margin:2px 0 6px;
+    font-size:clamp(18px, 1.5vw, 23px);
+  }
+  body.sj-theme .sutra-card-step-label { margin:3px 0 5px; }
+  body.sj-theme .sutra-card-event-row { margin:7px 0 8px; }
+  body.sj-theme #left h3 {
+    flex:0 0 auto;
+    margin:5px 0 3px;
+  }
+  body.sj-theme .sutra-card-event-legend {
+    flex:0 0 auto;
+    margin:3px 0 5px;
+  }
+  body.sj-theme #elementPanel {
+    flex:0 0 auto;
+    margin:4px 0 6px;
+  }
+  body.sj-theme #spread {
+    flex:1 1 0 !important;
+    min-height:120px !important;
+    height:auto !important;
+    max-height:none !important;
+    width:100%;
+    box-sizing:border-box;
+    display:grid !important;
+    grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)) !important;
+    grid-auto-flow:row;
+    grid-auto-rows:minmax(132px, auto) !important;
+    align-content:start !important;
+    justify-content:stretch;
+    gap:10px !important;
+    margin:4px 0 7px;
+    padding:10px;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    scrollbar-gutter:stable;
+    overscroll-behavior:contain;
+  }
+  body.sj-theme #spread .card {
+    display:flex !important;
+    visibility:visible !important;
+    position:relative;
+    width:100% !important;
+    min-width:0;
+    min-height:132px !important;
+    height:auto !important;
+    max-height:none !important;
+    aspect-ratio:0.76 / 1;
+    margin:0 !important;
+    padding:9px 6px !important;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
+    white-space:normal;
+    font-size:13px !important;
+    line-height:1.25;
+    border-radius:10px;
+  }
+  body.sj-theme #spread .card .element {
+    margin-top:8px;
+    font-size:11px;
+    line-height:1.2;
+  }
+  body.sj-theme #left > button {
+    flex:0 0 auto;
+    margin:3px 4px;
+  }
+  body.sj-theme #right h3 {
+    flex:0 0 auto;
+    margin:4px 0;
+    position:static;
+  }
+  body.sj-theme #right textarea {
+    display:block;
+    flex:1 1 0;
+    min-height:110px !important;
+    height:auto;
+    width:100%;
+    box-sizing:border-box;
+    overflow:auto !important;
+    resize:vertical;
+    margin:0 0 5px;
+    padding:10px;
+    font-size:13px;
+    line-height:1.4;
+  }
+}
+@media (max-width:760px) {
+  html, body {
+    width:100%;
+    height:auto;
+    min-height:100%;
+    overflow:auto !important;
+  }
+  body.sj-theme {
+    display:flex !important;
+    flex-direction:column;
+    overflow:visible !important;
+  }
+  body.sj-theme > #left,
+  body.sj-theme > #right {
+    display:flex !important;
+    flex-direction:column;
+    width:100%;
+    height:auto;
+    min-height:0;
+    overflow:visible !important;
+    box-sizing:border-box;
+  }
+  body.sj-theme #spread {
+    display:grid !important;
+    grid-template-columns:repeat(auto-fill, minmax(82px, 1fr)) !important;
+    grid-auto-rows:minmax(112px, auto) !important;
+    grid-auto-flow:row;
+    min-height:180px !important;
+    max-height:65vh !important;
+    height:auto !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    align-content:start !important;
+    gap:8px !important;
+  }
+  body.sj-theme #spread .card {
+    display:flex !important;
+    visibility:visible !important;
+    width:100% !important;
+    min-height:112px !important;
+    height:auto !important;
+    aspect-ratio:0.76 / 1;
+    margin:0 !important;
+    padding:8px 5px !important;
+    font-size:12px !important;
+  }
+  body.sj-theme #right textarea {
+    flex:0 0 auto;
+    min-height:190px !important;
+    overflow:auto !important;
+    resize:vertical;
+  }
+}
+</style>
+
+
+<style id="sutra-card-natural-full-card-workspace-v3">
+/*
+  FINAL LAYOUT: natural page scrolling, no clipped card viewport.
+  The card collection grows with every pull; all card types stay in the DOM/grid.
+*/
+html, body {
+  width:100% !important;
+  height:auto !important;
+  min-height:100% !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+body.sj-theme {
+  display:grid !important;
+  grid-template-columns:minmax(0, 1.65fr) minmax(340px, 0.95fr) !important;
+  grid-template-rows:auto auto !important;
+  align-items:start !important;
+  min-height:100vh !important;
+  height:auto !important;
+  overflow:visible !important;
+}
+body.sj-theme > .top-bar {
+  grid-column:1 / -1 !important;
+  grid-row:1 !important;
+  position:sticky !important;
+  top:0 !important;
+  z-index:50 !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:64px !important;
+}
+body.sj-theme > #left {
+  grid-column:1 !important;
+  grid-row:2 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-self:start !important;
+  width:100% !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  padding:12px 14px 22px !important;
+  box-sizing:border-box !important;
+}
+body.sj-theme > #right {
+  grid-column:2 !important;
+  grid-row:2 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-self:start !important;
+  width:100% !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  position:sticky !important;
+  top:76px !important;
+  box-sizing:border-box !important;
+  padding:14px !important;
+  gap:8px !important;
+  border-left:1px solid #d2dbea !important;
+}
+body.sj-theme #consultation {
+  flex:0 0 auto !important;
+  margin:4px 0 12px !important;
+}
+body.sj-theme #left > h3 {
+  flex:0 0 auto !important;
+  margin:7px 0 5px !important;
+}
+body.sj-theme .sutra-card-event-legend,
+body.sj-theme #elementPanel {
+  flex:0 0 auto !important;
+  overflow:visible !important;
+}
+body.sj-theme #spread {
+  display:grid !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:160px !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)) !important;
+  grid-auto-flow:row !important;
+  grid-auto-rows:minmax(154px, auto) !important;
+  align-content:start !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:12px !important;
+  padding:12px !important;
+  margin:8px 0 12px !important;
+  overflow:visible !important;
+  box-sizing:border-box !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  border:1px solid #d4deeb !important;
+}
+body.sj-theme #spread .card {
+  display:flex !important;
+  visibility:visible !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:154px !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:0.76 / 1 !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  padding:10px 7px !important;
+  border-radius:11px !important;
+  overflow-wrap:anywhere !important;
+  white-space:normal !important;
+  line-height:1.25 !important;
+  font-size:14px !important;
+  box-shadow:0 2px 7px rgba(20,35,60,.10) !important;
+}
+body.sj-theme #spread .card .element {
+  margin-top:10px !important;
+  font-size:12px !important;
+  line-height:1.2 !important;
+}
+body.sj-theme #right h3 {
+  position:static !important;
+  flex:0 0 auto !important;
+  margin:5px 0 !important;
+}
+body.sj-theme #right textarea {
+  display:block !important;
+  flex:0 0 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:260px !important;
+  min-height:180px !important;
+  max-height:none !important;
+  overflow:auto !important;
+  resize:vertical !important;
+  box-sizing:border-box !important;
+  margin:0 0 10px !important;
+  padding:12px !important;
+  background:#fff !important;
+  color:#17243b !important;
+  border:1px solid #c7d2e3 !important;
+  border-radius:10px !important;
+  font:14px/1.5 Georgia,serif !important;
+}
+body.sj-theme #right #interpretation {
+  height:360px !important;
+  min-height:240px !important;
+}
+@media (max-width:900px) {
+  body.sj-theme {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+  body.sj-theme > .top-bar {
+    position:relative !important;
+    width:100% !important;
+  }
+  body.sj-theme > #left,
+  body.sj-theme > #right {
+    position:static !important;
+    width:100% !important;
+    height:auto !important;
+    overflow:visible !important;
+    border-left:0 !important;
+  }
+  body.sj-theme #spread {
+    grid-template-columns:repeat(auto-fill, minmax(94px, 1fr)) !important;
+    grid-auto-rows:minmax(132px, auto) !important;
+    min-height:150px !important;
+  }
+  body.sj-theme #spread .card {
+    min-height:132px !important;
+  }
+  body.sj-theme #right textarea,
+  body.sj-theme #right #interpretation {
+    height:240px !important;
+  }
+}
+</style>
+
+
+
+
+
+<style id="sutra-card-max-workspace-v4">
+/* Hide the Detected Events panel and give the card workspace its space. */
+html, body {
+  width:100% !important;
+  height:auto !important;
+  min-height:100% !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+body.sj-theme {
+  display:grid !important;
+  grid-template-columns:minmax(0, 3.8fr) minmax(250px, 1fr) !important;
+  grid-template-rows:auto auto !important;
+  align-items:start !important;
+  height:auto !important;
+  min-height:100vh !important;
+  overflow:visible !important;
+}
+body.sj-theme > .top-bar {
+  grid-column:1 / -1 !important;
+  grid-row:1 !important;
+  position:sticky !important;
+  top:0 !important;
+  z-index:60 !important;
+  width:100% !important;
+}
+body.sj-theme > #left {
+  grid-column:1 !important;
+  grid-row:2 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  width:100% !important;
+  height:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  padding:12px 16px 24px !important;
+  box-sizing:border-box !important;
+}
+body.sj-theme > #right {
+  grid-column:2 !important;
+  grid-row:2 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  position:sticky !important;
+  top:78px !important;
+  width:100% !important;
+  height:calc(100vh - 90px) !important;
+  min-width:0 !important;
+  min-height:300px !important;
+  overflow:auto !important;
+  box-sizing:border-box !important;
+  padding:12px !important;
+  gap:8px !important;
+  border-left:1px solid #d2dbea !important;
+}
+body.sj-theme #right h3:first-of-type {
+  display:none !important;
+}
+body.sj-theme #right #events {
+  display:none !important;
+}
+body.sj-theme #right h3 {
+  flex:0 0 auto !important;
+  margin:4px 0 !important;
+  position:static !important;
+}
+body.sj-theme #right #interpretation {
+  display:block !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-height:260px !important;
+  height:calc(100vh - 170px) !important;
+  max-height:none !important;
+  resize:vertical !important;
+  overflow:auto !important;
+  box-sizing:border-box !important;
+  background:#fff !important;
+  color:#17243b !important;
+  border:1px solid #c7d2e3 !important;
+  border-radius:10px !important;
+  padding:12px !important;
+}
+/* Keep the complete Step 3 controls pinned in the viewport. */
+body.sj-theme #consultation {
+  overflow:visible !important;
+}
+body.sj-theme #sutraCardPullControls {
+  position:sticky !important;
+  top:72px !important;
+  z-index:50 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  gap:8px !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  padding:11px 14px !important;
+  margin:8px 0 12px !important;
+  background:#fff !important;
+  border:1px solid #d4deeb !important;
+  border-top:3px solid #c18a1b !important;
+  border-radius:11px !important;
+  box-shadow:0 4px 14px rgba(18,39,72,.14) !important;
+}
+body.sj-theme #sutraCardPullControls .sutra-card-step-label {
+  display:block !important;
+  margin:0 !important;
+  color:#17365f !important;
+  font-size:16px !important;
+  font-weight:800 !important;
+}
+body.sj-theme #sutraCardPullControls .sutra-card-pull-buttons {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  justify-content:center !important;
+  gap:12px !important;
+  width:100% !important;
+}
+body.sj-theme #sutraCardPullControls button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:150px !important;
+  min-height:44px !important;
+  margin:0 !important;
+  padding:10px 20px !important;
+  white-space:nowrap !important;
+}
+/* Full-width card spread: complete cards, all types, no internal clipping. */
+body.sj-theme #spread {
+  display:grid !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:210px !important;
+  max-height:none !important;
+  flex:0 0 auto !important;
+  grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)) !important;
+  grid-auto-flow:row !important;
+  grid-auto-rows:minmax(165px, auto) !important;
+  align-content:start !important;
+  align-items:stretch !important;
+  justify-content:stretch !important;
+  gap:12px !important;
+  margin:8px 0 14px !important;
+  padding:12px !important;
+  overflow:visible !important;
+  box-sizing:border-box !important;
+  background:#fff !important;
+  border:1px solid #d4deeb !important;
+  border-radius:12px !important;
+}
+body.sj-theme #spread .card {
+  display:flex !important;
+  visibility:visible !important;
+  position:relative !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:165px !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:.76 / 1 !important;
+  margin:0 !important;
+  padding:11px 8px !important;
+  box-sizing:border-box !important;
+  border-radius:11px !important;
+  overflow-wrap:anywhere !important;
+  white-space:normal !important;
+  line-height:1.3 !important;
+  font-size:14px !important;
+  box-shadow:0 2px 8px rgba(20,35,60,.10) !important;
+}
+body.sj-theme #spread .card .element {
+  margin-top:10px !important;
+  font-size:12px !important;
+  line-height:1.2 !important;
+}
+@media (max-width:1000px) {
+  body.sj-theme {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+  body.sj-theme > #left,
+  body.sj-theme > #right {
+    position:static !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible !important;
+    border-left:0 !important;
+  }
+  body.sj-theme #right #interpretation {
+    height:260px !important;
+  }
+  body.sj-theme #spread {
+    grid-template-columns:repeat(auto-fill, minmax(100px, 1fr)) !important;
+    grid-auto-rows:minmax(145px, auto) !important;
+  }
+  body.sj-theme #spread .card {
+    min-height:145px !important;
+  }
+}
+@media (max-width:520px) {
+  body.sj-theme #sutraCardPullControls .sutra-card-pull-buttons {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:6px !important;
+  }
+  body.sj-theme #sutraCardPullControls button {
+    min-width:0 !important;
+    width:100% !important;
+    padding:8px 4px !important;
+    font-size:12px !important;
+  }
+}
+</style>
+
+
+<style id="sutra-card-fixed-pull-dock-v5">
+/* Persistent card-pull dock: fixed to the viewport, independent of page scrolling. */
+:root { --sj-pull-dock-height: 94px; }
+
+body.sj-theme #sutraCardPullControls {
+  position:fixed !important;
+  left:12px !important;
+  bottom:12px !important;
+  top:auto !important;
+  z-index:9999 !important;
+  width:calc((100vw - 36px) * 0.79) !important;
+  max-width:none !important;
+  min-height:var(--sj-pull-dock-height) !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  box-sizing:border-box !important;
+  padding:12px 16px !important;
+  margin:0 !important;
+  background:rgba(255,255,255,.98) !important;
+  border:1px solid #c18a1b !important;
+  border-radius:12px !important;
+  box-shadow:0 5px 22px rgba(12,30,58,.24) !important;
+}
+body.sj-theme #sutraCardPullControls .sutra-card-step-label {
+  flex:0 0 auto !important;
+  margin:0 !important;
+  color:#17365f !important;
+  font-size:16px !important;
+  font-weight:800 !important;
+  white-space:nowrap !important;
+}
+body.sj-theme #sutraCardPullControls .sutra-card-pull-buttons {
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-wrap:nowrap !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  gap:9px !important;
+  width:auto !important;
+}
+body.sj-theme #sutraCardPullControls button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  min-height:44px !important;
+  margin:0 !important;
+  padding:9px 12px !important;
+  white-space:nowrap !important;
+  font-size:14px !important;
+}
+body.sj-theme #left {
+  padding-bottom:calc(var(--sj-pull-dock-height) + 34px) !important;
+}
+body.sj-theme #spread {
+  overflow:visible !important;
+  height:auto !important;
+  max-height:none !important;
+  grid-auto-flow:row !important;
+  align-content:start !important;
+}
+body.sj-theme #spread .card {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+
+/* The report stays in the same page/workspace; no separate popup/window. */
+@media (max-width:1000px) {
+  body.sj-theme #sutraCardPullControls {
+    left:8px !important;
+    right:8px !important;
+    bottom:8px !important;
+    width:auto !important;
+    min-height:82px !important;
+    padding:9px 10px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    gap:6px !important;
+  }
+  body.sj-theme #sutraCardPullControls .sutra-card-step-label {
+    font-size:14px !important;
+  }
+  body.sj-theme #sutraCardPullControls .sutra-card-pull-buttons {
+    width:100% !important;
+    justify-content:center !important;
+    gap:7px !important;
+  }
+  body.sj-theme #sutraCardPullControls button {
+    min-height:40px !important;
+    font-size:12px !important;
+    padding:7px 5px !important;
+  }
+  body.sj-theme #left {
+    padding-bottom:120px !important;
+  }
+}
+@media (max-width:420px) {
+  body.sj-theme #sutraCardPullControls .sutra-card-pull-buttons {
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+  body.sj-theme #sutraCardPullControls button {
+    white-space:normal !important;
+  }
+}
+</style>
+
+
+
+<style id="sutra-card-save-button-v1">
+body.sj-theme .sutra-card-workspace-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:8px 0 16px;
+}
+body.sj-theme .sutra-card-workspace-actions button{
+  min-height:40px;
+  padding:9px 15px;
+  margin:0;
+  font:700 13px "Segoe UI",Arial,sans-serif;
+}
+body.sj-theme #saveSutraCardBtn{
+  background:#173d70;
+  color:#fff;
+  border:1px solid #c18a1b;
+  box-shadow:0 2px 6px rgba(18,39,72,.12);
+}
+body.sj-theme #saveSutraCardBtn:hover{
+  background:#24558f;
+}
+body.sj-theme #saveSutraCardBtn:disabled{
+  opacity:.65;
+  cursor:wait;
+}
+body.sj-theme #sutraCardSaveStatus{
+  color:#315b39;
+  font:12px/1.4 "Segoe UI",Arial,sans-serif;
+}
+@media(max-width:520px){
+  body.sj-theme .sutra-card-workspace-actions button{
+    flex:1 1 100%;
+  }
+}
+</style>
+\n
+<style id="sutra-card-open-library-style">
+#sutraSavedLibrary{display:none;position:fixed;inset:0;z-index:100000;background:rgba(8,18,35,.62);align-items:center;justify-content:center;padding:18px}
+#sutraSavedLibrary .library-panel{width:min(850px,96vw);max-height:86vh;overflow:auto;background:#fffdf7;border:1px solid #d7bd7a;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#sutraSavedLibrary .library-head{position:sticky;top:0;background:#fffdf7;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #eadfc6;z-index:1}
+#sutraSavedLibrary h2{margin:0;color:#172b4d;font-size:20px}
+#sutraSavedLibrary .library-body{padding:14px 20px}
+#sutraSavedLibrary .library-row{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #eee5d3}
+#sutraSavedLibrary .library-info{flex:1;min-width:0}
+#sutraSavedLibrary .library-title{font-weight:800;color:#172b4d}
+#sutraSavedLibrary .library-meta{font-size:12px;color:#776b56;margin-top:4px}
+#sutraSavedLibrary button{border:1px solid #c9ad6b;background:#fff8e8;color:#5c461b;border-radius:7px;padding:8px 12px;font-weight:700;cursor:pointer}
+#sutraSavedLibrary button:disabled{opacity:.55;cursor:wait}
+#sutraSavedLibrary .library-close{font-size:22px;border:0;background:transparent}
+#sutraSavedLibrary .library-empty{padding:28px 8px;text-align:center;color:#786b55}
+@media(max-width:600px){ #sutraSavedLibrary .library-row{align-items:flex-start;flex-direction:column}#sutraSavedLibrary .library-row button{width:100%}}
+</style>
+
+</head>
+
+
+<body class="sj-theme" data-workspace="sutracard">
+
+<div class="top-bar">
+
+<div class="brand">
+SutraJyotish
+</div>
+
+<div class="top-buttons">
+
+<a href="/sutracard">
+<button class="top-btn">
+Sutra Card
+</button>
+</a>
+
+<a href="/numerology">
+<button class="top-btn">
+Numero Chart
+</button>
+</a>
+
+<button
+class="top-btn"
+onclick="window.print()"
+>
+🖨 Print
+</button>
+
+<button
+class="top-btn"
+onclick="window.location.href='/'"
+>
+← Back to Landing Page
+</button>
+
+</div>
+</div>
+
+
+<div id="left">
+
+<h1>SutraJyotish Consultation</h1>
+
+<div id="consultation">
+
+<div class="sutra-card-step-label">Step 1 – Ask Question</div>
+<input id="question" placeholder="Enter client question">
+
+<div class="sutra-card-event-row">
+  <label for="sutraCardEventList">Step 2 – Select Event</label>
+  <select id="sutraCardEventList" class="sutra-card-event-select" aria-label="Select event for Sutra Card">
+    <option value="normal" selected>Normal — No Color Coding</option>
+          <option value="child_birth">Child Birth</option>
+          <option value="marriage">Marriage</option>
+          <option value="education">Education</option>
+          <option value="vehicle_purchase">Vehicle Purchase</option>
+          <option value="health">Health</option>
+          <option value="dowry_legacy">Dowry Legacy</option>
+          <option value="divorce">Divorce</option>
+          <option value="love">Love</option>
+          <option value="abortion">Abortion</option>
+          <option value="property_purchase">Property Purchase</option>
+          <option value="vehicle_snatch">Vehicle Snatch</option>
+          <option value="vehicle_theft">Vehicle Theft</option>
+          <option value="litigation">Litigation</option>
+          <option value="bail">Bail</option>
+          <option value="win_in_litigation">Win in Litigation</option>
+          <option value="arrest">Arrest</option>
+          <option value="underground">Underground</option>
+          <option value="career">Career</option>
+          <option value="job_change">Job Change</option>
+          <option value="transfer">Transfer</option>
+          <option value="transfer_back">Transfer back</option>
+          <option value="travel">Travel</option>
+          <option value="cold_nature">Cold Nature</option>
+          <option value="aggression">Aggression</option>
+          <option value="depression">Depression</option>
+          <option value="loving_and_caring">Loving and Caring</option>
+          <option value="award">Award</option>
+          <option value="prize">Prize</option>
+          <option value="property_sale">Property Sale</option>
+          <option value="political_custody">Political Custody</option>
+  </select>
+  <div class="sutra-card-event-help">After selecting an event, pull the cards. Matching house cards will be highlighted automatically.</div>
+</div>
+
+<div class="sutra-card-pull-controls" id="sutraCardPullControls" aria-label="Step 3 card pulling controls">
+  <div class="sutra-card-step-label">Step 3 – Pull Cards</div>
+  <div class="sutra-card-pull-buttons">
+    <button type="button" onclick="pullZodiac()">Pull Zodiac</button>
+    <button type="button" onclick="pullPlanet()">Pull Planet</button>
+    <button type="button" onclick="pullHouse()">Pull House</button>
+  </div>
+</div>
+
+</div>
+
+<h3>Consultation Spread</h3>
+<div class="sutra-card-event-legend" aria-label="Event house highlight legend">
+  <span><i class="positive"></i> Positive houses</span>
+  <span><i class="negative"></i> Negative houses</span>
+  <span><i class="blue"></i> Supporting houses</span>
+  <span><i class="pink"></i> Special / duplicate houses</span>
+</div>
+<section id="elementPanel" class="sutra-element-balance" aria-live="polite" aria-label="Element balance"></section>
+<div id="spread"></div>
+
+<div class="sutra-card-workspace-actions" aria-label="Consultation actions">
+  <button type="button" onclick="analyze()">Detect Events</button>
+  <button type="button" onclick="saveSutraCardConsultation()" id="saveSutraCardBtn">💾 Save Consultation</button>
+  <button type="button" onclick="openSavedSutraCardConsultations()" id="openSutraCardBtn">📂 Open Saved</button>
+  <button type="button" onclick="refreshDeck()">Refresh Consultation</button>
+  <span id="sutraCardSaveStatus" role="status" aria-live="polite"></span>
+</div>
+
+</div>
+
+<div id="right">
+
+<textarea id="events" aria-hidden="true" tabindex="-1" style="display:none!important"></textarea>
+
+<h3>Consultation Report (Editable)</h3>
+<textarea id="interpretation"></textarea>
+
+</div>
+
+<div id="sutraSavedLibrary" role="dialog" aria-modal="true" aria-labelledby="sutraSavedLibraryTitle" onclick="if(event.target===this)closeSavedSutraCardLibrary()">
+  <div class="library-panel"><div class="library-head"><h2 id="sutraSavedLibraryTitle">Saved SutraCard Consultations</h2><button type="button" class="library-close" onclick="closeSavedSutraCardLibrary()" aria-label="Close">×</button></div><div class="library-body" id="sutraSavedLibraryList"><div class="library-empty">Saved consultations will appear here.</div></div></div>
+</div>
+
+<script>
+
+function refreshModule(name){
+
+if(name==="sutracard"){
+window.location.href="/sutracard";
+}
+else if(name==="numero"){
+window.location.href="/numerology";
+}
+else{
+window.location.href="/";
+}
+
+}
+
+
+const zodiacBase=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"]
+const planetBase=["Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"]
+const elements=["Earth","Air","Water","Fire"]
+
+let zodiacDeck=[]
+let planetDeck=[]
+let houseDeck=[]
+let pulled=[]
+let activePlanet=null
+
+const rules=[
+{houses:[2,7,11],planets:["Venus"],event:"Marriage"},
+{houses:[2,6,10,11],planets:["Saturn","Mercury"],event:"Job / Employment"},
+{houses:[3,9,12],planets:[],event:"Foreign Travel"},
+{houses:[1,6,8],planets:["Mars","Ketu"],event:"Surgery"},
+{houses:[4,11,12],planets:["Mars","Saturn"],event:"Property Purchase"}
+]
+
+function shuffle(a){
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1))
+let t=a[i];a[i]=a[j];a[j]=t
+}
+}
+
+function initDeck(){
+
+zodiacDeck=[...zodiacBase]
+planetDeck=[...planetBase]
+houseDeck=[]
+
+for(let h=1;h<=12;h++){
+elements.forEach(el=>{
+houseDeck.push({house:h,element:el})
+})
+}
+
+shuffle(zodiacDeck)
+shuffle(planetDeck)
+shuffle(houseDeck)
+
+pulled=[]
+activePlanet=null
+spread.innerHTML=""
+events.value=""
+interpretation.value=""
+renderElementBalance()
+if(typeof window.applySutraCardEventHighlighting==="function"){
+  window.applySutraCardEventHighlighting();
+}
+}
+
+function createCard(text,cls,element){
+
+let d=document.createElement("div")
+d.className="card "+cls
+d.style.display="flex";
+d.style.visibility="visible";
+d.setAttribute("aria-label", cls+" card: "+text);
+if(cls==="house"){
+  let houseMatch=String(text).match(/^H(1[0-2]|[1-9])$/);
+  if(houseMatch) d.dataset.house=houseMatch[1];
+}
+
+if(element){
+
+let emoji=""
+if(element=="Fire") emoji="🔥"
+if(element=="Water") emoji="🌊"
+if(element=="Air") emoji="🌬"
+if(element=="Earth") emoji="🌍"
+
+let elClass=element.toLowerCase()
+
+d.innerHTML=text+"<div class='element "+elClass+"'>"+emoji+" "+element+"</div>"
+
+}else{
+
+d.innerText=text
+
+}
+
+spread.appendChild(d)
+
+}
+
+function pullZodiac(){
+
+if(zodiacDeck.length===0){alert("All zodiac used");return}
+
+let card=zodiacDeck.pop()
+createCard(card,"zodiac")
+
+pulled.push({type:"zodiac",value:card})
+
+}
+
+function pullPlanet(){
+
+if(planetDeck.length===0){alert("All planets used");return}
+
+let card=planetDeck.pop()
+createCard(card,"planet")
+
+activePlanet=card
+pulled.push({type:"planet",value:card})
+
+}
+
+function pullHouse(){
+
+if(houseDeck.length===0){alert("All house cards used");return}
+
+let card=houseDeck.pop()
+
+createCard("H"+card.house,"house",card.element)
+
+pulled.push({type:"house",value:card.house,element:card.element,planet:activePlanet})
+renderElementBalance()
+if(typeof window.applySutraCardEventHighlighting==="function"){
+  window.applySutraCardEventHighlighting();
+}
+
+}
+
+function analyze(){
+
+let houses=pulled.filter(x=>x.type=="house").map(x=>x.value)
+let planetsSel=pulled.filter(x=>x.type=="planet").map(x=>x.value)
+
+let results=[]
+
+rules.forEach(r=>{
+
+let houseMatch=r.houses.every(h=>houses.includes(h))
+
+if(houseMatch){
+
+let planetSupport=r.planets.filter(p=>planetsSel.includes(p))
+
+if(planetSupport.length>0){
+results.push(r.event+" (supported by "+planetSupport.join(", ")+")")
+}else{
+results.push(r.event+" (house combination only)")
+}
+
+}
+
+})
+
+if(results.length===0)results.push("No major rule detected")
+
+events.value=results.join("\n")
+
+// Group each house card under the most recently selected planet.
+let planetOrder=[]
+let significators={}
+pulled.forEach(card=>{
+  if(card.type==="planet"){
+    if(!significators[card.value]){
+      planetOrder.push(card.value)
+      significators[card.value]=[]
+    }
+  }else if(card.type==="house" && card.planet){
+    if(!significators[card.planet]){
+      planetOrder.push(card.planet)
+      significators[card.planet]=[]
+    }
+    // Preserve duplicate house numbers: every pulled card is retained.
+    significators[card.planet].push(card.value)
+  }
+})
+
+let significatorLines=planetOrder.map(planet =>
+  planet+" - "+(significators[planet] || []).join(", ")
+)
+let unassignedHouses=pulled
+  .filter(card=>card.type==="house" && !card.planet)
+  .map(card=>card.value)
+
+interpretation.value=
+"Question: "+question.value+"\n"+
+"Selected Event: "+(document.getElementById("sutraCardEventList")?.selectedOptions[0]?.textContent || "Normal — No Color Coding")+"\n\n"+
+"Planet - Significator Houses:\n"+
+(significatorLines.length ? significatorLines.join("\n") : "No planet significators recorded")+
+(unassignedHouses.length ? "\n\nUnassigned Houses: "+unassignedHouses.join(", ") : "")+
+"\n\nEvents detected using SutraJyotish rule engine.\n"+
+"You may edit this report before sharing with the client."
+
+}
+
+function renderElementBalance(){
+
+let counts={Fire:0,Water:0,Air:0,Earth:0}
+pulled.forEach(c=>{
+  if(Object.prototype.hasOwnProperty.call(counts,c.element)) counts[c.element]++
+})
+let total=counts.Fire+counts.Water+counts.Air+counts.Earth
+let items=[
+  {name:"Fire",emoji:"🔥",cls:"fire"},
+  {name:"Water",emoji:"🌊",cls:"water"},
+  {name:"Air",emoji:"🌬",cls:"air"},
+  {name:"Earth",emoji:"🌍",cls:"earth"}
+]
+elementPanel.innerHTML=
+  "<div class='sutra-element-heading'><span>Element Balance</span>"+
+  "<span class='sutra-element-subtitle'>"+total+" house cards pulled</span></div>"+
+  "<div class='sutra-element-grid'>"+
+  items.map(item=>{
+    let count=counts[item.name]
+    let percent=total ? Math.round(count/total*100) : 0
+    return "<div class='sutra-element-item sutra-element-"+item.cls+"'>"+
+      "<div class='sutra-element-item-top'><span>"+item.emoji+" "+item.name+"</span>"+
+      "<span class='sutra-element-count'>"+count+"</span></div>"+
+      "<div class='sutra-element-track'><div class='sutra-element-fill' style='width:"+percent+"%'></div></div>"+
+      "</div>"
+  }).join("")+
+  "</div>"
+elementPanel.style.display="block"
+}
+
+function toggleElements(){
+  // Backward-compatible manual action; the panel is now always visible.
+  renderElementBalance()
+}
+
+function refreshDeck(){
+initDeck()
+}
+
+
+
+// Saved SutraCard consultation browser (uses the shared chart-library API).
+async function openSavedSutraCardConsultations(){
+  const modal=document.getElementById('sutraSavedLibrary');
+  const list=document.getElementById('sutraSavedLibraryList');
+  modal.style.display='flex';
+  list.innerHTML='<div class="library-empty">Loading saved consultations…</div>';
+  try{
+    const response=await fetch('/api/charts?workspace=sutracard',{credentials:'same-origin'});
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||('Unable to load list (HTTP '+response.status+')'));
+    const records=Array.isArray(data.charts)?data.charts:[];
+    if(!records.length){list.innerHTML='<div class="library-empty">No saved SutraCard consultations found.</div>';return;}
+    list.innerHTML=records.map((item)=>{
+      const title=escapeSutraLibraryText(item.title||'SutraCard Consultation');
+      const client=escapeSutraLibraryText(item.client_name||'No client name');
+      const date=escapeSutraLibraryText(item.updated_at||item.created_at||'');
+      const id=escapeSutraLibraryText(item.id);
+      return '<div class="library-row"><div class="library-info"><div class="library-title">'+title+'</div><div class="library-meta">'+client+(date?' · '+date:'')+'</div></div><button type="button" data-sutra-open="'+id+'">Open Consultation</button></div>';
+    }).join('');
+    list.querySelectorAll('[data-sutra-open]').forEach(btn=>btn.addEventListener('click',()=>loadSavedSutraCardConsultation(btn.dataset.sutraOpen,btn)));
+  }catch(error){console.error('SutraCard library error:',error);list.innerHTML='<div class="library-empty">'+escapeSutraLibraryText(error.message||'Unable to load saved consultations.')+'</div>';}
+}
+function escapeSutraLibraryText(value){return String(value??'').replace(/[&<>\"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));}
+async function loadSavedSutraCardConsultation(id,button){
+  if(button)button.disabled=true;
+  try{
+    const response=await fetch('/api/charts/'+encodeURIComponent(id)+'?workspace=sutracard',{credentials:'same-origin'});
+    const result=await response.json();
+    if(!response.ok||!result.success||!result.chart)throw new Error(result.error||'Could not open the selected consultation.');
+    let payload=result.chart.payload||{};
+    if(payload.payload&&typeof payload.payload==='object')payload=payload.payload;
+    const set=(elementId,value)=>{const el=document.getElementById(elementId);if(el)el.value=value??'';};
+    set('question',payload.question);set('events',payload.events);set('interpretation',payload.interpretation);
+    const eventSelect=document.getElementById('sutraCardEventList');
+    if(eventSelect){eventSelect.value=payload.selected_event||'normal';}
+    if(Array.isArray(payload.pulled)){
+      pulled=payload.pulled.slice();window.pulled=pulled;activePlanet=payload.active_planet||null;
+      const spread=document.getElementById('spread');spread.innerHTML='';
+      pulled.forEach(item=>{
+        if(item.type==='house')createCard('H'+item.value,'house',item.element);
+        else createCard(String(item.value??''),item.type||'');
+      });
+    }
+    if(payload.remaining_decks){
+      if(Array.isArray(payload.remaining_decks.zodiac))zodiacDeck=payload.remaining_decks.zodiac.slice();
+      if(Array.isArray(payload.remaining_decks.planet))planetDeck=payload.remaining_decks.planet.slice();
+      if(Array.isArray(payload.remaining_decks.house))houseDeck=payload.remaining_decks.house.slice();
+    }
+    renderElementBalance();
+    if(typeof window.applySutraCardEventHighlighting==='function')window.applySutraCardEventHighlighting();
+    document.getElementById('sutraSavedLibrary').style.display='none';
+    const status=document.getElementById('sutraCardSaveStatus');if(status)status.textContent='Opened: '+(result.chart.title||'Saved consultation');
+  }catch(error){console.error('SutraCard open error:',error);alert(error.message||'Unable to open consultation.');if(button)button.disabled=false;}
+}
+function closeSavedSutraCardLibrary(){document.getElementById('sutraSavedLibrary').style.display='none';}
+
+async function saveSutraCardConsultation(){
+  const button=document.getElementById("saveSutraCardBtn");
+  const status=document.getElementById("sutraCardSaveStatus");
+  if(button && button.disabled) return;
+
+  const defaultTitle="SutraCard Consultation";
+  const titleInput=window.prompt("Enter a name for this SutraCard consultation:",defaultTitle);
+  if(titleInput===null) return;
+  const title=titleInput.trim() || defaultTitle;
+
+  const clientInput=window.prompt("Client name (optional):","");
+  if(clientInput===null) return;
+
+  const payload={
+    title:title,
+    question:document.getElementById("question")?.value || "",
+    selected_event:document.getElementById("sutraCardEventList")?.value || "normal",
+    selected_event_label:document.getElementById("sutraCardEventList")?.selectedOptions?.[0]?.textContent || "Normal",
+    pulled:Array.isArray(window.pulled) ? window.pulled : pulled,
+    active_planet:activePlanet,
+    remaining_decks:{
+      zodiac:Array.isArray(zodiacDeck) ? zodiacDeck : [],
+      planet:Array.isArray(planetDeck) ? planetDeck : [],
+      house:Array.isArray(houseDeck) ? houseDeck : []
+    },
+    events:document.getElementById("events")?.value || "",
+    interpretation:document.getElementById("interpretation")?.value || "",
+    saved_at:new Date().toISOString()
+  };
+
+  if(button){button.disabled=true;button.textContent="Saving…";}
+  if(status) status.textContent="Saving consultation…";
+
+  try{
+    const response=await fetch("/api/charts/save",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        workspace:"sutracard",
+        payload:{
+          ...payload,
+          client_name:clientInput.trim()
+        }
+      })
+    });
+
+    let result={};
+    try{result=await response.json();}catch(_e){}
+    if(!response.ok || !result.success){
+      throw new Error(result.error || ("Save failed (HTTP "+response.status+")"));
+    }
+
+    if(status) status.textContent="Saved successfully — "+title;
+    if(result.id) window.lastSavedSutraCardId=result.id;
+  }catch(error){
+    console.error("SutraCard save failed:",error);
+    if(status) status.textContent="Save failed: "+(error.message || "Please try again");
+    window.alert("Unable to save this SutraCard consultation.\n\n"+(error.message || "Please try again."));
+  }finally{
+    if(button){button.disabled=false;button.textContent="💾 Save Consultation";}
+  }
+}
+
+initDeck()
+renderElementBalance()
+
+</script>
+
+
+
+<!-- Use the same shared Natal event definitions; SutraCard applies them to pulled house cards. -->
+<script src="{{ url_for('static', filename='js/shared/event_house_highlighting.js') }}?v=20261202-SUTRACARD-NATAL-EVENTS-V1"></script>
+<script id="sutra-card-event-house-highlighting">
+(function(){
+  "use strict";
+  const select = document.getElementById("sutraCardEventList");
+  const spread = document.getElementById("spread");
+  if(!select || !spread) return;
+
+  const shared = window.SutraEventHouseHighlighting;
+  const eventRules = shared && shared.defaults && shared.defaults.rules
+    ? shared.defaults.rules : {};
+
+  function classifyHouse(house, rule, occurrence){
+    if(!rule) return "";
+    if(rule.pinkDuplicateHouse === house && occurrence >= 2) return "sutra-event-pink-house";
+    if((rule.pink || []).includes(house)) return "sutra-event-pink-house";
+    if((rule.positive || []).includes(house)) return "sutra-event-positive-house";
+    if((rule.negative || []).includes(house)) return "sutra-event-negative-house";
+    if((rule.blue || []).includes(house)) return "sutra-event-blue-house";
+    return "";
+  }
+
+  function applySutraCardEventHighlighting(){
+    const rule = eventRules[select.value] || null;
+    const occurrence = {};
+    spread.querySelectorAll(".card.house").forEach(card => {
+      card.classList.remove(
+        "sutra-event-positive-house",
+        "sutra-event-negative-house",
+        "sutra-event-blue-house",
+        "sutra-event-pink-house"
+      );
+      const house = Number(card.dataset.house || (card.textContent.match(/H\s*(1[0-2]|[1-9])/i) || [])[1]);
+      if(!Number.isInteger(house) || house < 1 || house > 12 || !rule) return;
+      occurrence[house] = (occurrence[house] || 0) + 1;
+      const className = classifyHouse(house, rule, occurrence[house]);
+      if(className) card.classList.add(className);
+    });
+  }
+
+  window.applySutraCardEventHighlighting = applySutraCardEventHighlighting;
+  select.addEventListener("change", applySutraCardEventHighlighting);
+  applySutraCardEventHighlighting();
+})();
+</script>
+
+
+
+</body>
+</html>

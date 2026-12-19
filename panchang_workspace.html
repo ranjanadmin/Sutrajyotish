@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SutraJyotish | Panchang Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SUTRAJYOTISH PREMIUM LIGHT THEME — PANCHANG
+   Visual-only update. Panchang API and JavaScript are unchanged.
+============================================================ */
+:root{
+  --sj-navy-950:#081a38;--sj-navy-900:#102744;--sj-navy-800:#183965;
+  --sj-gold-700:#8a5d0c;--sj-gold-600:#a87512;--sj-gold-500:#b58a32;
+  --sj-gold-300:#e4c77c;--sj-page:#f5f3ed;--sj-panel:#fff;
+  --sj-panel-soft:#f8f9fc;--sj-border:#d9e0e9;--sj-border-strong:#c7d2e1;
+  --sj-text:#243247;--sj-muted:#64748b;--sj-success:#21834a;
+  --sj-shadow:0 8px 24px rgba(20,37,63,.08);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--sj-page);color-scheme:light}
+body{margin:0;min-height:100vh;background:var(--sj-page);color:var(--sj-text);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+.top{min-height:82px;padding:12px clamp(18px,3vw,42px);border-bottom:2px solid var(--sj-gold-500);background:linear-gradient(110deg,#102744 0%,#18375c 58%,#102744 100%);display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:0 3px 14px rgba(16,39,68,.14)}
+.brand{font:600 clamp(21px,2.2vw,30px)/1.2 Georgia,"Times New Roman",serif;color:#e2bd68;letter-spacing:1.5px}
+.top a{color:#fff;text-decoration:none;font:600 12px "Segoe UI",Arial,sans-serif;letter-spacing:.5px;border:1px solid rgba(228,199,124,.65);padding:10px 15px;border-radius:7px;white-space:nowrap;transition:.18s ease}
+.top a:hover{background:rgba(228,199,124,.14);border-color:#e4c77c;color:#ffe7a8}
+.wrap{width:min(100%,1600px);margin:0 auto;padding:clamp(18px,2.5vw,34px)}
+.heading{font:700 19px/1.3 "Segoe UI",Arial,sans-serif;color:var(--sj-navy-900);letter-spacing:.7px;margin:0 0 8px}
+.sub{color:var(--sj-muted);margin:0 0 22px;font-size:15px;line-height:1.55}
+.panel{background:var(--sj-panel);border:1px solid var(--sj-border);border-radius:13px;padding:clamp(16px,2vw,24px);margin-bottom:20px;box-shadow:var(--sj-shadow)}
+.formgrid{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:16px;align-items:end}
+.modebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px;padding:12px 14px;background:#f8f9fc;border:1px solid var(--sj-border);border-radius:9px}
+.modebar label,.field label{color:var(--sj-navy-800);font:700 12px "Segoe UI",Arial,sans-serif;letter-spacing:.35px}
+.modebar select{background:#fff;color:var(--sj-text);border:1px solid var(--sj-border-strong);padding:10px 12px;border-radius:7px;min-height:42px}
+.modebar .sub{margin:0;color:var(--sj-muted);font-size:13px}
+.hidden{display:none!important}
+.field{min-width:0}
+.field label{display:block;margin-bottom:7px}
+.field input,.field select{width:100%;min-height:44px;background:#fff;border:1px solid var(--sj-border-strong);border-radius:7px;padding:10px 12px;color:var(--sj-text);font:15px "Segoe UI",Arial,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:#8a96a8}
+.field input:focus,.field select:focus,.modebar select:focus{border-color:var(--sj-gold-500);box-shadow:0 0 0 3px rgba(181,138,50,.15)}
+.btn{border:1px solid var(--sj-gold-600);border-radius:7px;padding:11px 17px;background:linear-gradient(120deg,#a87512,#d1a94f);color:#fff;font:700 12px "Segoe UI",Arial,sans-serif;letter-spacing:.35px;cursor:pointer;min-height:42px;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:focus-visible,.top a:focus-visible{outline:3px solid rgba(193,138,27,.45);outline-offset:2px}
+.btn.secondary{background:#fff;color:var(--sj-navy-800);border:1px solid var(--sj-border-strong)}
+.btn.secondary:hover{background:#f8f9fc;border-color:var(--sj-gold-500);color:var(--sj-gold-700)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.status{color:var(--sj-muted);font-size:14px;margin-top:12px;min-height:22px;padding:0 2px}
+.tablewrap{overflow:auto;border:1px solid var(--sj-border);border-radius:9px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:1150px;background:#fff;font-size:14px;color:var(--sj-text)}
+th{background:#18375c;color:#f5dfaa;font:700 11px "Segoe UI",Arial,sans-serif;letter-spacing:.35px;text-transform:uppercase;padding:13px 10px;border:1px solid #294766;white-space:nowrap;position:sticky;top:0;z-index:1}
+td{padding:11px 10px;text-align:center;border:1px solid #e4e9f0;white-space:nowrap}
+tbody tr:nth-child(even){background:#f5f7fa}
+tbody tr:hover{background:#fff9eb}
+.empty{text-align:center!important;color:var(--sj-muted);padding:45px!important;font-size:15px}
+.meta{display:flex;gap:10px 18px;flex-wrap:wrap;color:var(--sj-muted);font-size:13px;line-height:1.5;margin-top:12px}
+.meta span{padding:5px 9px;background:#f8f9fc;border:1px solid #e5eaf1;border-radius:6px}
+#panchangSummary{margin:0 0 12px;color:var(--sj-navy-800);font-weight:600}
+@media(max-width:1100px){.formgrid{grid-template-columns:repeat(3,minmax(140px,1fr))}}
+@media(max-width:760px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px}.top{padding:15px 17px}.brand{font-size:21px}.panel{padding:16px}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.top a{align-self:flex-start}.actions .btn{flex:1 1 100%}.modebar{align-items:stretch;flex-direction:column}.modebar select{width:100%}}
+@media print{body{background:#fff}.top{background:#fff;color:#000;border-bottom:2px solid #b58a32;box-shadow:none}.brand{color:#102744}.top a,.actions,.modebar,.field{display:none!important}.wrap{max-width:none;padding:0}.panel{box-shadow:none;break-inside:avoid}.panel:first-child{display:none}table{min-width:0;font-size:9px}th,td{padding:5px 3px;color:#111;background:#fff;border:1px solid #bbb}.tablewrap{overflow:visible}}
+</style></head>
+<body class="sj-theme">
+<header class="top"><div class="brand">SUTRAJYOTISH · PANCHANG</div><a href="/">← PLATFORM HOME</a></header>
+<main class="wrap">
+<h1 class="heading">PANCHANG WORKSPACE</h1><p class="sub">Location-based daily Panchang using Swiss Ephemeris · Independent from Natal, Horary and Transit workspaces</p>
+<section class="panel">
+<form id="panchangForm">
+<div class="modebar"><label for="pMode">DATE SELECTION</label><select id="pMode" name="mode"><option value="date">A.D. / Gregorian Date</option><option value="samvat">Vikram Samvat + Hindu Month</option></select><span class="sub" style="margin:0">Samvat mode calculates the selected lunar month and Paksha.</span></div>
+<div class="formgrid">
+<div class="field date-mode"><label for="pDate">START DATE</label><input id="pDate" name="date" type="date"></div>
+<div class="field date-mode"><label for="pDays">NUMBER OF DAYS</label><select id="pDays" name="days"><option value="1">1 Day</option><option value="7">7 Days</option><option value="15">15 Days</option><option value="30" selected>30 Days</option><option value="31">31 Days</option></select></div>
+<div class="field samvat-mode hidden"><label for="pSamvat">VIKRAM SAMVAT</label><input id="pSamvat" name="vikram_samvat" type="number" min="1800" max="2200" placeholder="e.g. 2083"></div>
+<div class="field samvat-mode hidden"><label for="pMonth">HINDU MONTH</label><select id="pMonth" name="hindu_month"><option>Chaitra</option><option>Vaishakha</option><option>Jyeshtha</option><option>Ashadha</option><option>Shravana</option><option>Bhadrapada</option><option>Ashwin</option><option>Kartika</option><option>Margashirsha</option><option>Pausha</option><option>Magha</option><option>Phalguna</option></select></div>
+<div class="field samvat-mode hidden"><label for="pPaksha">PAKSHA</label><select id="pPaksha" name="paksha"><option value="Both">Both Paksha</option><option value="Shukla">Shukla Paksha</option><option value="Krishna">Krishna Paksha</option></select></div>
+<div class="field"><label for="pPlace">CITY / PLACE</label><input id="pPlace" name="place" placeholder="e.g. Delhi" required></div>
+<div class="field"><label for="pLat">LATITUDE</label><input id="pLat" name="latitude" type="number" step="any" placeholder="28.6139" required></div>
+<div class="field"><label for="pLon">LONGITUDE</label><input id="pLon" name="longitude" type="number" step="any" placeholder="77.2090" required></div>
+<div class="field"><label for="pTz">TIME ZONE</label><select id="pTz" name="timezone"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>Asia/Singapore</option><option>Europe/London</option><option>Europe/Paris</option><option>America/New_York</option><option>America/Los_Angeles</option><option>Australia/Sydney</option></select></div>
+<div class="field"><label for="pAyan">AYANAMSHA</label><select id="pAyan" name="ayanamsha"><option value="kp" selected>KP / Nadi approximation</option><option value="lahiri">Lahiri</option></select></div>
+</div><div class="actions" style="margin-top:16px"><button class="btn secondary" type="button" id="lookupBtn">FIND CITY COORDINATES</button><button class="btn" type="submit">GENERATE PANCHANG</button><button class="btn secondary" type="button" onclick="window.print()">PRINT</button></div><div class="status" id="status" role="status"></div></form>
+<div class="meta"><span>KP/Nadi is an approximation using Swiss Ephemeris Krishnamurti mode; it is not a verified proprietary HoraSoft Nadi implementation.</span><span>Hindu month: Amanta convention</span><span>Times displayed in selected local timezone</span><span>Daily values evaluated at local sunrise</span></div>
+</section>
+<section class="panel"><h2 class="heading">PANCHANG DETAILS</h2><div class="meta" id="panchangSummary"></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Paksha</th><th>Tithi</th><th>Tithi Ending</th><th>Nakshatra</th><th>Nakshatra Ending</th><th>Yoga</th><th>Yoga Ending</th><th>Karana</th><th>Karana Ending</th><th>Sunrise</th><th>Sunset</th><th>Moon Sign</th><th>Sign Ending</th></tr></thead><tbody id="rows"><tr><td colspan="14" class="empty">Select date and location, then generate Panchang.</td></tr></tbody></table></div></section>
+</main>
+<script>
+const form=document.getElementById('panchangForm'),statusEl=document.getElementById('status'),rows=document.getElementById('rows');
+document.getElementById('pDate').value=new Date().toISOString().slice(0,10);
+const modeSelect=document.getElementById('pMode');
+function syncMode(){const samvat=modeSelect.value==='samvat';document.querySelectorAll('.date-mode').forEach(e=>e.classList.toggle('hidden',samvat));document.querySelectorAll('.samvat-mode').forEach(e=>e.classList.toggle('hidden',!samvat));document.getElementById('pDate').required=!samvat;document.getElementById('pSamvat').required=samvat;}
+modeSelect.addEventListener('change',syncMode);syncMode();
+document.getElementById('pSamvat').value=(new Date().getFullYear()+57);
+document.getElementById('lookupBtn').addEventListener('click',async()=>{const place=document.getElementById('pPlace').value.trim();if(place.length<2){statusEl.textContent='Enter a city or place name first.';return;}statusEl.textContent='Resolving city coordinates and timezone…';try{const r=await fetch('/natal_geocode?place='+encodeURIComponent(place),{cache:'no-store'});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Place not found');document.getElementById('pLat').value=Number(d.latitude).toFixed(6);document.getElementById('pLon').value=Number(d.longitude).toFixed(6);if(d.timezone){let s=document.getElementById('pTz');if(![...s.options].some(o=>o.value===d.timezone))s.add(new Option(d.timezone,d.timezone));s.value=d.timezone;}statusEl.textContent='Coordinates loaded for '+(d.place||place)+'. Verify the timezone before generating.';}catch(e){statusEl.textContent=e.message;}});
+form.addEventListener('submit',async e=>{e.preventDefault();statusEl.textContent='Calculating Panchang…';document.getElementById('panchangSummary').textContent='';rows.innerHTML='<tr><td colspan="14" class="empty">Calculating…</td></tr>';const payload=Object.fromEntries(new FormData(form).entries());try{const r=await fetch('/panchang_api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||'Panchang calculation failed');const fields=['date','paksha','tithi','tithi_ending','nakshatra','nakshatra_ending','yoga','yoga_ending','karana','karana_ending','sunrise','sunset','moon_sign','moon_sign_ending'];const first=d.rows[0]||{};document.getElementById('panchangSummary').textContent='Hindu Month: '+(first.hindu_month||'—')+'  ·  Vikram Samvat: '+(first.vikram_samvat||'—')+'  ·  Saka Samvat: '+(first.saka_samvat||'—')+'  ·  '+(first.paksha||'');rows.innerHTML=d.rows.map(row=>'<tr>'+fields.map(k=>'<td>'+String(row[k]??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+'</td>').join('')+'</tr>').join('');statusEl.textContent='Generated '+d.rows.length+' day(s) for '+d.place+' · '+d.timezone+'.';}catch(err){rows.innerHTML='<tr><td colspan="14" class="empty">Unable to generate Panchang.</td></tr>';statusEl.textContent=err.message;}});
+</script></body></html>

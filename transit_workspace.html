@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SutraJyotish Professional — Transit Workspace</title>
+
+<link rel="stylesheet" href="/static/css/workspace.css">
+<link rel="stylesheet" href="/static/css/transit.css">
+<link rel="stylesheet" href="/static/css/north_chart.css">
+<link rel="stylesheet" href="/static/css/transit_workspace_v24.css?v=20261104-TRANSIT-SIGN-HOUSE-VISUAL-3">
+
+
+<style id="sutra-v23-2-dasa-footer-style">
+.sutra-v19-overlay-footer { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+.sutra-v19-overlay-footer .sutra-v19-stat { min-width:0; }
+.sutra-v19-overlay-footer .sutra-v19-stat strong { display:block; }
+</style>
+
+
+<style id="sutra-overlay-time-navigation-layout-patch">
+/* Keep overlay and its time controls together in one working view. */
+.sutra-v19-chart-panel { min-width:0; }
+#transitOverlayViewport { max-width:100%; }
+#transitNavigator { box-sizing:border-box; width:100%; }
+#transitNavigator .sutra-v19-meta-row { gap:6px; }
+#transitNavigator input { min-width:120px; max-width:170px; }
+#transitNavigator .sutra-v19-btn { padding:6px 9px; white-space:nowrap; }
+@media (max-width: 900px) {
+  #transitNavigator .sutra-v19-meta-row { justify-content:flex-start !important; }
+  #transitNavigator label { font-size:12px; }
+  #transitNavigator input { flex:1 1 125px; }
+}
+</style>
+
+<style id="sutra-transit-fit-screen-20261028">
+/* Visual-only compact layout: keep the chart, navigation, tables and options in one desktop view. */
+* { box-sizing: border-box; }
+html, body { width:100%; min-height:100%; margin:0; }
+body { overflow:hidden; }
+.sutra-v19-page { height:100vh; min-height:620px; display:flex; flex-direction:column; overflow:hidden; }
+.sutra-v19-header { flex:0 0 auto; min-height:42px; padding:5px 12px !important; gap:8px !important; }
+.sutra-v19-brand, .sutra-v19-title { line-height:1.15 !important; }
+.sutra-v19-header .sutra-v19-btn { padding:5px 8px !important; }
+.sutra-v19-meta { flex:0 0 auto; gap:8px !important; margin:6px 8px !important; }
+.sutra-v19-meta-card { padding:7px 9px !important; }
+.sutra-v19-meta-card h3 { margin:0 0 4px !important; font-size:12px !important; }
+.sutra-v19-meta-row { gap:5px 10px !important; font-size:11px !important; line-height:1.25 !important; }
+#transitDasaPanel { flex:0 0 auto; margin:4px 8px !important; padding:6px 10px !important; }
+.sutra-v2047-dasa-title { font-size:11px !important; margin-bottom:2px !important; }
+.sutra-v2047-dasa-datetime { font-size:11px !important; margin:0 0 3px !important; }
+.sutra-v2047-dasa-chain { gap:6px !important; }
+.sutra-v2047-dasa-item { padding:3px 7px !important; }
+.sutra-v2047-dasa-item .label { font-size:9px !important; }
+.sutra-v2047-dasa-item strong { font-size:11px !important; }
+.sutra-v19-main { flex:1 1 auto; min-height:0 !important; height:auto !important; overflow:hidden; display:grid !important; grid-template-columns:minmax(0,1.18fr) minmax(290px,1fr) minmax(86px,100px) !important; gap:8px !important; padding:0 8px 6px !important; align-items:stretch; }
+.sutra-v19-chart-panel, .sutra-v19-data-panel, .sutra-v19-options { min-width:0 !important; min-height:0 !important; overflow:hidden; }
+.sutra-v19-chart-panel { display:flex !important; flex-direction:column !important; gap:4px !important; }
+.sutra-v19-panel-title { flex:0 0 auto; padding:5px 8px !important; font-size:13px !important; }
+.sutra-v19-legend { flex:0 0 auto; margin:0 !important; padding:2px 6px !important; font-size:10px !important; gap:5px !important; }
+#transitOverlayViewport { flex:1 1 auto; min-height:160px; height:auto !important; max-height:none !important; width:100%; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+#overlayNatalChart { width:100% !important; height:100% !important; max-height:100% !important; min-height:0 !important; }
+#overlayNatalChart svg, #overlayNatalChart canvas { max-width:100% !important; max-height:100% !important; width:auto; height:auto; }
+.sutra-v19-overlay-footer { flex:0 0 auto; gap:3px !important; padding:3px 0 !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important; font-size:9px !important; }
+.sutra-v19-overlay-footer .sutra-v19-stat { padding:2px 4px !important; }
+.sutra-v19-overlay-footer .sutra-v19-stat strong { font-size:9px !important; }
+.sutra-v19-overlay-footer .sutra-v19-stat span { font-size:10px !important; overflow-wrap:anywhere; }
+#transitNavigator { flex:0 0 auto; margin:3px 0 0 !important; padding:5px !important; }
+#transitNavigator .sutra-v19-meta-row { gap:4px !important; justify-content:flex-start !important; }
+#transitNavigator label { font-size:10px !important; }
+#transitNavigator input { min-width:105px !important; max-width:130px !important; padding:4px !important; font-size:11px !important; }
+#transitNavigator .sutra-v19-btn { padding:4px 6px !important; font-size:10px !important; }
+.sutra-v19-data-panel { display:flex !important; flex-direction:column !important; gap:7px !important; }
+.sutra-v19-table-card { flex:1 1 0; min-height:0 !important; overflow:hidden; display:flex !important; flex-direction:column !important; }
+.sutra-v19-table-title { flex:0 0 auto; padding:6px 8px !important; font-size:12px !important; }
+.sutra-v19-table-wrap { flex:1 1 auto; min-height:0 !important; overflow:auto !important; }
+.planet-table-container { max-width:100%; }
+.planet-table-container table { width:100%; font-size:10px !important; }
+.planet-table-container th, .planet-table-container td { padding:3px 4px !important; white-space:nowrap; }
+.sutra-v19-options { display:flex !important; flex-direction:column !important; gap:3px !important; overflow-y:auto !important; padding:5px !important; }
+.sutra-v19-options-title { flex:0 0 auto; font-size:10px !important; padding:3px !important; }
+.sutra-v19-option { flex:0 0 auto; width:100%; min-height:25px !important; padding:4px 3px !important; font-size:10px !important; line-height:1.1 !important; }
+.sutra-v19-bottom { flex:0 0 auto; min-height:34px !important; padding:4px 8px !important; gap:8px !important; }
+.sutra-v19-bottom-actions { gap:4px !important; }
+.sutra-v19-bottom .sutra-v19-btn { padding:4px 6px !important; font-size:10px !important; }
+#transitBootStatus { position:relative !important; top:auto !important; padding:3px 10px !important; font-size:10px !important; box-shadow:none !important; }
+@media (max-height: 760px) and (min-width: 901px) {
+  .sutra-v19-meta { margin:3px 8px !important; }
+  #transitDasaPanel { margin:2px 8px !important; padding:4px 8px !important; }
+  .sutra-v19-main { grid-template-columns:minmax(0,1.1fr) minmax(270px,1fr) 82px !important; }
+  .sutra-v19-overlay-footer { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+}
+@media (max-width: 900px) {
+  body { overflow:auto; }
+  .sutra-v19-page { height:auto; min-height:100vh; overflow:visible; }
+  .sutra-v19-main { flex:initial; height:auto !important; overflow:visible; grid-template-columns:minmax(0,1fr) !important; }
+  .sutra-v19-chart-panel { min-height:650px !important; }
+  #transitOverlayViewport { flex:initial; height:min(70vw,520px) !important; }
+  .sutra-v19-data-panel { overflow:visible; }
+  .sutra-v19-table-card { min-height:260px !important; }
+  .sutra-v19-options { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .sutra-v19-bottom { flex-wrap:wrap; }
+}
+</style>
+
+
+<style id="sutra-transit-event-planet-controls-20261104">
+/* Transit-only event planet selector; compact to preserve the existing workspace layout. */
+#transitEventPlanetsCard {
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    border: 1px solid rgba(90,110,135,.28);
+    border-radius: 8px;
+}
+#transitEventPlanetsCard .sutra-event-planets-heading {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px 8px;
+    padding:5px 7px !important;
+}
+.sutra-event-selected-count {
+    margin-left:auto;
+    font-size:10px;
+    font-weight:600;
+    opacity:.72;
+}
+.sutra-event-clear {
+    border:1px solid #aeb8c5;
+    border-radius:5px;
+    background:transparent;
+    color:inherit;
+    padding:3px 6px;
+    font-size:10px;
+    line-height:1.1;
+    cursor:pointer;
+}
+.sutra-event-planet-controls {
+    display:grid;
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:4px;
+    padding:5px 7px 7px;
+}
+.sutra-event-planet-toggle {
+    min-width:0;
+    min-height:23px;
+    padding:3px 4px;
+    border:1px solid #aeb8c5;
+    border-radius:5px;
+    background:transparent;
+    color:inherit;
+    font-size:10px;
+    line-height:1.1;
+    font-weight:500;
+    cursor:pointer;
+    transition:background .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.sutra-event-planet-toggle:hover { border-color:#527da8; }
+.sutra-event-planet-toggle.is-selected {
+    background:#e7f0fb;
+    border-color:#356b9f;
+    color:#123d67;
+    font-weight:700;
+    box-shadow:inset 0 0 0 1px rgba(53,107,159,.12);
+}
+#transitTable tbody tr.sutra-event-planet-row,
+#transitTable tbody tr.sutra-event-planet-row td {
+    font-weight:700 !important;
+}
+@media (max-height:760px) and (min-width:901px) {
+    .sutra-event-planet-controls { gap:3px; padding:4px 6px 5px; }
+    .sutra-event-planet-toggle { min-height:20px; padding:2px 3px; }
+}
+@media (max-width:900px) {
+    #transitEventPlanetsCard { width:100%; }
+    .sutra-event-planet-controls { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+/* Transit chart visual refinement — scoped to this workspace only. */
+.sutra-v19-chart-panel {
+    border:1px solid #c7b98f !important;
+    border-radius:12px !important;
+    overflow:hidden !important;
+    box-shadow:0 5px 18px rgba(30,45,65,.10) !important;
+    background:#fffdf7 !important;
+}
+.sutra-v19-panel-title {
+    background:linear-gradient(90deg,#f4ecd4,#fbf8ee) !important;
+    color:#173d5c !important;
+    letter-spacing:.15px;
+}
+.sutra-v19-legend {
+    background:#fbfaf5 !important;
+    color:#536273 !important;
+    border-bottom:1px solid #e5dfcf !important;
+}
+#transitOverlayViewport {
+    border:1px solid #d6c9a8 !important;
+    border-radius:10px !important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.8), 0 3px 12px rgba(25,45,65,.08) !important;
+    background:linear-gradient(145deg,#fffef9,#f7f4e9) !important;
+    padding:3px !important;
+}
+#transitEventPlanetsCard {
+    box-shadow:0 2px 8px rgba(30,45,65,.05);
+}
+</style>
+
+
+<style id="sutra-transit-v24-overlay-dasa-final">
+.sutra-v19-page #transitOverlayViewport .sutra-v17-transit-label{font-size:14px!important;font-weight:800!important;stroke:#fff!important;stroke-width:4px!important;paint-order:stroke fill!important}
+.sutra-v19-page #transitOverlayViewport .sutra-v17-transit-meta{font-size:10px!important;font-weight:700!important;stroke:#fff!important;stroke-width:3px!important;paint-order:stroke fill!important}
+.sutra-v19-page #transitOverlayViewport .sutra-v17-asc{font-size:13px!important;font-weight:900!important;stroke:#fff!important;stroke-width:4px!important;paint-order:stroke fill!important}
+.sutra-v19-page #transitDasaPanel{display:block!important;border:1px solid #c9bb8e!important;border-radius:4px!important;background:linear-gradient(180deg,#fffef7,#f8f2df)!important}
+.sutra-v19-page .sutra-v2047-dasa-chain{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important}
+.sutra-v19-page .sutra-v2047-dasa-item{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:130px!important;padding:5px 9px!important;border:1px solid #d8cda9!important;border-radius:3px!important;background:#fff!important}
+.sutra-v19-page .sutra-v2047-dasa-item strong{color:#073b8f!important;font-size:13px!important;font-weight:800!important;min-height:16px}
+</style>
+<style id="sutra-transit-v24-1-control-state">
+#transitBootStatus { background:#174a37 !important; }
+.sutra-v19-options .sutra-v19-option.active {
+    background:#dcebdc !important;
+    border-color:#477b50 !important;
+    color:#174a37 !important;
+    font-weight:700 !important;
+}
+.sutra-event-planet-toggle.is-selected {
+    background:#dcebdc !important;
+    border-color:#477b50 !important;
+    color:#174a37 !important;
+}
+#transitTable tr.sutra-event-planet-row td {
+    background:#fff2cc !important;
+    font-weight:700 !important;
+}
+</style>
+<style id="sutra-transit-v24-2-layer-dba">
+#transitOverlayViewport { position:relative !important; isolation:isolate !important; }
+.sutra-v19-legend .natal { color:#174f9b !important; font-weight:800 !important; }
+.sutra-v19-legend .transit { color:#bd4b16 !important; font-weight:800 !important; }
+#overlayNatalChart { position:absolute !important; inset:0 !important; z-index:1 !important; }
+#overlayTransitChart {
+    display:block !important; visibility:visible !important;
+    position:absolute !important; inset:0 !important;
+    width:100% !important; height:100% !important;
+    z-index:3 !important; pointer-events:none !important;
+}
+#transitDasaPanel[data-dasa-ready="1"] { border-color:#7b9b73 !important; }
+.sutra-v19-page #transitOverlayViewport .sutra-v17-transit-meta {
+    font-size:11px !important; font-weight:800 !important;
+    fill:#bd4b16 !important; stroke:#fff !important;
+    stroke-width:3px !important; paint-order:stroke fill !important;
+}
+</style>
+
+<style id="sutra-transit-v24-6-nested-chart">
+#transitOverlayViewport { position:relative !important; isolation:isolate !important; }
+#sutraHouseCollationFrameLayer { z-index:4 !important; }
+#sutraNatalPlanetSvgLayer { z-index:5 !important; }
+.sutra-v24-outer-transit-chart, .sutra-v24-inner-natal-chart {
+  position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important;
+  overflow:visible !important; pointer-events:none !important;
+}
+#overlayNatalChart { opacity:0 !important; pointer-events:none !important; }
+#overlayTransitChart { display:none !important; }
+</style>
+    <link rel="stylesheet" href="/static/css/transit_workspace_v25_one_page.css?v=20261201-ONE-PAGE-1">
+</head>
+<body>
+<div id="transitBootStatus" role="status" aria-live="polite" style="display:block;position:sticky;top:0;margin:0;padding:9px 14px;background:#17324d;color:#fff;font:13px/1.4 sans-serif;z-index:99999;box-shadow:0 2px 6px rgba(0,0,0,.2)">Transit diagnostic: HTML loaded; waiting for JavaScript…</div>
+<script>
+(function () {
+  function setStatus(message, isError) {
+    var node = document.getElementById("transitBootStatus");
+    if (node) {
+      node.textContent = "Transit diagnostic: " + message;
+      node.style.background = isError ? "#7f1d1d" : "#17324d";
+      node.style.display = "block";
+    }
+  }
+  window.__transitDiag = setStatus;
+  window.addEventListener("error", function (event) {
+    setStatus("JavaScript error: " + (event.message || "unknown error") +
+      (event.filename ? " (" + event.filename.split("/").pop() + ":" + event.lineno + ")" : ""), true);
+  });
+  window.addEventListener("unhandledrejection", function (event) {
+    var reason = event.reason;
+    setStatus("Unhandled promise rejection: " + (reason && reason.message ? reason.message : String(reason)), true);
+  });
+})();
+</script>
+<div class="sutra-v19-page">
+
+<header class="sutra-v19-header">
+    <div class="sutra-v19-brand">SutraJyotish Professional</div>
+    <div class="sutra-v19-title">Transit Workspace</div>
+    <div class="sutra-v19-header-right">
+        <button class="sutra-v19-btn" id="btnRefresh">Refresh</button>
+        <button class="sutra-v19-btn" id="btnPrint">Print</button>
+        <button class="sutra-v19-btn" id="btnHelp" type="button" title="Transit Study Material">Help</button>
+        <button class="sutra-v19-btn" id="btnClose">Close</button>
+    </div>
+</header>
+
+<section class="sutra-v19-meta">
+    <div class="sutra-v19-meta-card">
+        <h3>Planet Position At Birth Time</h3>
+        <div class="sutra-v19-meta-row">
+            <span><strong>DOB:</strong> <span id="birthDOB">--</span></span>
+            <span><strong>TOB:</strong> <span id="birthTOB">--</span></span>
+            <span><strong>Lat:</strong> <span id="birthLat">--</span></span>
+            <span><strong>Lon:</strong> <span id="birthLon">--</span></span>
+            <span><strong>Ayanamsa:</strong> <span id="ayanamsaLabel">Lahiri</span></span>
+        </div>
+    </div>
+    <div class="sutra-v19-meta-card">
+        <h3>Current Transit Date &amp; Time</h3>
+        <div class="sutra-v19-meta-row">
+            <span><strong>Date:</strong> <span id="transitDateLabel">--</span></span>
+            <span><strong>Time:</strong> <span id="transitTimeLabel">--</span></span>
+            <span><strong>Timezone:</strong> <span id="timezoneLabelTransit">IST</span></span>
+            <span><strong>Ayanamsa:</strong> <span id="ayanamsaLabelTransit">Lahiri</span></span>
+        </div>
+    </div>
+</section>
+
+
+
+<section id="transitDasaPanel" class="sutra-v2047-dasa-panel" aria-live="polite">
+    <div class="sutra-v2047-dasa-title">VIMSHOTTARI DASA — TRANSIT DATE &amp; TIME</div>
+    <div class="sutra-v2047-dasa-datetime"><span id="dasaTransitDate">--</span> <span id="dasaTransitTime">--</span></div>
+    <div class="sutra-v2047-dasa-chain">
+        <div class="sutra-v2047-dasa-item"><span class="label">MAHA DASA</span><strong id="dasaMaha">—</strong></div>
+        <span class="arrow">→</span>
+        <div class="sutra-v2047-dasa-item"><span class="label">BHUKTI</span><strong id="dasaBhukti">—</strong></div>
+        <span class="arrow">→</span>
+        <div class="sutra-v2047-dasa-item"><span class="label">ANTAR</span><strong id="dasaAntar">—</strong></div>
+    </div>
+</section>
+
+<main class="sutra-v19-main">
+
+    <section class="sutra-v19-chart-panel">
+        <div class="sutra-v19-panel-title">Natal + Transit Overlay — Lagna Chart</div>
+        <div class="sutra-v19-legend">
+            <span class="natal">● Natal</span>
+            <span class="transit">● Transit</span>
+        </div>
+
+        <div id="transitOverlayViewport"
+             aria-label="SutraJyotish Natal and Transit Lagna Chart">
+            <div id="overlayNatalChart"
+                 class="north-chart-container sutra-v17-natal-base"
+                 aria-label="Natal Lagna Chart"></div>
+            <div id="overlayTransitChart" aria-hidden="true" class="sutra-v19-hide"></div>
+        </div>
+
+        <div class="sutra-v19-overlay-footer">
+            <div class="sutra-v19-stat">
+                <strong>Natal Asc</strong><span id="overlayNatalAsc">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Transit Asc</strong><span id="overlayTransitAsc">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Transit Date</strong><span id="overlayTransitDate">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Transit Time</strong><span id="overlayTransitTime">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Maha</strong><span id="footerDasaMaha">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Bhukti</strong><span id="footerDasaBhukti">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Antar</strong><span id="footerDasaAntar">—</span>
+            </div>
+        </div>
+
+        <!-- Time navigation is deliberately placed directly beneath the Natal + Transit overlay. -->
+        <section id="transitNavigator" class="sutra-v19-meta-card" style="margin:8px 0 0;padding:8px 10px;">
+    <div class="sutra-v19-meta-row" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;">
+        <label for="transitDate"><strong>Transit Date</strong></label>
+        <input type="date" id="transitDate">
+        <label for="transitTime"><strong>Time</strong></label>
+        <input type="time" id="transitTime">
+        <button class="sutra-v19-btn" id="prevDay">−1 Day</button>
+        <button class="sutra-v19-btn" id="nextDay">+1 Day</button>
+        <button class="sutra-v19-btn" id="prevHour">−1 Hour</button>
+        <button class="sutra-v19-btn" id="nextHour">+1 Hour</button>
+        <button class="sutra-v19-btn" id="todayBtn">Today</button>
+        <button class="sutra-v19-btn" id="birthBtn">Birth Time</button>
+    </div>
+</section>
+    </section>
+
+    <section class="sutra-v19-data-panel">
+
+        
+
+        <div class="sutra-v19-table-card sutra-event-planets-card" id="transitEventPlanetsCard">
+            <div class="sutra-v19-table-title sutra-event-planets-heading">
+                <span>Transit Planets for Event</span>
+                <span id="transitEventSelectedCount" class="sutra-event-selected-count">None selected</span>
+                <button type="button" class="sutra-event-clear" data-transit-event-clear>Clear Selection</button>
+            </div>
+            <div class="sutra-event-planet-controls" role="group" aria-label="Select transit planets relevant to the event">
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Sun" aria-pressed="false">Sun</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Moon" aria-pressed="false">Moon</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Mars" aria-pressed="false">Mars</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Mercury" aria-pressed="false">Mercury</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Jupiter" aria-pressed="false">Jupiter</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Venus" aria-pressed="false">Venus</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Saturn" aria-pressed="false">Saturn</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Rahu" aria-pressed="false">Rahu</button>
+                <button type="button" class="sutra-event-planet-toggle" data-transit-event-planet="Ketu" aria-pressed="false">Ketu</button>
+            </div>
+        </div>
+
+        <div class="sutra-v19-table-card">
+            <div class="sutra-v19-table-title">Current Planet Position</div>
+            <div class="sutra-v19-table-wrap">
+                <div id="transitTable" class="planet-table-container"></div>
+            </div>
+        </div>
+
+        <div class="sutra-v19-table-card">
+            <div class="sutra-v19-table-title">Planet Position At Birth Time</div>
+            <div class="sutra-v19-table-wrap">
+                <div id="natalTable" class="planet-table-container"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <aside class="sutra-v19-options">
+        <div class="sutra-v19-options-title">OPTIONS</div>
+        <button class="sutra-v19-option" id="v19Fast">Fast</button>
+        <button class="sutra-v19-option" id="v19Slow">Slow</button>
+        <button class="sutra-v19-option" id="v19End">End</button>
+        <button class="sutra-v19-option" id="v19Backward">Backward</button>
+        <button class="sutra-v19-option" id="v19Forward">Forward</button>
+        <button class="sutra-v19-option" id="v19Start">Start</button>
+        <button class="sutra-v19-option" id="v19RealTime">Real Time</button>
+        <button class="sutra-v19-option" id="v19Hourly">Hourly</button>
+        <button class="sutra-v19-option" id="v19Daily">Daily</button>
+        <button class="sutra-v19-option" id="v19Weekly">Weekly</button>
+        <button class="sutra-v19-option" id="v19Monthly">Monthly</button>
+        <button class="sutra-v19-option" id="v19Yearly">Yearly</button>
+        <button class="sutra-v19-option setdate" id="v19SetDate">Set Date</button>
+    </aside>
+
+</main>
+
+<footer class="sutra-v19-bottom">
+    <div class="sutra-v19-date-display">
+        <span id="birthDetailsHeader">SutraJyotish Transit Workspace</span><br>
+        <span id="renderStatus">Ready</span>
+    </div>
+    <div class="sutra-v19-dasa">
+        <span id="statusDasa">Vimshottari Dasa</span>
+        <span id="statusBhukti"></span>
+    </div>
+    <div class="sutra-v19-bottom-actions">
+        <button class="sutra-v19-btn" id="prevMinute10">−10 Min</button>
+        <button class="sutra-v19-btn" id="nextMinute10">+10 Min</button>
+        <button class="sutra-v19-btn" id="prevMinute">−1 Min</button>
+        <button class="sutra-v19-btn" id="nextMinute">+1 Min</button>
+    </div>
+</footer>
+
+<div id="loadingOverlay" class="sutra-v19-hide"></div>
+
+
+</div>
+
+
+<script src="/static/js/renderer/north_constants.js"></script>
+<script src="/static/js/renderer/north_geometry.js"></script>
+<script src="/static/js/renderer/north_theme.js"></script>
+<script src="/static/js/renderer/north_labels.js"></script>
+<script src="/static/js/renderer/north_slots.js"></script>
+<script src="/static/js/renderer/north_layout_registry.js"></script>
+<script src="/static/js/renderer/north_layout_strategy.js"></script>
+<script src="/static/js/renderer/north_chart_data_adapter.js"></script>
+<script src="/static/js/renderer/north_house_renderer.js"></script>
+<script src="/static/js/renderer/north_chart_renderer.js"></script>
+<script src="/static/js/renderer/north_renderer.js"></script>
+<script src="/static/js/renderer/north_debug.js"></script>
+<script src="/static/js/app/transit_workspace_v24.js?v=20261104-V24-6-7-HORASOFT-DEGREES"></script>
+<!-- SutraJyotish Help / Study Material: self-contained workspace-aware module -->
+<script src="/static/js/sutra_help_v3.js?v=20261027-TRANSIT-EVENT-RULES-1"></script>
+
+<script>
+/* SutraJyotish Help button bridge — uses the existing Transit header Help button. */
+(function () {
+    function bindExistingHelpButton() {
+        var btn = document.getElementById("btnHelp");
+        var injected = document.getElementById("sjHelpButtonV3");
+        if (!btn || !injected || btn.dataset.sjHelpBound === "1") return;
+        btn.dataset.sjHelpBound = "1";
+        btn.addEventListener("click", function () {
+            injected.click();
+        });
+        injected.style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var tries = 0;
+        var timer = setInterval(function () {
+            bindExistingHelpButton();
+            if (++tries > 50) clearInterval(timer);
+        }, 50);
+    });
+})();
+</script>
+
+<script src="/static/js/app/sutra_unified_header.js?v=20261013-UNIFIED-FILE-1"></script>
+
+<script id="sutra-v23-2-dasa-footer-bridge">
+(function () {
+  // Guarded footer bridge: never observe or write back into the same overlay subtree.
+  // This prevents a MutationObserver feedback loop that can freeze Transit Workspace.
+  const pairs = [
+    ["dasaMaha", "footerDasaMaha"],
+    ["dasaBhukti", "footerDasaBhukti"],
+    ["dasaAntar", "footerDasaAntar"]
+  ];
+  function sync() {
+    pairs.forEach(([sourceId, targetId]) => {
+      const source = document.getElementById(sourceId);
+      const target = document.getElementById(targetId);
+      if (!source || !target) return;
+      const nextText = source.textContent || "—";
+      if (target.textContent !== nextText) target.textContent = nextText;
+    });
+  }
+  function init() {
+    sync();
+    const panel = document.getElementById("transitDasaPanel");
+    if (panel && !panel.dataset.v232Observer) {
+      panel.dataset.v232Observer = "1";
+      new MutationObserver(sync).observe(panel, {subtree:true, childList:true, characterData:true});
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+  window.addEventListener("load", sync);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ report.person_name }} — SutraJyotish Natal Birth Chart</title>
+<style>
+@page { size: A4 portrait; margin: 9mm 10mm 9mm 10mm; }
+* { box-sizing: border-box; }
+body { margin:0; background:#fff; color:#111; font-family: Georgia, "Times New Roman", serif; font-size:10.8px; }
+.report { width:100%; }
+.screen-actions { text-align:right; margin:0 0 8px; font-family:Arial,sans-serif; }
+.screen-actions button { border:1px solid #777; background:#17365D; color:#fff; padding:7px 12px; margin-left:5px; border-radius:3px; cursor:pointer; }
+@media print { .screen-actions { display:none !important; } }
+.header { display:flex; align-items:flex-start; border-bottom:2px solid #d88b16; padding-bottom:4px; margin-bottom:9px; min-height:28mm; }
+.logo { width:55%; max-height:27mm; object-fit:contain; object-position:left top; }
+.header-right { flex:1; text-align:right; padding-top:3px; }
+.page-no { font-size:9px; margin-bottom:9px; }
+.mantra { font-size:16px; font-weight:700; white-space:nowrap; margin-top:9px; }
+.info { width:100%; border:1px solid #111; border-collapse:collapse; margin-bottom:7px; }
+.info td { border-right:1px solid #111; padding:3px 5px; line-height:1.2; vertical-align:top; }
+.info td:last-child { border-right:0; }
+.info .label { width:19%; font-weight:400; white-space:nowrap; }
+.info .value { width:31%; }
+.section-title { text-align:right; font-size:18px; font-weight:700; border-bottom:2px solid #111; padding:2px 0 4px; margin:2px 0 4px; }
+table.data { width:100%; border-collapse:collapse; table-layout:fixed; margin-bottom:5px; }
+table.data th, table.data td { border:1px solid #111; padding:3px 4px; line-height:1.16; white-space:nowrap; }
+table.data th { font-weight:700; text-align:left; }
+.cusps th:nth-child(1){width:9%}.cusps th:nth-child(2){width:23%}.cusps th:nth-child(3){width:20%}.cusps th:nth-child(4){width:16%}.cusps th:nth-child(5){width:16%}.cusps th:nth-child(6){width:16%}
+.planets th:nth-child(1){width:14%}.planets th:nth-child(2){width:22%}.planets th:nth-child(3){width:20%}.planets th:nth-child(4){width:16%}.planets th:nth-child(5){width:14%}.planets th:nth-child(6){width:14%}
+.footer-note { display:none; }
+</style>
+</head>
+<body>
+<div class="report">
+  <div class="screen-actions">
+    <button onclick="window.print()">Print / Save PDF</button>
+    <button onclick="window.location.href='/natal_report_pdf'">Download PDF</button>
+  </div>
+
+  <header class="header">
+    <img class="logo" src="static/images/sutrajyotish_report_logo.png" alt="SutraJyotish">
+    <div class="header-right">
+      <div class="page-no">1</div>
+      <div class="mantra">{{ report.mantra }}</div>
+    </div>
+  </header>
+
+  <table class="info">
+    <tr>
+      <td class="label">Name</td><td class="value">{{ report.person_name }}</td>
+      <td class="label">Place of Birth</td><td class="value">{{ report.place }}</td>
+    </tr>
+    <tr>
+      <td class="label">Sex</td><td class="value">{{ report.gender }}</td>
+      <td class="label">Latitude</td><td class="value">{{ report.latitude }}</td>
+    </tr>
+    <tr>
+      <td class="label">Date of Birth</td><td class="value">{{ report.dob }}</td>
+      <td class="label">Longitude</td><td class="value">{{ report.longitude }}</td>
+    </tr>
+    <tr>
+      <td class="label">Day of Birth</td><td class="value">{{ report.day }}</td>
+      <td class="label">Local Birth Time</td><td class="value">{{ report.local_birth_time }}</td>
+    </tr>
+    <tr>
+      <td class="label">Time of Birth</td><td class="value">{{ report.tob }}</td>
+      <td class="label">Local Birth Date</td><td class="value">{{ report.local_birth_date }}</td>
+    </tr>
+    <tr>
+      <td class="label">Sidereal Time</td><td class="value">{{ report.sidereal_time }}</td>
+      <td class="label">Lunar Tithi</td><td class="value">{{ report.lunar_tithi }}</td>
+    </tr>
+    <tr>
+      <td class="label">Balance of Dasha</td><td class="value">{{ report.balance_dasha }}</td>
+      <td class="label">Ayanamsa</td><td class="value">{{ report.ayanamsa }}</td>
+    </tr>
+    <tr>
+      <td class="label">Lagan</td><td class="value">{{ report.lagna }}</td>
+      <td class="label">Lagan Lord</td><td class="value">{{ report.lagna_lord }}</td>
+    </tr>
+    <tr>
+      <td class="label">Sign</td><td class="value">{{ report.moon_sign }}</td>
+      <td class="label">Sign Lord</td><td class="value">{{ report.sign_lord }}</td>
+    </tr>
+    <tr>
+      <td class="label">Nakshatra</td><td class="value">{{ report.moon_nakshatra }}</td>
+      <td class="label">Nakshatra Lord</td><td class="value">{{ report.nakshatra_lord }}</td>
+    </tr>
+  </table>
+
+  <div class="section-title">Nirayana Cusps</div>
+  <table class="data cusps">
+    <thead><tr><th>Bhav</th><th>Sign</th><th>Degree</th><th>Star Lord</th><th>Sub Lord</th><th>Sub-Sub Lord</th></tr></thead>
+    <tbody>
+      {% for c in report.cusps %}
+      <tr><td>{{ c.house }}</td><td>{{ c.sign }}</td><td>{{ c.degree }}</td><td>{{ c.star_lord }}</td><td>{{ c.sub_lord }}</td><td>{{ c.sub_sub_lord }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="section-title">Planetary Position</div>
+  <table class="data planets">
+    <thead><tr><th>Planet</th><th>Sign</th><th>Degree</th><th>Star Lord</th><th>Sub Lord</th><th>Sub-Sub Lord</th></tr></thead>
+    <tbody>
+      {% for p in report.planets %}
+      <tr><td>{{ p.planet }}{% if p.retro %} (R){% endif %}</td><td>{{ p.sign }}</td><td>{{ p.degree }}</td><td>{{ p.star_lord }}</td><td>{{ p.sub_lord }}</td><td>{{ p.sub_sub_lord }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if autoprint %}<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},500);});</script>{% endif %}
+</body>
+</html>

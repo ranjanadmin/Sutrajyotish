@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SutraJyotish® — Profession Prediction Engine™</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0A0C13;
+  --bg2:#0F1219;
+  --bg3:#141720;
+  --gold:#C4A050;
+  --gold2:#E8C870;
+  --gold-dim:rgba(196,160,80,0.18);
+  --gold-line:rgba(196,160,80,0.22);
+  --cream:#F0E8D0;
+  --muted:#8A7A62;
+  --muted2:#5C5040;
+  --text:#E0D4BA;
+  --danger:#C0392B;
+  --success:#1A7A4A;
+}
+
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Cormorant Garamond',serif}
+
+/* ─── LAYOUT ─── */
+.app{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:0 16px 48px}
+.card{width:100%;max-width:460px;margin:0 auto}
+
+/* ─── HEADER ─── */
+.hdr{display:flex;flex-direction:column;align-items:center;padding:36px 0 28px;gap:10px}
+.hdr-mark{width:56px;height:56px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:16px;color:var(--gold);letter-spacing:.05em}
+.hdr-brand{font-family:'Cinzel',serif;font-size:15px;letter-spacing:.18em;color:var(--cream)}
+.hdr-sub{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+.hdr-rule{width:40px;height:1px;background:var(--gold-line);margin:4px auto 0}
+
+/* ─── SCREENS ─── */
+.screen{display:none;animation:fadeIn .35s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── TYPOGRAPHY ─── */
+.eng-title{font-family:'Cinzel',serif;font-size:18px;font-weight:500;color:var(--cream);text-align:center;letter-spacing:.06em;margin-bottom:6px}
+.eng-sub{font-size:14px;color:var(--muted);text-align:center;font-style:italic;margin-bottom:24px}
+.step-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.22em;color:var(--gold);text-align:center;text-transform:uppercase;margin-bottom:20px}
+
+/* ─── STEP INDICATOR ─── */
+.step-dots{display:flex;gap:8px;justify-content:center;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--bg3);border:1px solid var(--gold-line);transition:background .3s}
+.dot.active{background:var(--gold)}
+.dot.done{background:var(--muted2)}
+
+/* ─── FEATURE LIST ─── */
+.features{margin:20px 0;display:flex;flex-direction:column;gap:10px}
+.feature-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--bg3);border:0.5px solid var(--gold-line);font-size:15px;line-height:1.5;color:var(--text)}
+.feat-check{color:var(--gold);font-size:16px;flex-shrink:0;margin-top:1px}
+
+/* ─── OFFER BOX ─── */
+.offer-box{background:var(--bg3);border:0.5px solid var(--gold-line);padding:24px;text-align:center;margin:20px 0}
+.offer-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.offer-price{font-family:'Cinzel',serif;font-size:38px;color:var(--gold2);letter-spacing:.02em;margin:8px 0}
+.offer-price sup{font-size:18px;vertical-align:super}
+.offer-items{font-size:13px;color:var(--muted);line-height:2;margin-top:8px}
+.offer-note{font-size:11px;color:var(--muted2);margin-top:10px;line-height:1.5}
+
+/* ─── WHY BOX ─── */
+.why-box{background:rgba(196,160,80,0.05);border-left:2px solid var(--gold);padding:16px 18px;margin:20px 0;font-size:14px;line-height:1.8;color:var(--muted)}
+.why-box strong{color:var(--cream);font-weight:500}
+
+/* ─── BUTTONS ─── */
+.btn-primary{display:block;width:100%;padding:16px;background:var(--gold);color:#0A0C13;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:background .25s;margin:20px 0 0}
+.btn-primary:hover{background:var(--gold2)}
+.btn-ghost{display:block;width:100%;padding:14px;background:transparent;color:var(--gold);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;border:0.5px solid var(--gold-line);cursor:pointer;transition:border-color .25s,color .25s;margin:12px 0 0}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* ─── FORM ─── */
+.form-group{margin:16px 0}
+.form-label{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.form-input{display:block;width:100%;padding:13px 14px;background:var(--bg3);border:0.5px solid var(--gold-line);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:15px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:var(--muted2)}
+
+/* ─── RADIO QUESTIONS ─── */
+.q-group{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.q-item{padding:14px 16px;background:var(--bg3);border:0.5px solid var(--gold-line);cursor:pointer;font-size:15px;color:var(--muted);transition:all .2s;display:flex;align-items:center;gap:12px}
+.q-item:hover{border-color:var(--gold);color:var(--cream)}
+.q-item.selected{border-color:var(--gold);background:rgba(196,160,80,0.1);color:var(--cream)}
+.q-radio{width:16px;height:16px;border-radius:50%;border:1px solid var(--gold-line);flex-shrink:0;transition:all .2s;position:relative}
+.q-item.selected .q-radio{border-color:var(--gold);background:var(--gold)}
+.q-item.selected .q-radio::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:#0A0C13}
+
+/* ─── NOTICE BOXES ─── */
+.notice{padding:14px 16px;margin:14px 0;font-size:13px;line-height:1.7;border-left:2px solid}
+.notice.amber{background:rgba(196,160,80,0.06);border-color:var(--gold);color:var(--muted)}
+.notice.blue{background:rgba(100,140,220,0.07);border-color:#4A6FBB;color:var(--muted)}
+.notice strong{color:var(--cream);font-weight:500}
+
+/* ─── PAYMENT SUCCESS ─── */
+.success-wrap{text-align:center;padding:40px 0}
+.success-icon-wrap{width:72px;height:72px;border-radius:50%;border:1.5px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;margin-bottom:20px}
+.success-checkmark{font-size:32px;color:var(--gold)}
+.txn-id{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.1em;color:var(--muted);margin:16px 0}
+
+/* ─── NUMBER GRID ─── */
+.grid-wrap{margin:20px 0;max-height:340px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold-line) var(--bg)}
+.grid-wrap::-webkit-scrollbar{width:4px}
+.grid-wrap::-webkit-scrollbar-track{background:var(--bg)}
+.grid-wrap::-webkit-scrollbar-thumb{background:var(--gold-line)}
+.num-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:4px}
+.num-item{padding:11px 4px;background:var(--bg3);border:0.5px solid var(--gold-line);text-align:center;cursor:pointer;font-family:'Cinzel',serif;font-size:13px;color:var(--muted);transition:all .18s;user-select:none}
+.num-item:hover{border-color:var(--gold);color:var(--cream)}
+.num-item.selected{background:var(--gold);color:#0A0C13;border-color:var(--gold)}
+.selected-display{text-align:center;margin:16px 0;font-size:15px;color:var(--muted)}
+.selected-display span{font-family:'Cinzel',serif;font-size:28px;color:var(--gold);margin-left:8px}
+
+/* ─── INSTRUCTIONS ─── */
+.instr-box{background:var(--bg3);border:0.5px solid var(--gold-line);padding:18px 20px;margin:16px 0}
+.instr-title{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.instr-box ol{padding-left:18px}
+.instr-box li{font-size:14px;color:var(--muted);padding:5px 0;line-height:1.5}
+
+/* ─── PROCESSING ─── */
+.proc-wrap{padding:20px 0}
+.prog-track{width:100%;height:3px;background:var(--bg3);margin:24px 0}
+.prog-fill{height:100%;background:var(--gold);width:0%;transition:width .4s ease}
+.proc-steps{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.proc-step{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted2);transition:color .3s}
+.proc-step.done{color:var(--gold)}
+.step-circle{width:20px;height:20px;border-radius:50%;border:1px solid var(--muted2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;transition:all .3s}
+.proc-step.done .step-circle{border-color:var(--gold);background:var(--gold);color:#0A0C13;font-size:11px}
+.proc-pulse{text-align:center;font-size:13px;color:var(--muted2);font-style:italic;margin-top:20px}
+
+/* ─── RESULTS ─── */
+.result-section{margin:16px 0;padding:18px 20px;background:var(--bg3);border:0.5px solid var(--gold-line)}
+.result-section:first-child{border-top:2px solid var(--gold)}
+.result-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+.result-text{font-size:15px;color:var(--text);line-height:1.8}
+.result-highlight{font-size:22px;font-family:'Cinzel',serif;color:var(--cream);margin-bottom:4px}
+
+.grade-bar{display:flex;gap:4px;margin:8px 0}
+.grade-pip{flex:1;height:6px;background:var(--bg);border:0.5px solid var(--gold-line);transition:background .5s}
+.grade-pip.filled{background:var(--gold)}
+
+.metric-row{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.metric-chip{flex:1;min-width:120px;padding:10px 12px;background:var(--bg2);border:0.5px solid var(--gold-line);text-align:center}
+.metric-chip .mc-label{font-family:'Cinzel',serif;font-size:8px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px}
+.metric-chip .mc-val{font-size:14px;color:var(--cream);font-weight:500}
+
+/* ─── CONSULTATION CTA ─── */
+.consult-box{background:rgba(196,160,80,0.05);border:0.5px solid var(--gold-line);padding:24px;margin:20px 0;text-align:center}
+.consult-box p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px}
+
+/* ─── DISCLAIMER / FOOTER ─── */
+.disclaimer{font-size:11px;color:var(--muted2);text-align:center;line-height:1.7;margin-top:16px}
+.footer{border-top:0.5px solid var(--gold-line);margin-top:32px;padding:24px 0 8px;text-align:center}
+.footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.footer-links a{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.14em;color:var(--muted2);text-decoration:none;text-transform:uppercase}
+.footer-links a:hover{color:var(--gold)}
+.footer-copy{font-size:11px;color:var(--muted2);line-height:1.8}
+
+/* ─── MOBILE ─── */
+@media(max-width:480px){
+  .app{padding:0 12px 40px}
+  .num-grid{grid-template-columns:repeat(4,1fr)}
+  .metric-row{flex-direction:column}
+  .metric-chip{min-width:unset}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="card">
+
+<!-- ══════════════════════════════════════
+     SCREEN 1 — LANDING
+══════════════════════════════════════ -->
+<div class="screen active" id="screen1">
+  <div class="hdr">
+    <div class="hdr-mark">SJ</div>
+    <div class="hdr-brand">SutraJyotish ®</div>
+    <div class="hdr-sub">Clarity · Timing · Insight</div>
+    <div class="hdr-rule"></div>
+  </div>
+
+  <div class="eng-title">Profession Prediction Engine™</div>
+  <div class="eng-sub">AI + SutraJyotish Horary Analysis</div>
+
+  <div class="features">
+    <div class="feature-item"><span class="feat-check">✦</span>Discover career opportunities over the next 24 months</div>
+    <div class="feature-item"><span class="feat-check">✦</span>Identify growth windows in your professional journey</div>
+    <div class="feature-item"><span class="feat-check">✦</span>Gain clarity on career direction, timing and opportunities</div>
+  </div>
+
+  <div class="features" style="gap:6px;margin-top:0">
+    <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;margin-bottom:4px">What's included</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.9">
+      ✓ Promotion Prospects Analysis<br>
+      ✓ Job Change Opportunity Assessment<br>
+      ✓ New Employment Potential<br>
+      ✓ 24-Month Career Timeline Scan<br>
+      ✓ Best Opportunity Window Identification<br>
+      ✓ AI + SutraJyotish Horary Analysis
+    </div>
+  </div>
+
+  <div class="why-box">
+    <strong>Why use the Profession Prediction Engine™?</strong><br>
+    Career success is influenced by both effort and timing. This engine helps identify potential opportunity windows, career growth periods and professional transition phases through structured Horary analysis.
+  </div>
+
+  <div class="offer-box">
+    <div class="offer-tag">Soft Launch Price</div>
+    <div class="offer-price"><sup>₹</sup><span id="offerPrice">1</span></div>
+    <div class="offer-items">✓ One Career Question &nbsp;·&nbsp; ✓ One Horary Number<br>✓ One Prediction Report &nbsp;·&nbsp; ✓ 24-Month Outlook</div>
+    <div class="offer-note">Non-refundable digital service once report is generated.<br>Support: support@sutrajyotish.com</div>
+  </div>
+
+  <button class="btn-primary" onclick="goTo('screen2')">Get My Career Analysis — ₹<span>1</span></button>
+
+  <div class="disclaimer" style="margin-top:20px">
+    Disclaimer: This analysis is probabilistic and should not be considered financial, employment, legal, medical or investment advice.
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="https://sutrajyotish.com/privacy-policy/" target="_blank">Privacy Policy</a>
+      <a href="https://sutrajyotish.com/terms-and-conditions/" target="_blank">Terms</a>
+      <a href="https://sutrajyotish.com/refund-policy/" target="_blank">Refund Policy</a>
+      <a href="https://sutrajyotish.com/contact-us/" target="_blank">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 SutraJyotish® · Digital Astrology Advisory Services · India</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2 — DETAILS + PAYMENT
+══════════════════════════════════════ -->
+<div class="screen" id="screen2">
+  <div class="hdr">
+    <div class="hdr-mark">SJ</div>
+    <div class="hdr-brand">SutraJyotish ®</div>
+    <div class="hdr-sub">Clarity · Timing · Insight</div>
+    <div class="hdr-rule"></div>
+  </div>
+
+  <div class="eng-title">Profession Prediction Engine™</div>
+  <div class="step-label">Step 1 of 3 — Your Details</div>
+  <div class="step-dots">
+    <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Full Name</label>
+    <input type="text" class="form-input" id="nameInput" placeholder="Your full name" autocomplete="name"/>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Email Address</label>
+    <input type="email" class="form-input" id="emailInput" placeholder="your@email.com" autocomplete="email"/>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Mobile Number</label>
+    <input type="tel" class="form-input" id="mobileInput" placeholder="+91 XXXXX XXXXX" autocomplete="tel"/>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Select Your Question</label>
+    <div class="q-group">
+      <div class="q-item" onclick="selectQ(this)">
+        <div class="q-radio"></div>Will I get promoted?
+      </div>
+      <div class="q-item" onclick="selectQ(this)">
+        <div class="q-radio"></div>Will I change my job?
+      </div>
+      <div class="q-item" onclick="selectQ(this)">
+        <div class="q-radio"></div>Will I get a new job?
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin:20px 0;padding:16px;background:var(--bg3);border:0.5px solid var(--gold-line)">
+    <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase">Analysis Fee</div>
+    <div style="font-family:'Cinzel',serif;font-size:30px;color:var(--gold);margin-top:8px">₹<span id="feePrice">1</span></div>
+  </div>
+
+  <div class="notice amber">
+    <strong>🔔 Important:</strong> You will be redirected to Razorpay for secure payment. After successful payment you will automatically continue to the next step.
+  </div>
+
+  <div class="notice blue">
+    <strong>Session Policy:</strong> Your payment grants access to one Profession Prediction report. If your browser is refreshed or loses connectivity, you may resume your session within 2 hours.
+  </div>
+
+  <button class="btn-primary" onclick="proceedToPayment()">Proceed to Secure Payment — ₹1</button>
+
+  <div style="text-align:center;font-size:11px;color:var(--muted2);margin-top:14px;line-height:1.7">
+    By proceeding you agree to our
+    <a href="https://sutrajyotish.com/terms-and-conditions/" target="_blank" style="color:var(--gold);text-decoration:none">Terms & Conditions</a>
+    and
+    <a href="https://sutrajyotish.com/refund-policy/" target="_blank" style="color:var(--gold);text-decoration:none">Refund Policy</a>.<br>
+    Payments processed securely via Razorpay. Card information is never stored by SutraJyotish®.
+  </div>
+
+  <button class="btn-ghost" onclick="goTo('screen1')">← Back</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAYMENT SUCCESS
+══════════════════════════════════════ -->
+<div class="screen" id="paymentSuccess">
+  <div class="hdr">
+    <div class="hdr-mark">SJ</div>
+    <div class="hdr-brand">SutraJyotish ®</div>
+    <div class="hdr-rule"></div>
+  </div>
+
+  <div class="success-wrap">
+    <div class="success-icon-wrap">
+      <div class="success-checkmark">✓</div>
+    </div>
+    <div class="eng-title">Payment Successful</div>
+    <div class="eng-sub" style="font-style:normal">Your session is now active</div>
+    <div class="txn-id">Transaction ID: <span id="transactionId" style="color:var(--cream)"></span></div>
+    <div style="font-size:14px;color:var(--muted);margin:12px 0 24px;line-height:1.7">Proceed to select your Horary Number.<br>Focus on your question before continuing.</div>
+    <button class="btn-primary" style="margin:0" onclick="goTo('screen3')">Select Horary Number →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 3 — HORARY SELECTION
+══════════════════════════════════════ -->
+<div class="screen" id="screen3">
+  <div class="hdr">
+    <div class="hdr-mark">SJ</div>
+    <div class="hdr-brand">SutraJyotish ®</div>
+    <div class="hdr-rule"></div>
+  </div>
+
+  <div class="eng-title">Select Your Horary Number</div>
+  <div class="step-label">Step 2 of 3 — Intuitive Selection</div>
+  <div class="step-dots">
+    <div class="dot done"></div><div class="dot active"></div><div class="dot"></div>
+  </div>
+
+  <div class="instr-box">
+    <div class="instr-title">How to select your number</div>
+    <ol>
+      <li>Hold your question clearly in mind</li>
+      <li>Do not calculate or analyse</li>
+      <li>Trust your first intuition</li>
+      <li>Select <strong>one</strong> number only</li>
+      <li>Selection cannot be changed</li>
+    </ol>
+  </div>
+
+  <div class="notice amber">
+    <strong>Important:</strong> Ask one sincere question only. The sincerity of your question and the spontaneous selection of the number are essential elements of Horary SutraJyotish. Do not repeat the same question multiple times.
+  </div>
+
+  <div class="grid-wrap">
+    <div class="num-grid" id="numberGrid"></div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="placeInput">City / Town (with State and Country)</label>
+    <input type="text" class="form-input" id="placeInput" placeholder="e.g. Patna, Bihar, India" autocomplete="address-level2"/>
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">The server records the exact submission time and resolves the local timezone for your Horary chart.</div>
+  </div>
+
+  <div class="selected-display">
+    Selected: <span id="selectedNumberDisplay">—</span>
+  </div>
+
+  <button class="btn-primary" id="generateBtn" onclick="generatePrediction()" style="opacity:.4;pointer-events:none">
+    Generate My Prediction
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 4 — PROCESSING
+══════════════════════════════════════ -->
+<div class="screen" id="screen4">
+  <div class="hdr">
+    <div class="hdr-mark">SJ</div>
+    <div class="hdr-brand">SutraJyotish ®</div>
+    <div class="hdr-rule"></div>
+  </div>
+
+  <div class="eng-title">Generating Career Analysis</div>
+  <div class="step-label">Step 3 of 3 — Analysis in Progress</div>
+  <div class="step-dots">
+    <div class="dot done"></div><div class="dot done"></div><div class="dot active"></div>
+  </div>
+
+  <div class="proc-wrap">
+    <div class="prog-track"><div class="prog-fill" id="progressBar"></div></div>
+    <div class="proc-steps">
+      <div class="proc-step" id="step1"><div class="step-circle">1</div>Analysing Horary Number</div>
+      <div class="proc-step" id="step2"><div class="step-circle">2</div>Generating Prediction Matrix</div>
+      <div class="proc-step" id="step3"><div class="step-circle">3</div>Evaluating Career Indicators</div>
+      <div class="proc-step" id="step4"><div class="step-circle">4</div>Building 10-Year Horary Forecast</div>
+      <div class="proc-step" id="step5"><div class="step-circle">5</div>Preparing Report</div>
+    </div>
+    <div class="proc-pulse">Please wait — do not close this window</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 5 — RESULTS
+══════════════════════════════════════ -->
+<div class="screen" id="screen5">
+  <div class="hdr">
+    <div class="hdr-mark">SJ</div>
+    <div class="hdr-brand">SutraJyotish ®</div>
+    <div class="hdr-sub">Profession Prediction Engine™</div>
+    <div class="hdr-rule"></div>
+  </div>
+
+  <div class="eng-title">Your Career Analysis</div>
+  <div class="eng-sub">AI + SutraJyotish Horary Analysis</div>
+
+  <!-- Question -->
+  <div class="result-section" style="border-top:2px solid var(--gold)">
+    <div class="result-label">Your Question</div>
+    <div class="result-text" id="resultQuestion" style="font-size:16px;font-style:italic;color:var(--cream)"></div>
+  </div>
+
+  <!-- Grade + Metrics -->
+  <div class="result-section">
+    <div class="result-label">Professional Strength Rating</div>
+    <div class="result-highlight" id="gradeDisplay"></div>
+    <div class="grade-bar" id="gradePips"></div>
+    <div class="metric-row">
+      <div class="metric-chip"><span class="mc-label">Score Calibration</span><span class="mc-val" id="successFactorChip"></span></div>
+      <div class="metric-chip"><span class="mc-label">Event Probability</span><span class="mc-val" id="eventProbChip"></span></div>
+      <div class="metric-chip"><span class="mc-label">Difficulty</span><span class="mc-val" id="difficultyChip"></span></div>
+    </div>
+  </div>
+
+  <!-- Overall Assessment -->
+  <div class="result-section">
+    <div class="result-label">Overall Assessment</div>
+    <div class="result-text" id="overallAssessmentResult"></div>
+  </div>
+
+  <!-- Best Window -->
+  <div class="result-section">
+    <div class="result-label">Best Opportunity Window</div>
+    <div class="result-text" id="bestWindowResult" style="color:var(--gold)"></div>
+  </div>
+
+  <!-- Career Promise -->
+  <div class="result-section">
+    <div class="result-label">Career Promise</div>
+    <div class="result-text" id="careerPromiseResult"></div>
+  </div>
+
+  <!-- Current Outlook -->
+  <div class="result-section">
+    <div class="result-label">Current Outlook</div>
+    <div class="result-text" id="currentOutlookResult"></div>
+  </div>
+
+  <!-- Professional Assessment -->
+  <div class="result-section">
+    <div class="result-label">Professional Assessment</div>
+    <div class="result-text" id="positiveIndicatorsResult"></div>
+  </div>
+
+  <!-- Challenges -->
+  <div class="result-section">
+    <div class="result-label">Challenges & Cautions</div>
+    <div class="result-text" id="challengesResult"></div>
+  </div>
+
+  <!-- 24-Month Outlook -->
+  <div class="result-section">
+    <div class="result-label">24-Month Outlook</div>
+    <div class="result-text" id="outlook24MonthResult"></div>
+  </div>
+
+  <!-- 10-Year Horary Outlook -->
+  <div class="result-section">
+    <div class="result-label">10-Year Career Outlook — Annual Summary</div>
+    <div class="result-text" id="outlook10YearResult"></div>
+    <div class="result-text" id="tenYearCoverageResult" style="font-size:12px;color:var(--muted);margin-top:8px"></div>
+  </div>
+  <div class="result-section">
+    <div class="result-label">Detailed Maha / Bhukti / Antar Periods</div>
+    <div id="tenYearPeriodsResult" style="overflow-x:auto;font-size:12px"></div>
+  </div>
+
+  <!-- Consultation CTA -->
+  <div class="consult-box">
+    <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--cream);margin-bottom:12px">Need Personal Guidance?</div>
+    <p>The Profession Prediction Engine™ provides an automated career outlook. For detailed guidance on promotion, job change, employment opportunities, business decisions and professional planning, book a personal consultation with SutraJyotish®.</p>
+    <button class="btn-primary" style="margin:0" onclick="window.open('https://sutrajyotish.com/consultation-services/','_blank')">Book Personal Consultation</button>
+    <a href="https://sutrajyotish.com/consultation-services/" target="_blank" style="display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.14em;color:var(--muted);text-decoration:none;margin-top:14px">View Consultation Services →</a>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="https://sutrajyotish.com/privacy-policy/" target="_blank">Privacy Policy</a>
+      <a href="https://sutrajyotish.com/terms-and-conditions/" target="_blank">Terms</a>
+      <a href="https://sutrajyotish.com/refund-policy/" target="_blank">Refund Policy</a>
+      <a href="https://sutrajyotish.com/contact-us/" target="_blank">Contact</a>
+    </div>
+    <div class="footer-copy">
+      © 2026 SutraJyotish® · Digital Astrology Advisory Services · India<br>
+      Results are probabilistic and intended for educational and informational purposes only.<br>
+      This service does not constitute financial, legal, medical, employment or investment advice.
+    </div>
+  </div>
+</div>
+
+</div><!-- /.card -->
+</div><!-- /.app -->
+
+<script>
+const CONFIG = { PRICE:1 }; // LOCAL TEST ONLY
+
+let sessionData = {name:'',email:'',mobile:'',question:'',paymentId:'',orderId:'',accessToken:'',horaryNumber:'',place:'',prediction:null,createdAt:new Date().toISOString()};
+
+// ─── NAVIGATION ───
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'screen4') simulateProcessing();
+}
+
+// ─── QUESTION SELECTION ───
+function selectQ(el) {
+  document.querySelectorAll('.q-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ─── NUMBER GRID ───
+function generateNumberGrid() {
+  const grid = document.getElementById('numberGrid');
+  grid.innerHTML = '';
+  const nums = [...Array(249).keys()].map(x => x+1);
+  nums.sort(() => Math.random() - 0.5);
+  nums.forEach(n => {
+    const d = document.createElement('div');
+    d.className = 'num-item';
+    d.textContent = n;
+    d.onclick = () => selectNumber(d, n);
+    grid.appendChild(d);
+  });
+}
+
+function selectNumber(el, n) {
+  document.querySelectorAll('.num-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('selectedNumberDisplay').textContent = n;
+  const btn = document.getElementById('generateBtn');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+  sessionData.horaryNumber = n;
+  // Selection is kept in this page's in-memory session only.
+}
+
+// ─── PAYMENT: server-created Razorpay order + server-side signature check ───
+const API_BASE = 'http://127.0.0.1:5000'; // LOCAL TESTING ONLY
+
+// Shared API helper: preserves server error messages and identifies network/CORS failures.
+async function professionApi(path, options) {
+  let response;
+  try {
+    response = await fetch(API_BASE + path, options);
+  } catch (error) {
+    console.error('SutraJyotish API connection error:', path, error);
+    throw new Error('Unable to connect to the SutraJyotish payment server. Please try again shortly or contact support.');
+  }
+  const raw = await response.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; }
+  catch (_) { throw new Error('The payment server returned an invalid response (HTTP ' + response.status + ').'); }
+  if (!response.ok) throw new Error(data.error || data.message || ('Server error: HTTP ' + response.status));
+  return data;
+}
+async function proceedToPayment() {
+  const name = document.getElementById('nameInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  const mobile = document.getElementById('mobileInput').value.trim();
+  const qEl = document.querySelector('.q-item.selected');
+  if (!name || !email || !mobile || !qEl) {
+    alert('Please complete all fields and select a question.'); return;
+  }
+  sessionData.name=name; sessionData.email=email; sessionData.mobile=mobile;
+  sessionData.question=qEl.textContent.trim();
+  try {
+    const order = await professionApi('/api/profession/order', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name,email,mobile,question:sessionData.question})
+    });
+    if (!order.success) throw new Error(order.error || 'Unable to create payment order');
+    if (!window.Razorpay) throw new Error('Razorpay Checkout did not load. Please refresh and try again.');
+    sessionData.orderId=order.order_id;
+    const options = {
+      key:order.key_id, amount:order.amount, currency:order.currency,
+      name:order.name, description:order.description, order_id:order.order_id,
+      prefill:{name,email,contact:mobile},
+      handler: async function(response) {
+        try {
+          const verified = await professionApi('/api/profession/verify-payment', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(response)
+          });
+          if (!verified.success || !verified.access_token) throw new Error(verified.error || 'Payment verification failed');
+          sessionData.paymentId=verified.payment_id;
+          sessionData.accessToken=verified.access_token;
+          sessionData.orderId=order.order_id;
+          sessionStorage.setItem('sjProfessionSession',JSON.stringify(sessionData));
+          document.getElementById('transactionId').textContent=verified.payment_id;
+          goTo('paymentSuccess');
+        } catch(err) { alert(err.message + '. Please contact SutraJyotish support with your order ID: ' + order.order_id); }
+      },
+      modal:{ondismiss:function(){}}
+    };
+    const rzp = new Razorpay(options);
+    rzp.on('payment.failed', function(response){ alert(response.error.description || 'Payment failed. Please try again.'); });
+    rzp.open();
+  } catch(err) { alert(err.message || 'Payment could not be started. Please try again.'); }
+}
+
+// ─── PROCESSING ───
+function simulateProcessing() {
+  const bar=document.getElementById('progressBar');
+  const stepIds=['step1','step2','step3','step4','step5'];
+  const thresholds=[15,35,55,80,100]; let progress=0;
+  const iv=setInterval(()=>{
+    progress=Math.min(progress+3,100); bar.style.width=progress+'%';
+    thresholds.forEach((t,i)=>{if(progress>=t)document.getElementById(stepIds[i]).classList.add('done');});
+    if(progress>=100)clearInterval(iv);
+  },180);
+}
+
+// ─── GENERATE CUSTOMER-SPECIFIC HORARY REPORT ───
+async function generatePrediction() {
+  const place=document.getElementById('placeInput').value.trim();
+  if(!sessionData.accessToken){alert('Verified payment session not found. Please contact support.');return;}
+  if(!sessionData.horaryNumber){alert('Please select a Horary number.');return;}
+  if(place.length<2){alert('Please enter your city or town.');return;}
+  sessionData.place=place; sessionStorage.setItem('sjProfessionSession',JSON.stringify(sessionData));
+  goTo('screen4');
+  try {
+    const result = await professionApi('/api/profession/generate', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionData.accessToken},
+      body:JSON.stringify({horary_number:sessionData.horaryNumber,place})
+    });
+    if(!result.success)throw new Error(result.error||'Unable to generate report');
+    populateResults(result); goTo('screen5');
+  } catch(err) { console.error(err); alert(err.message+' Your verified payment is linked to your order; please retry or contact support.'); goTo('screen3'); }
+}
+
+// ─── POPULATE RESULTS ───
+function populateResults(result) {
+  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=(val===undefined||val===null||val==='')?'—':String(val);};
+  set('resultQuestion',sessionData.question+'\nHorary number: '+sessionData.horaryNumber+' · Place: '+sessionData.place);
+  const grade=Math.max(1,Math.min(5,parseInt(result.grade||3,10)));
+  const pips=document.getElementById('gradePips'); pips.innerHTML='';
+  for(let i=1;i<=5;i++){const pip=document.createElement('div');pip.className='grade-pip'+(i<=grade?' filled':'');pips.appendChild(pip);}
+  set('gradeDisplay','Grade '+grade+'/5 — '+(result.performance_rating||''));
+  // The weighted engine score is not a calibrated success probability; do not
+  // display it as a percentage or fabricate a probability from it.
+  set('successFactorChip','Not calibrated');
+  set('eventProbChip',result.event_probability||'LOW');
+  set('difficultyChip',result.difficulty_level||'—');
+  let assessment=result.final_interpretation||"The report is based on this customer's Horary KP Grid and saved Vimshottari periods.";
+  assessment+='\n\nEvent Evidence: '+(result.event_probability||'LOW')+'.';
+  assessment+='\nExecution Difficulty: '+(result.difficulty_level||'—')+'.';
+  assessment+='\nPerformance Rating: '+(result.performance_rating||'—')+'.';
+  set('overallAssessmentResult',assessment);
+  set('bestWindowResult',result.best_window||'Under Analysis');
+  set('careerPromiseResult',result.career_promise);
+  set('currentOutlookResult',result.current_outlook);
+  set('positiveIndicatorsResult',result.positive_indicators);
+  set('challengesResult',result.challenges);
+  set('outlook24MonthResult',result.outlook_24_month||'Under Analysis');
+  const annual=result.outlook_10_year||[];
+  const annualEl=document.getElementById('outlook10YearResult'); annualEl.innerHTML='';
+  if(!annual.length){annualEl.textContent='No usable saved Vimshottari DBA periods cover the ten-year horizon. Uncovered dates are not assigned predictions.';}
+  else {
+    const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;text-align:left';
+    const header=document.createElement('tr');
+    ['Year','Period','Outlook','Evidence','DBA periods','Interpretation'].forEach(v=>{const th=document.createElement('th');th.textContent=v;th.style.cssText='padding:7px;border-bottom:1px solid var(--gold-line);color:var(--gold)';header.appendChild(th);});table.appendChild(header);
+    annual.forEach(row=>{const tr=document.createElement('tr');[('Year '+row.year_number),(row.start||'')+' – '+(row.end||''),row.outlook,row.evidence_strength,row.period_count,row.note].forEach(v=>{const td=document.createElement('td');td.textContent=v??'—';td.style.cssText='padding:7px;border-bottom:1px solid var(--gold-line);vertical-align:top';tr.appendChild(td);});table.appendChild(tr);});annualEl.appendChild(table);
+  }
+  const forecast=result.ten_year_forecast||{};
+  set('tenYearCoverageResult','Saved DBA coverage: '+(forecast.coverage_percent??0)+'% ('+(forecast.period_count??0)+' periods). Coverage is based on saved Horary Vimshottari rows; it is not a probability of success.');
+  const periods=result.outlook_10_year_periods||[];const periodsEl=document.getElementById('tenYearPeriodsResult');periodsEl.innerHTML='';
+  if(!periods.length){periodsEl.textContent='No dated DBA periods available.';}
+  else {
+    const table=document.createElement('table');table.style.cssText='width:100%;border-collapse:collapse;text-align:left';
+    const header=document.createElement('tr');['Start','End','Maha','Bhukti','Antar','Classification','Interpretation'].forEach(v=>{const th=document.createElement('th');th.textContent=v;th.style.cssText='padding:7px;border-bottom:1px solid var(--gold-line);color:var(--gold)';header.appendChild(th);});table.appendChild(header);
+    periods.forEach(row=>{const tr=document.createElement('tr');[row.start,row.end,row.maha,row.bhukti,row.antara,row.status,row.explanation].forEach(v=>{const td=document.createElement('td');td.textContent=v??'—';td.style.cssText='padding:7px;border-bottom:1px solid var(--gold-line);vertical-align:top';tr.appendChild(td);});table.appendChild(tr);});periodsEl.appendChild(table);
+  }
+}
+
+// ─── INIT ───
+(function init(){
+  document.getElementById('offerPrice').textContent=CONFIG.PRICE;
+  document.getElementById('feePrice').textContent=CONFIG.PRICE;
+  generateNumberGrid();
+  // A browser query parameter or localStorage flag is never accepted as proof
+  // of payment. Access token exists only in this tab's sessionStorage.
+  const saved=sessionStorage.getItem('sjProfessionSession');
+  if(saved){try{sessionData=JSON.parse(saved);}catch(e){sessionData={};}}
+  if(sessionData && sessionData.accessToken){
+    document.getElementById('transactionId').textContent=sessionData.paymentId||'';
+    goTo('paymentSuccess');
+  }
+})();
+</script>
+</body>
+</html>

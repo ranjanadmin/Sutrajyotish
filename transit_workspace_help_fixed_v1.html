@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SutraJyotish Professional — Transit Workspace</title>
+
+<link rel="stylesheet" href="/static/css/workspace.css">
+<link rel="stylesheet" href="/static/css/transit.css">
+<link rel="stylesheet" href="/static/css/north_chart.css">
+<link rel="stylesheet" href="/static/css/transit_workspace_v19.css">
+
+</head>
+<body>
+<div class="sutra-v19-page">
+
+<header class="sutra-v19-header">
+    <div class="sutra-v19-brand">SutraJyotish Professional</div>
+    <div class="sutra-v19-title">Transit Workspace</div>
+    <div class="sutra-v19-header-right">
+        <button class="sutra-v19-btn" id="btnRefresh">Refresh</button>
+        <button class="sutra-v19-btn" id="btnPrint">Print</button>
+        <button class="sutra-v19-btn" id="btnHelp" type="button" title="Transit Study Material">Help</button>
+        <button class="sutra-v19-btn" id="btnClose">Close</button>
+    </div>
+</header>
+
+<section class="sutra-v19-meta">
+    <div class="sutra-v19-meta-card">
+        <h3>Planet Position At Birth Time</h3>
+        <div class="sutra-v19-meta-row">
+            <span><strong>DOB:</strong> <span id="birthDOB">--</span></span>
+            <span><strong>TOB:</strong> <span id="birthTOB">--</span></span>
+            <span><strong>Lat:</strong> <span id="birthLat">--</span></span>
+            <span><strong>Lon:</strong> <span id="birthLon">--</span></span>
+            <span><strong>Ayanamsa:</strong> <span id="ayanamsaLabel">Lahiri</span></span>
+        </div>
+    </div>
+    <div class="sutra-v19-meta-card">
+        <h3>Current Transit Date &amp; Time</h3>
+        <div class="sutra-v19-meta-row">
+            <span><strong>Date:</strong> <span id="transitDateLabel">--</span></span>
+            <span><strong>Time:</strong> <span id="transitTimeLabel">--</span></span>
+            <span><strong>Timezone:</strong> <span id="timezoneLabelTransit">IST</span></span>
+            <span><strong>Ayanamsa:</strong> <span id="ayanamsaLabelTransit">Lahiri</span></span>
+        </div>
+    </div>
+</section>
+
+<section id="transitNavigator" class="sutra-v19-meta-card" style="margin:0 10px 8px;">
+    <div class="sutra-v19-meta-row" style="justify-content:center;align-items:center;">
+        <label for="transitDate"><strong>Transit Date</strong></label>
+        <input type="date" id="transitDate">
+        <label for="transitTime"><strong>Time</strong></label>
+        <input type="time" id="transitTime">
+        <button class="sutra-v19-btn" id="prevDay">−1 Day</button>
+        <button class="sutra-v19-btn" id="nextDay">+1 Day</button>
+        <button class="sutra-v19-btn" id="prevHour">−1 Hour</button>
+        <button class="sutra-v19-btn" id="nextHour">+1 Hour</button>
+        <button class="sutra-v19-btn" id="todayBtn">Today</button>
+        <button class="sutra-v19-btn" id="birthBtn">Birth Time</button>
+    </div>
+</section>
+
+<section id="transitDasaPanel" class="sutra-v2047-dasa-panel" aria-live="polite">
+    <div class="sutra-v2047-dasa-title">VIMSHOTTARI DASA — TRANSIT DATE &amp; TIME</div>
+    <div class="sutra-v2047-dasa-datetime"><span id="dasaTransitDate">--</span> <span id="dasaTransitTime">--</span></div>
+    <div class="sutra-v2047-dasa-chain">
+        <div class="sutra-v2047-dasa-item"><span class="label">MAHA DASA</span><strong id="dasaMaha">—</strong></div>
+        <span class="arrow">→</span>
+        <div class="sutra-v2047-dasa-item"><span class="label">BHUKTI</span><strong id="dasaBhukti">—</strong></div>
+        <span class="arrow">→</span>
+        <div class="sutra-v2047-dasa-item"><span class="label">ANTAR</span><strong id="dasaAntar">—</strong></div>
+    </div>
+    <div class="sutra-v2047-dasa-periods">
+        <span><b>Maha:</b> <span id="dasaMahaPeriod">—</span></span>
+        <span><b>Bhukti:</b> <span id="dasaBhuktiPeriod">—</span></span>
+        <span><b>Antar:</b> <span id="dasaAntarPeriod">—</span></span>
+    </div>
+</section>
+
+<main class="sutra-v19-main">
+
+    <section class="sutra-v19-chart-panel">
+        <div class="sutra-v19-panel-title">Natal + Transit Overlay — Lagna Chart</div>
+        <div class="sutra-v19-legend">
+            <span class="natal">○ Natal</span>
+            <span>/</span>
+            <span class="transit">● Transit</span>
+            <span>Transit planets use Natal house geometry</span>
+        </div>
+
+        <div id="transitOverlayViewport"
+             aria-label="SutraJyotish Natal and Transit Lagna Chart">
+            <div id="overlayNatalChart"
+                 class="north-chart-container sutra-v17-natal-base"
+                 aria-label="Natal Lagna Chart"></div>
+            <div id="overlayTransitChart" aria-hidden="true" class="sutra-v19-hide"></div>
+        </div>
+
+        <div class="sutra-v19-overlay-footer">
+            <div class="sutra-v19-stat">
+                <strong>Natal Asc</strong><span id="overlayNatalAsc">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Transit Asc</strong><span id="overlayTransitAsc">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Transit Date</strong><span id="overlayTransitDate">—</span>
+            </div>
+            <div class="sutra-v19-stat">
+                <strong>Transit Time</strong><span id="overlayTransitTime">—</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="sutra-v19-data-panel">
+
+        <div class="sutra-v19-table-card">
+            <div class="sutra-v19-table-title"><a href="#" id="cuspalDegreesLink" class="sutra-v2047-cusp-link">Cuspal Degrees — Lagna Chart</a></div>
+            <div id="cuspalDegreesTable" class="sutra-v19-cusp sutra-v2047-cusp-hidden">
+{% if cusps %}<div class="sutra-v19-table-wrap"><table class="sutra-v19-cuspal-table"><thead><tr><th>House</th><th>Cuspal Degree</th><th>Sign</th><th>Sign Degree</th><th>Nakshatra</th><th>Sub Lord</th></tr></thead><tbody>{% for c in cusps %}<tr><td>{{ c.house }}</td><td>{{ c.degree }}</td><td>{{ c.sign }}</td><td>{{ c.sign_degree }}</td><td>{{ c.nakshatra or c.nak }}</td><td>{{ c.sub_lord or c.sublord or c.sub }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}</div>
+        </div>
+
+        <div class="sutra-v19-table-card">
+            <div class="sutra-v19-table-title">Current Planet Position</div>
+            <div class="sutra-v19-table-wrap">
+                <div id="transitTable" class="planet-table-container"></div>
+            </div>
+        </div>
+
+        <div class="sutra-v19-table-card">
+            <div class="sutra-v19-table-title">Planet Position At Birth Time</div>
+            <div class="sutra-v19-table-wrap">
+                <div id="natalTable" class="planet-table-container"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <aside class="sutra-v19-options">
+        <div class="sutra-v19-options-title">OPTIONS</div>
+        <button class="sutra-v19-option" id="v19Fast">Fast</button>
+        <button class="sutra-v19-option" id="v19Slow">Slow</button>
+        <button class="sutra-v19-option" id="v19End">End</button>
+        <button class="sutra-v19-option" id="v19Backward">Backward</button>
+        <button class="sutra-v19-option" id="v19Forward">Forward</button>
+        <button class="sutra-v19-option" id="v19Start">Start</button>
+        <button class="sutra-v19-option" id="v19RealTime">Real Time</button>
+        <button class="sutra-v19-option" id="v19Hourly">Hourly</button>
+        <button class="sutra-v19-option" id="v19Daily">Daily</button>
+        <button class="sutra-v19-option" id="v19Weekly">Weekly</button>
+        <button class="sutra-v19-option" id="v19Monthly">Monthly</button>
+        <button class="sutra-v19-option" id="v19Yearly">Yearly</button>
+        <button class="sutra-v19-option setdate" id="v19SetDate">Set Date</button>
+    </aside>
+
+</main>
+
+<footer class="sutra-v19-bottom">
+    <div class="sutra-v19-date-display">
+        <span id="birthDetailsHeader">SutraJyotish Transit Workspace</span><br>
+        <span id="renderStatus">Ready</span>
+    </div>
+    <div class="sutra-v19-dasa">
+        <span id="statusDasa">Vimshottari Dasa</span>
+        <span id="statusBhukti"></span>
+    </div>
+    <div class="sutra-v19-bottom-actions">
+        <button class="sutra-v19-btn" id="prevMinute10">−10 Min</button>
+        <button class="sutra-v19-btn" id="nextMinute10">+10 Min</button>
+        <button class="sutra-v19-btn" id="prevMinute">−1 Min</button>
+        <button class="sutra-v19-btn" id="nextMinute">+1 Min</button>
+    </div>
+</footer>
+
+<div id="loadingOverlay" class="sutra-v19-hide"></div>
+
+</div>
+
+<style id="sutra-v19-cuspal-table-style">.sutra-v19-cuspal-table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}.sutra-v19-cuspal-table th,.sutra-v19-cuspal-table td{padding:5px 7px;border:1px solid #d9dedb;text-align:center;white-space:nowrap}.sutra-v19-cuspal-table th{font-weight:700;background:#eef5f1}.sutra-v19-cuspal-table tbody tr:nth-child(even){background:#fafcfb}.sutra-v19-cusp{min-height:20px}</style>
+<script src="/static/js/renderer/north_constants.js"></script>
+<script src="/static/js/renderer/north_geometry.js"></script>
+<script src="/static/js/renderer/north_theme.js"></script>
+<script src="/static/js/renderer/north_labels.js"></script>
+<script src="/static/js/renderer/north_slots.js"></script>
+<script src="/static/js/renderer/north_layout_registry.js"></script>
+<script src="/static/js/renderer/north_layout_strategy.js"></script>
+<script src="/static/js/renderer/north_chart_data_adapter.js"></script>
+<script src="/static/js/renderer/north_house_renderer.js"></script>
+<script src="/static/js/renderer/north_chart_renderer.js"></script>
+<script src="/static/js/renderer/north_renderer.js"></script>
+<script src="/static/js/renderer/north_debug.js"></script>
+<script src="/static/js/app/transit_workspace_v19.js?v=20.4.8-OVERLAY-VALUES"></script>
+<!-- SutraJyotish Help / Study Material: self-contained workspace-aware module -->
+<script src="/static/js/sutra_help_v3.js?v=20260928-1"></script>
+
+<script>
+/* SutraJyotish Help button bridge — uses the existing Transit header Help button. */
+(function () {
+    function bindExistingHelpButton() {
+        var btn = document.getElementById("btnHelp");
+        var injected = document.getElementById("sjHelpButtonV3");
+        if (!btn || !injected || btn.dataset.sjHelpBound === "1") return;
+        btn.dataset.sjHelpBound = "1";
+        btn.addEventListener("click", function () {
+            injected.click();
+        });
+        injected.style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var tries = 0;
+        var timer = setInterval(function () {
+            bindExistingHelpButton();
+            if (++tries > 50) clearInterval(timer);
+        }, 50);
+    });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KP-249 Table | SutraJyotish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#111827;font:14px Arial,Helvetica,sans-serif}
+.top{background:#0b1730;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top strong{font-size:19px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{padding:7px 12px;border:1px solid #aab2bf;border-radius:6px;background:#fff;cursor:pointer;font-size:14px}
+.container{max-width:1400px;margin:auto;padding:16px}.panel{background:#fff;border:1px solid #dfe5ec;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+h1{font-size:21px;margin:0 0 8px;color:#0b1730}.note{color:#475569;margin-bottom:12px;line-height:1.5}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.toolbar input{padding:8px;border:1px solid #cbd5e1;border-radius:6px;min-width:220px}
+.table-wrap{overflow:auto;max-height:75vh;border:1px solid #d8dde5;border-radius:6px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #d8dde5;padding:8px;text-align:center;white-space:nowrap}
+th{position:sticky;top:0;background:#0b1730;color:#fff;z-index:1}tbody tr:nth-child(even){background:#f8fafc}
+.count{color:#475569;font-size:13px;margin-left:auto}
+@media(max-width:600px){.container{padding:8px}.panel{padding:9px}th,td{padding:6px}}
+@media print{.top,.toolbar{display:none}.container{max-width:none;padding:0}.panel{box-shadow:none;border:0}.table-wrap{max-height:none;overflow:visible}th{position:static}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top"><strong>🔱 SutraJyotish — KP-249 Table</strong>
+<div class="actions"><button onclick="location.href='/horary_workspace'">Back to Horary Workspace</button><button onclick="window.print()">Print</button><button onclick="location.href='/'">Home</button></div>
+</header>
+<main class="container"><section class="panel">
+<h1>KP-249 Sub-Lord Table</h1>
+<div class="note">This table is generated at request time by the existing shared KP-249 engine. It is not a separately hardcoded lookup table. The longitude interval is shown within the sign for each row.</div>
+<div class="toolbar"><label for="filter">Search table:</label><input id="filter" type="search" placeholder="Search serial, lord, or longitude"><span class="count" id="count">{{ rows|length }} rows</span></div>
+<div class="table-wrap"><table id="kp249"><thead><tr><th>Serial</th><th>Sign Lord</th><th>Nakshatra Lord</th><th>Sub-Lord</th><th>Start Longitude</th><th>End Longitude</th></tr></thead>
+<tbody>
+{% for row in rows %}
+<tr><td>{{ row.serial }}</td><td>{{ row.sign_lord }}</td><td>{{ row.nak_lord }}</td><td>{{ row.sub_lord }}</td><td>{{ row.start_dms }}</td><td>{{ row.end_dms }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+</section></main>
+<script>
+(function(){const input=document.getElementById('filter'),rows=Array.from(document.querySelectorAll('#kp249 tbody tr')),count=document.getElementById('count');function apply(){const q=input.value.trim().toLowerCase();let visible=0;rows.forEach(row=>{const show=row.textContent.toLowerCase().includes(q);row.hidden=!show;if(show)visible++;});count.textContent=visible+' of '+rows.length+' rows';}input.addEventListener('input',apply);})();
+</script>
+</body></html>
