@@ -84,7 +84,22 @@ from engine.panchang_engine import generate_panchang, find_panchang_period
 from engine.natal_report_engine import build_natal_report_payload
 
 app = Flask(__name__)
-CORS(app)
+
+CORS(
+    app,
+    resources={
+        r"/api/profession/*": {
+            "origins": [
+                "https://sutrajyotish.com",
+                "https://www.sutrajyotish.com",
+                "http://localhost:8000",
+                "http://127.0.0.1:8000"
+            ]
+        }
+    },
+    methods=["POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"]
+)
 
 DAY_LORDS = {
     "Monday": "Moon",
@@ -231,8 +246,8 @@ def _authoritative_natal_ruling(cache):
 # -------------------------------
 razorpay_client = razorpay.Client(
     auth=(
-        os.environ.get("RAZORPAY_KEY_ID"),
-        os.environ.get("RAZORPAY_KEY_SECRET")
+        (os.environ.get("RAZORPAY_KEY_ID") or "").strip(),
+        (os.environ.get("RAZORPAY_KEY_SECRET") or "").strip()
     )
 )
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.environ.get("SECRET_KEY") or os.urandom(32)
@@ -3196,7 +3211,8 @@ def _horary_career_report_data(question="CAREER", workspace_override=None):
     timeline["all_periods"] = all_periods
     # Add the ten-year Horary schedule without changing the legacy 24-month API.
     ten_year_forecast = build_horary_ten_year_forecast(
-        kp_grid, vimshottari_rows, years=10
+        kp_grid, vimshottari_rows, years=10,
+        planet_positions=workspace.get("planets") or workspace.get("natal_table") or [],
     )
     timeline["ten_year_forecast"] = ten_year_forecast
     score = prediction.get("career_score", 0) or 0
@@ -3315,10 +3331,10 @@ def horary_report():
         html += "<section class='section'><h2>10-Year Horary Career Forecast</h2><p class='sub'>This forecast uses only the active Horary KP Grid and saved Vimshottari Maha / Bhukti / Pratyantar periods. It does not use Natal or Transit calculations. Coverage: " + safe(forecast.get("coverage_percent", 0)) + "% (" + safe(forecast.get("period_count", 0)) + " DBA periods).</p>"
         annual_rows = forecast.get("annual_outlook") or []
         if annual_rows:
-            headers = ("Forecast Year", "Period", "Annual Outlook", "Evidence", "DBA Periods", "Interpretation")
+            headers = ("Forecast Year", "Period", "Annual Outlook", "Evidence", "DBA Periods", "Job Change Windows", "Interpretation")
             html += "<div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:13px'><thead><tr>" + "".join(f"<th style='text-align:left;background:#eef2f7;padding:9px;border:1px solid #dbe2ea'>{h}</th>" for h in headers) + "</tr></thead><tbody>"
             for yr in annual_rows:
-                vals = ("Year " + str(yr.get("year_number")), str(yr.get("start", "")) + " to " + str(yr.get("end", "")), yr.get("outlook"), yr.get("evidence_strength"), yr.get("period_count"), yr.get("note"))
+                vals = ("Year " + str(yr.get("year_number")), str(yr.get("start", "")) + " to " + str(yr.get("end", "")), yr.get("outlook"), yr.get("evidence_strength"), yr.get("period_count"), yr.get("job_change_period_count", 0), yr.get("note"))
                 html += "<tr>" + "".join(f'<td style="padding:9px;border:1px solid #dbe2ea;vertical-align:top">{safe(v)}</td>' for v in vals) + "</tr>"
             html += "</tbody></table></div>"
         else:
@@ -3328,10 +3344,14 @@ def horary_report():
         html += "</section>"
         ten_periods = forecast.get("periods") or []
         if ten_periods:
-            headers = ("Start", "End", "Maha", "Bhukti", "Pratyantar", "Classification", "Score", "Event Evidence", "Interpretation")
+            headers = ("Start", "End", "Maha", "Bhukti", "Pratyantar", "Classification", "Score", "Career Event", "Job Change Rule", "Interpretation")
             html += "<section class='section'><h2>Detailed Maha / Bhukti / Pratyantar Periods — 10 Years</h2><div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:13px'><thead><tr>" + "".join(f"<th style='text-align:left;background:#eef2f7;padding:9px;border:1px solid #dbe2ea'>{h}</th>" for h in headers) + "</tr></thead><tbody>"
             for item in ten_periods:
-                vals = (item.get("start"), item.get("end"), item.get("maha"), item.get("bhukti"), item.get("antara"), item.get("status"), item.get("dba_score"), str(item.get("event", "")) + " / " + str(item.get("confidence", "")), item.get("explanation"))
+                job_rule = item.get("job_change") or {}
+                job_text = str(job_rule.get("event", item.get("job_change_event", "UNASSESSED"))) + " / " + str(job_rule.get("confidence", "LOW"))
+                if job_rule.get("reason"):
+                    job_text += ": " + str(job_rule.get("reason"))
+                vals = (item.get("start"), item.get("end"), item.get("maha"), item.get("bhukti"), item.get("antara"), item.get("status"), item.get("dba_score"), str(item.get("event", "")) + " / " + str(item.get("confidence", "")), job_text, item.get("explanation"))
                 html += "<tr>" + "".join(f'<td style="padding:8px;border:1px solid #dbe2ea;vertical-align:top">{safe(v)}</td>' for v in vals) + "</tr>"
             html += "</tbody></table></div></section>"
         html += "<div class='note'>This 10-year report reflects only the active Horary KP Grid and saved Vimshottari DBA periods. Astrological interpretation is decision-support guidance, not a guarantee of outcomes.</div></article></main></body></html>"
@@ -3362,7 +3382,8 @@ def api_prediction_career():
         # Add the 10-year Horary forecast while preserving the legacy 24-month
         # response fields. This engine reads only Horary KP + saved Vimshottari DBA.
         ten_year_forecast = build_horary_ten_year_forecast(
-            kp_grid, vimshottari_rows, years=10
+            kp_grid, vimshottari_rows, years=10,
+            planet_positions=horary_workspace.get("planets") or horary_workspace.get("natal_table") or [],
         )
 
         maha = current_dasa.get("maha", "")
@@ -3441,7 +3462,15 @@ def api_prediction_career():
 import secrets
 from pathlib import Path
 
-PROFESSION_PRICE_PAISE = 59900
+# Production default is ₹599. For local-only testing, set
+# PROFESSION_PRICE_PAISE=100 in the local CMD environment (₹1).
+# Never set the test override in the production hosting environment.
+try:
+    PROFESSION_PRICE_PAISE = int(os.environ.get("PROFESSION_PRICE_PAISE", "59900"))
+except (TypeError, ValueError):
+    PROFESSION_PRICE_PAISE = 59900
+if PROFESSION_PRICE_PAISE <= 0:
+    PROFESSION_PRICE_PAISE = 59900
 PROFESSION_CURRENCY = "INR"
 PROFESSION_JOB_DIR = os.environ.get("PROFESSION_JOB_DIR") or os.path.join(CACHE_DIR, "profession_customer_jobs")
 os.makedirs(PROFESSION_JOB_DIR, exist_ok=True)
@@ -3548,8 +3577,13 @@ def profession_create_order():
         question = str(data.get("question", "")).strip()[:300]
         if not name or not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email) or len(re.sub(r"\D", "", mobile)) < 10 or not question:
             return jsonify({"success": False, "error": "Enter a valid name, email, mobile number and career question."}), 400
-        if not os.environ.get("RAZORPAY_KEY_ID") or not os.environ.get("RAZORPAY_KEY_SECRET"):
-            return jsonify({"success": False, "error": "Online payment is temporarily unavailable. Please contact SutraJyotish support."}), 503
+        key_id = (os.environ.get("RAZORPAY_KEY_ID") or "").strip()
+        key_secret = (os.environ.get("RAZORPAY_KEY_SECRET") or "").strip()
+        # Reject instructional placeholders; they are not usable Razorpay credentials.
+        placeholders = ("YOUR_KEY", "YOUR_TEST", "YOUR_SECRET", "YOUR_LIVE", "PASTE_")
+        if (not key_id or not key_secret
+                or any(token in key_id.upper() or token in key_secret.upper() for token in placeholders)):
+            return jsonify({"success": False, "error": "Razorpay credentials are not configured. Please contact SutraJyotish support."}), 503
         receipt = "sjcareer_" + secrets.token_hex(8)
         order = razorpay_client.order.create({
             "amount": PROFESSION_PRICE_PAISE,
